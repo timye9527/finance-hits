@@ -1,0 +1,295 @@
+<title>英偉達浪頭基因</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+HK:wght@600;900&family=Noto+Sans+HK:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#F5F7F6; --surface:#FFFFFF; --ink:#18211E; --muted:#5B6863; --line:#D9E0DD;
+  --accent:#0F6B52; --accent-soft:#E2F0EA; --amber:#B76E0E; --amber-soft:#FBF0DE;
+  --red:#B23A2E; --red-soft:#F8E4E1; --blue:#2F5C8F; --blue-soft:#E3ECF6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#111715; --surface:#18201D; --ink:#E5ECE9; --muted:#9AA9A3; --line:#2C3833;
+    --accent:#4FC39A; --accent-soft:#17352B; --amber:#E2A24B; --amber-soft:#3A2C17;
+    --red:#EE7F72; --red-soft:#3D2220; --blue:#83AEE0; --blue-soft:#1C2B3D;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#111715; --surface:#18201D; --ink:#E5ECE9; --muted:#9AA9A3; --line:#2C3833;
+  --accent:#4FC39A; --accent-soft:#17352B; --amber:#E2A24B; --amber-soft:#3A2C17;
+  --red:#EE7F72; --red-soft:#3D2220; --blue:#83AEE0; --blue-soft:#1C2B3D;
+}
+body{background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans HK","PingFang HK","PingFang SC",system-ui,sans-serif;padding-inline:16px;padding-block:32px 64px}
+.wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:48px}
+h1,h2,h3{font-family:"Noto Serif HK","Songti SC",serif;text-wrap:balance;margin:0;line-height:1.3}
+h1{font-size:clamp(30px,6vw,44px);font-weight:900}
+h2{font-size:24px;font-weight:900;display:flex;gap:12px;align-items:baseline}
+h2 .n{font:500 13px/1 "IBM Plex Mono",monospace;color:var(--accent);letter-spacing:.06em}
+h3{font-size:18px;font-weight:600}
+p{margin:0}
+section{display:flex;flex-direction:column;gap:16px}
+.eyebrow{font:500 12px/1.4 "IBM Plex Mono",monospace;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.dek{font-size:18px;color:var(--muted);max-width:62ch}
+header{display:flex;flex-direction:column;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:24px}
+.howto{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.howto b{color:var(--accent)}
+.howto ol{margin:6px 0 0;padding-left:20px}
+.verdict{background:var(--accent);color:#fff;border-radius:12px;padding:22px 22px;display:flex;flex-direction:column;gap:10px}
+:root[data-theme="dark"] .verdict{color:#0B1512}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .verdict{color:#0B1512}}
+.verdict .big{font:900 22px/1.45 "Noto Serif HK",serif}
+.verdict ul{margin:0;padding-left:20px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:700;color:var(--muted);font-size:13px;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;white-space:nowrap}
+.ok{background:var(--accent-soft);color:var(--accent)}
+.warn{background:var(--amber-soft);color:var(--amber)}
+.no{background:var(--red-soft);color:var(--red)}
+.info{background:var(--blue-soft);color:var(--blue)}
+.ev{font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding-left:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card .k{font:500 12px/1 "IBM Plex Mono",monospace;color:var(--accent);letter-spacing:.06em}
+.ep{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;grid-template-columns:86px 1fr;gap:6px 16px}
+.ep .date{font:500 13px/1.4 "IBM Plex Mono",monospace;color:var(--muted)}
+.ep .no{grid-row:span 6;font:900 34px/1 "Noto Serif HK",serif;color:var(--accent);background:none;padding:0}
+.ep h3{font-size:19px}
+.ep dl{margin:0;display:grid;grid-template-columns:72px 1fr;gap:4px 10px;font-size:14.5px}
+.ep dt{color:var(--muted);font-weight:700}
+.ep dd{margin:0}
+@media (max-width:520px){.ep{grid-template-columns:1fr}.ep .no{grid-row:auto}.ep dl{grid-template-columns:1fr}.ep dt{margin-top:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.flow span.s{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.flow span.s.h{border-color:var(--amber);background:var(--amber-soft)}
+.flow .arr{color:var(--muted)}
+ul.tight{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.ask{border:2px solid var(--amber);border-radius:12px;padding:18px;background:var(--surface);display:flex;flex-direction:column;gap:10px}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:13px}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+a{color:var(--accent)}
+.script{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.beat{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.beat:last-child{border-bottom:0}
+.beat .tc{font:500 13px/1.6 "IBM Plex Mono",monospace;color:var(--accent)}
+.beat>div{display:flex;flex-direction:column;gap:8px}
+@media (max-width:520px){.beat{grid-template-columns:1fr;gap:4px}}
+</style>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">錢嘅故仔（暂定名）· EP1 · 调研与脚本 v2 · 2026-11-17 · 撰稿 葉榮添 Tim</div>
+  <h1>英偉達點解次次企喺浪頭？<br>冇咗黃仁勳，會唔會變平庸？</h1>
+  <p class="dek">粤语圈这一周已经有十几条同题片。这一页先看别人拍了什么，再回答我们的内核：英伟达靠什么一次次踩中时代浪潮，这些基因有多少在制度里、有多少在黄仁勋一个人身上，以及这对投资和个人成长有什么启示。后半部分是 10 分钟脚本初稿。</p>
+  <div class="howto">
+    <b>怎么用这一页</b>
+    <ol>
+      <li>第 1 节一分钟看完：本期命题、我们的答案、和同行的区别。</li>
+      <li>第 2–4 节是调研：同行地图、三条基因、「会不会变平庸」的历史参照。</li>
+      <li>第 5 节是脚本初稿（书面中文，粤语化之后再做），第 6 节是要核的数字和合规底线。</li>
+      <li>标签 <span class="tag ok">已核实</span> <span class="tag warn">部分证据</span> <span class="tag no">未核实/推断</span> 是可信度。</li>
+    </ol>
+  </div>
+</header>
+
+<section>
+  <h2><span class="n">01</span>本期一句话</h2>
+  <div class="verdict">
+    <div class="big">英伟达次次企喺浪头，靠的不是预测得准，而是三条基因：先建平台再等浪、永远当自己只剩 30 天、所有信息汇到一个人身上。前两条已经写进制度，第三条就是黄仁勋本人。所以它短期不会平庸；真正的考题是五年后的下一个浪，还有没有人先站在那里。</div>
+    <ul>
+      <li><b>和同行的区别：</b>粤语同行讲了传奇人生、CEO 丑闻前例、接班人、创办人困境、AI 央行，但没有人把「为什么次次踩中」拆成可以检验的机制，再拿来回答「会不会平庸」。</li>
+      <li><b>平庸的定义要先讲清：</b>大公司很少几年内倒下，平庸的意思是错过下一个浪。微软在鲍尔默年代收入照样涨，却错过了手机，股价十年原地踏步。这个定义让命题有答案，不靠喊口号。</li>
+      <li><b>出轨和爆料：</b>全片只用一句交代离场原因，不展开。</li>
+      <li><b>本期守则：</b>守則 #1「睇一間公司，要分清佢嘅本事係喺制度入面，定喺一個人身上。」</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">02</span>粤语同行这一周拍了什么</h2>
+  <p>11/17 在 YouTube 用 8 组粤语和中文关键词按「本周」筛选，去重后 282 条，挑出粤语或香港频道的同题片。播放是抓取时的实数。</p>
+  <div class="tbl"><table>
+    <tr><th>角度</th><th>代表片（频道）</th><th class="num">播放</th><th>和我们的关系</th></tr>
+    <tr><td>八卦 / 间谍</td><td>《黃仁勳落台導火線…》（Yolo 街）；《勳外情 EP.4…》（Finance730）；靖遠開講、新唐人、新聞第一線等</td><td class="num">5–36 万</td><td><span class="tag no">饱和，不碰</span></td></tr>
+    <tr><td>接班人</td><td>《黃仁勳辭職後嘅 Nvidia．Trump 建議由 Tim Cook 頂上》（利世民）</td><td class="num">16.9 万</td><td><span class="tag warn">一句带过</span></td></tr>
+    <tr><td>创办人困境</td><td>《Nvidia 不能失去黃仁勳？他能否強勢回歸？｜創辦人困境》（國際關係教室 Simon Lab）</td><td class="num">10.3 万</td><td><span class="tag warn">最接近我们，内容没看</span></td></tr>
+    <tr><td>传奇人生</td><td>《黃仁勳傳奇人生：從一無所有到AI晶片之王》（肥仔傑）</td><td class="num">5.3 万</td><td><span class="tag warn">发家史已有人讲</span></td></tr>
+    <tr><td>AI 央行</td><td>《英偉達玩「AI央行」 黃仁勳閃辭會爆雷？》（珍Talk）</td><td class="num">6.7 万</td><td><span class="tag warn">做成第三条基因的证据</span></td></tr>
+    <tr><td>宏观 / 美债</td><td>《NVIDIA 嘅 AI 帝國，點解扯上美債危機？》（Coco哥）</td><td class="num">4.1 万</td><td>不碰</td></tr>
+    <tr><td>CEO 丑闻前例</td><td>《黃仁勳辭職：歷屆捲入私人關係醜聞嘅 CEO，結局係點？》（Make or Break Academy）</td><td class="num">3.5 万</td><td><span class="tag no">上一版的主线已被拍</span></td></tr>
+    <tr><td>回归运动</td><td>《黃仁勳辭職四日密謀回歸…》（芒向編輯部）</td><td class="num">5.3 万</td><td>当作「精神领袖」的证据</td></tr>
+    <tr><td>算力监管</td><td>《晶片買唔到就租!…》（Wally Magazine）</td><td class="num">2.4 万</td><td>不碰</td></tr>
+    <tr><td>值不值得买</td><td>《黃仁勳辭職，英偉達蒸發 1.75 萬億：便宜還是陷阱？》（東岳看台）</td><td class="num">1.1 万</td><td><span class="tag no">我们的红线</span></td></tr>
+  </table></div>
+  <p class="ev">播放数为 11/17 抓取 <span class="tag ok">已核实</span>；角度按标题归类，没有逐条看内容 <span class="tag warn">部分证据</span>。<b>上一版定的「分岔路」主线（Intel 对比麦当劳）已经有 Make or Break 拍了</b>，所以这一版把前例降为一个段落，主线改为「基因」。原始片单在 <span class="mono">ep1-yue-search.txt</span>。</p>
+</section>
+
+<section>
+  <h2><span class="n">03</span>为什么次次企喺浪头：三条基因</h2>
+
+  <h3>一个平台，五个浪潮</h3>
+  <div class="tbl"><table>
+    <tr><th>浪潮</th><th>年代</th><th>英伟达站在那里的原因</th></tr>
+    <tr><td>3D 游戏</td><td class="num">1997–2000s</td><td>RIVA 128（1997）、GeForce 256（1999）</td></tr>
+    <tr><td>科学计算</td><td class="num">2006–</td><td>CUDA 让显卡能写通用程序。华尔街多年看不懂，英伟达一直投</td></tr>
+    <tr><td>加密货币挖矿</td><td class="num">2017–18、2021</td><td>同一批显卡。这一浪来得快去得也快</td></tr>
+    <tr><td>深度学习</td><td class="num">2012–</td><td>AlexNet 用英伟达游戏显卡训练，研究者早已在用 CUDA</td></tr>
+    <tr><td>生成式 AI</td><td class="num">2022–</td><td>H100、Blackwell、Rubin，一年一代；先进 AI 芯片约占九成</td></tr>
+  </table></div>
+  <p>五个浪潮跑在同一套东西上：<b>显卡加 CUDA</b>。英伟达不是每次猜中下一个浪，而是很早就造好一块谁都能用的冲浪板，浪从哪边来都能上。</p>
+  <p class="ev">Tim 提供的那张「从游戏、加密货币到人工智能」股价图很适合当画面参考，但图是别人做的，<b>我们要用自己的数据重画</b>，不能直接用。年代为广为人知的公司史，要逐条核原始出处 <span class="tag warn">待核出处</span>；九成市占来自 Al Jazeera 11/12 报道 <span class="tag ok">已核实</span>。</p>
+
+  <div class="grid">
+    <div class="card"><div class="k">基因 1 · 先建平台再等浪</div><h3>押平台，不押产品</h3><p>CUDA 2006 年推出，深度学习要到 2012 年才爆发。黄仁勋自己的说法是去做「零十亿美元市场」，也就是今天还不存在的市场。</p><p><b>在制度里吗？</b>大部分在。CUDA 生态已经 20 年，开发者和程序库不会因为换 CEO 而消失。<span class="tag warn">部分证据</span></p></div>
+    <div class="card"><div class="k">基因 2 · 永远只剩 30 天</div><h3>濒死过一次的危机感</h3><p>公司非官方座右铭是「我們離倒閉只有 30 日」。1990 年代为世嘉做的芯片架构走错，黄仁勋主动去找世嘉 CEO 认错、请对方解约，对方仍然付了 500 万美元，RIVA 128 才把公司救回来（他在 2023 年台大毕业演讲里讲过）。</p><p><b>在制度里吗？</b>一半。一年一代新架构的节奏已经排到未来几年，但危机感是谁在维持，要看接班人。<span class="tag ok">故事已核实</span></p></div>
+    <div class="card"><div class="k">基因 3 · 一个中枢</div><h3>所有信息汇到一个人</h3><p>约 60 名高管直接汇报给他，不做一对一，所有人听到同样的信息。他亲自决定 GPU 分给谁、亲自谈存储和晶圆供应，还用公司现金投资和担保客户，被称为「AI 央行」。</p><p><b>在制度里吗？</b>基本不在。这条基因让英伟达快，也让它离不开他。<span class="tag warn">部分证据</span></p></div>
+  </div>
+
+  <h3>「AI 央行」有多大</h3>
+  <div class="tbl"><table>
+    <tr><th>项目</th><th>规模</th><th>来源</th></tr>
+    <tr><td>对 OpenAI 的股权投资</td><td class="num">300 亿美元</td><td>韩国 Financial News 11/14</td></tr>
+    <tr><td>为 OpenAI 俄亥俄数据中心提供的担保</td><td class="num">最高 1,050 亿美元</td><td>同上</td></tr>
+    <tr><td>对 Anthropic 的投资</td><td class="num">最高 100 亿美元</td><td>同上</td></tr>
+    <tr><td>CoreWeave 股份</td><td class="num">20 亿美元</td><td>同上</td></tr>
+    <tr><td>表外担保（SemiAnalysis 估算）</td><td class="num">约 5,300 亿美元</td><td>SemiAnalysis 11/12</td></tr>
+  </table></div>
+  <p class="ev">前四项是媒体汇总的公开交易 <span class="tag warn">部分证据，要逐笔对公司公告</span>；5,300 亿是一家研究机构的估算 <span class="tag no">未核实</span>，片里只能说「有研究機構估算」。意义在于：<b>央行行长走了，放水的标准会不会变严？</b>韩国 Financial News 的判断是董事会会收紧，依赖英伟达资金的云厂商融资成本会上升。这是观众真正该看的风险，比八卦重要得多。</p>
+</section>
+
+<section>
+  <h2><span class="n">04</span>冇咗老黃，會唔會變平庸？</h2>
+  <p>先定义：<b>平庸不是倒闭，是错过下一个浪。</b>历史上创办人或灵魂人物离开后，有三种结局：</p>
+  <div class="tbl"><table>
+    <tr><th>结局</th><th>例子</th><th>发生了什么</th><th>对英伟达的提醒</th></tr>
+    <tr><td><b>差点死掉</b></td><td>苹果 1985–1997</td><td>乔布斯被挤走，专业经理人接手，十几年后濒临破产，靠乔布斯回归救回</td><td>精神领袖走后，长期押注最先被砍</td></tr>
+    <tr><td><b>赚钱但平庸</b></td><td>微软 鲍尔默年代；Intel 2018 后</td><td>微软收入继续增长，却错过手机；Intel 由 CFO 出身的 CEO 接手，制程优势被台积电拉开</td><td>英伟达临时 CEO 也是 CFO 出身，要看正式人选</td></tr>
+    <tr><td><b>重新找到浪</b></td><td>微软 纳德拉；苹果 库克</td><td>纳德拉押云和 AI，重回顶峰；库克把苹果营运到极致，但没有开出新的浪</td><td>接班人要么懂技术方向，要么把找方向的机制建起来</td></tr>
+  </table></div>
+  <div class="grid">
+    <div class="card"><div class="k">我们的判断 · 短期</div><p>未来两三年不会平庸。新架构路线图已排好，CUDA 护城河还在，需求由客户的资本开支决定，不由 CEO 决定。</p></div>
+    <div class="card"><div class="k">我们的判断 · 长期</div><p>五到十年要打问号。下一个「零十亿美元市场」（机器人、物理 AI，或现在没人看得到的东西）需要有人在没人相信时坚持投十年。SemiAnalysis 的说法是，长期押注需要创办人式的信念，职业经理人要向董事会交代，比较难做。</p></div>
+    <div class="card"><div class="k">观众要看的三个信号</div><p>① 正式 CEO 是谁，懂技术还是管财务；② 董事会对「AI 央行」式投资和担保的态度；③ 核心工程负责人有没有走。</p></div>
+  </div>
+  <p class="ev">苹果、微软、Intel 是公开商业史，具体年份和数字写稿前要核 <span class="tag warn">待核</span>。「判断」是我们的观点，不是预测股价，片里要明确说「我哋嘅睇法」<span class="tag no">推断</span>。</p>
+
+  <h3>11/13 之后的新进展（写稿时要更新）</h3>
+  <div class="tbl"><table>
+    <tr><th>日期</th><th>事件</th><th>可信度</th></tr>
+    <tr><td class="num">11/13–16</td><td>要求黄仁勋回归的网上联署约 18 万人签名，马斯克、Epic 的 Tim Sweeney、YC 的 Garry Tan 等人支持</td><td><span class="tag ok">已核实（CNBC）</span></td></tr>
+    <tr><td class="num">11/14</td><td>董事会表示正在挑选猎头公司物色正式 CEO</td><td><span class="tag ok">已核实（CNBC）</span></td></tr>
+    <tr><td class="num">11/16</td><td>知情人士称董事会不考虑让他回归，专注调查；聘请 Wachtell Lipton 律所调查；特朗普说对他回归持开放态度</td><td><span class="tag ok">已核实（CNBC，董事会部分为知情人士）</span></td></tr>
+    <tr><td class="num">11/16</td><td>有报道称董事会接触了 Arm CEO Rene Haas</td><td><span class="tag no">只在搜索摘要中看到，未核实，不用</span></td></tr>
+    <tr><td class="num">11/17</td><td>季度业绩（美国收市后公布，香港时间 11/18 清晨），第一份没有黄仁勋的成绩单</td><td><span class="tag ok">已核实日期</span></td></tr>
+  </table></div>
+  <p class="ev">18 万人联署本身就是「精神领袖」最好的画面：一家市值四万亿美元的公司，员工和同行在网上请一个人回来。这一段可以用，但不评论该不该回来。</p>
+</section>
+
+<section>
+  <h2><span class="n">05</span>脚本初稿（10 分钟，书面中文）</h2>
+  <p class="ev">约 2,600 字。粤语化、配音节奏和画面细节由剪辑和 Tim 下一步处理。<b>【方括号】</b>是画面提示，<b>〔待核〕</b>是写稿前要核实的数字。</p>
+
+  <div class="script">
+    <div class="beat"><div class="tc">0:00</div><div><h3>开场 · 估一估</h3>
+      <p>【黑底，一件皮衣的剪影慢慢浮现】</p>
+      <p>过去三十年，有一个人几乎每次都站在科技浪潮最前面。游戏、加密货币、人工智能，每一个浪打过来，他已经在浪头等着。</p>
+      <p>11 月 12 号，他离开了自己创办了 33 年的公司。</p>
+      <p>【大数字卡】先考考你：英伟达这三十年，经历过几次股价跌一半以上？留言估一估，答案在片尾。</p>
+    </div></div>
+
+    <div class="beat"><div class="tc">0:30</div><div><h3>问题</h3>
+      <p>黄仁勋为什么离开，这一周大家已经讲得很多了，我们今天不讲。我们只问两个问题：</p>
+      <p>第一，英伟达凭什么次次都踩中时代的浪潮？是运气，是黄仁勋特别会预测，还是有别的原因？</p>
+      <p>第二，没有了黄仁勋，英伟达会不会变成一家平庸的公司？</p>
+      <p>【贯穿图第一次出现：一块冲浪板，上面空着，旁边写「浪」】我是叶荣添 Tim，这里是《钱嘅故仔》。</p>
+    </div></div>
+
+    <div class="beat"><div class="tc">1:00</div><div><h3>第一幕 · 五个浪潮，一块冲浪板</h3>
+      <p>【时间线卡，逐个弹出】1993 年，三个工程师在加州一间 Denny's 餐厅商量创业。他们做的是电脑游戏用的图形芯片。</p>
+      <p>1997 年，RIVA 128 救活了公司。1999 年，GeForce 256 推出，英伟达把它叫做第一颗 GPU。这是第一个浪：3D 游戏。</p>
+      <p>2006 年，英伟达做了一件当时很多人看不懂的事：推出 CUDA，让显卡不只是画图，还可以做各种计算。这件事花了很多钱，好几年都看不到回报。</p>
+      <p>然后浪一个接一个来了。科学家用它算物理和基因；矿工用它挖加密货币；2012 年，多伦多大学的研究者用两块英伟达游戏显卡训练出 AlexNet，深度学习从此起飞；2022 年底 ChatGPT 出现，全世界都在抢英伟达的芯片〔待核：各年份与型号〕。</p>
+      <p>【五个浪潮叠在同一块冲浪板上】你看出来没有？五个浪潮，用的是同一块冲浪板：显卡加 CUDA。英伟达不是每次都猜中下一个浪，而是很早就造好了一块谁都能用的板，浪从哪边来都能上。</p>
+      <p>黄仁勋有个说法，叫「零十亿美元市场」：去做一个今天还不存在、规模是零的市场。CUDA 就是这样一个市场，等了六年才等到深度学习。</p>
+    </div></div>
+
+    <div class="beat"><div class="tc">3:30</div><div><h3>第二幕 · 永远只剩 30 天</h3>
+      <p>第二个原因比较少人讲：这家公司差点死过。</p>
+      <p>1990 年代中，英伟达在帮世嘉做游戏机芯片。做到一半，黄仁勋发现架构根本走错了。他去找世嘉的社长，坦白说我们做错了，请你让我们解约，但我们手上的钱只够撑几个月。对方答应了，而且还是付了 500 万美元。这笔钱让英伟达撑到 RIVA 128 推出。</p>
+      <p>【字卡】从那之后，英伟达有一句非官方座右铭：「我们离倒闭只有 30 天。」</p>
+      <p>一家市值几万亿美元的公司，每天提醒自己只剩 30 天。所以它敢把自己最赚钱的产品淘汰掉，一年就推一代新架构，别人还在追上一代，它已经在做下下代。</p>
+      <p>【換算機】这种速度有多快？〔待核：两代架构之间性能提升倍数，换成生活单位〕</p>
+    </div></div>
+
+    <div class="beat"><div class="tc">5:00</div><div><h3>第三幕 · 一个中枢，一个「AI 央行」</h3>
+      <p>第三个原因，就是这次出事的地方。</p>
+      <p>大部分大公司的 CEO 只有五到七个直接下属。黄仁勋有大约 60 个，而且他不做一对一会议，所有人一起开会，听到同样的信息。整家公司的信息，最后都汇到他一个人身上。</p>
+      <p>不止公司内部。这几年，他亲自决定 GPU 先分给谁，亲自去韩国、台湾谈存储和晶圆，还用英伟达的钱去投资自己的客户：投 OpenAI、投 Anthropic、投云计算公司，再由这些客户买英伟达的芯片。有人把英伟达叫做「AI 央行」〔待核：各笔金额以公司公告为准〕。</p>
+      <p>【贯穿图：冲浪板上站着一个人】所以第三条基因是双刃剑：一个人看得最远、决定得最快，这是英伟达快的原因；同一个人走了，信息、关系、信用都要重新接。</p>
+      <p>这一周有 18 万人在网上联署，请他回来，里面有马斯克，有其他科技公司的老板。董事会的态度是不考虑。一家公司的员工和同行，在网上请一个人回来，你就知道「精神领袖」这四个字有多重。</p>
+    </div></div>
+
+    <div class="beat"><div class="tc">6:30</div><div><h3>第四幕 · 会不会变平庸</h3>
+      <p>那没有了黄仁勋，英伟达会不会变平庸？</p>
+      <p>先讲清楚什么叫平庸。大公司很少几年内就倒下。平庸的意思是：钱照样赚，但错过下一个浪。</p>
+      <p>【三栏卡】历史上有三种结局。苹果在 1985 年挤走乔布斯，十几年后差点破产。微软在鲍尔默年代收入照样增长，却错过了智能手机。也有重新找到浪的：纳德拉接手微软，押对了云和 AI〔待核：年份与数字〕。</p>
+      <p>英伟达的三条基因，第一条，平台和 CUDA，已经是二十年的生态，换 CEO 不会消失。第二条，一年一代的节奏，已经排到未来几年。第三条，那个看得最远的中枢，没有了。</p>
+      <p>所以我们的看法是：短期两三年，英伟达不会平庸。真正的考题在五年后：下一个「零十亿美元市场」出现的时候，还有没有人愿意在所有人都看不懂的时候，坚持投十年？</p>
+      <p>【11/17 业绩补充位，30 秒】〔业绩出来后补：只讲公司公布的收入、指引和管理层原话，不评价股价〕</p>
+    </div></div>
+
+    <div class="beat"><div class="tc">8:00</div><div><h3>同你有咩關係</h3>
+      <p>讲回我们自己。</p>
+      <p>第一，看一家公司，要分清楚它的本事在制度里，还是在一个人身上。在制度里的，人走了还在；在一个人身上的，人走了就要重新证明。这就是所谓的关键人物风险。</p>
+      <p>第二，信一个人没有错，但信仰一个人是感情，信一套机制才是投资。信到用借来的钱去信，就是最危险的那一种。</p>
+      <p>第三，这三条基因放在一个人身上也一样成立：先把能力练好，等机会来；保持一点「只剩 30 天」的危机感；但不要让自己变成团队里唯一一个不能缺的人。</p>
+    </div></div>
+
+    <div class="beat"><div class="tc">9:20</div><div><h3>收尾 · 守则</h3>
+      <p>【公布估一估答案】〔待核：1999 年上市以来跌幅超过 50% 的次数〕</p>
+      <p>【守则字卡 #1】今日的守则：睇一間公司，要分清佢嘅本事係喺制度入面，定喺一個人身上。</p>
+      <p>最后留一个问题给你：没有了黄仁勋，下一个浪来的时候，英伟达还会不会站在浪头？留言讲讲你的看法。</p>
+      <p>【片尾 10 秒赞助时段与声明字卡，和正片隔开】</p>
+    </div></div>
+  </div>
+
+  <h3>标题和封面备选</h3>
+  <div class="tbl"><table>
+    <tr><th>标题</th><th>思路</th></tr>
+    <tr><td><b>英偉達點解次次企喺浪頭？冇咗黃仁勳，會唔會變平庸？｜錢嘅故仔 EP1</b></td><td>推荐。直接是本期命题，和同行的八卦、接班标题完全不同</td></tr>
+    <tr><td>五個浪潮，一塊衝浪板：英偉達嘅三條基因｜錢嘅故仔 EP1</td><td>偏常青，适合长尾和搜索</td></tr>
+    <tr><td>18 萬人聯署請佢返嚟：黃仁勳帶走咗英偉達咩嘢？｜錢嘅故仔 EP1</td><td>借联署热度，点击力度最强；时效短</td></tr>
+  </table></div>
+  <p>封面：一块冲浪板站在大浪前，板上的人只剩一个剪影轮廓，右上角一个大问号。不用黄仁勋照片。</p>
+</section>
+
+<section>
+  <h2><span class="n">06</span>写稿前要核的，和合规底线</h2>
+  <div class="tbl"><table>
+    <tr><th>要核的</th><th>去哪核</th></tr>
+    <tr><td>1993 Denny's、RIVA 128（1997）、GeForce 256（1999）、CUDA（2006）、AlexNet（2012，用的显卡型号）</td><td>英伟达官网公司史、原始论文、当年新闻稿</td></tr>
+    <tr><td>世嘉解约、500 万美元、「30 日」座右铭</td><td>2023 年台大毕业演讲原文或视频</td></tr>
+    <tr><td>约 60 名直属、不做一对一</td><td>黄仁勋本人公开访谈原话（Fortune、Entrepreneur 均有转引）</td></tr>
+    <tr><td>OpenAI、Anthropic、CoreWeave 的投资和担保金额</td><td>英伟达和对方公司的公告、SEC 文件</td></tr>
+    <tr><td>估一估答案：上市以来跌幅超过 50% 的次数</td><td>用历史股价自己算，写明区间</td></tr>
+    <tr><td>苹果、微软、Intel 前例的年份和关键数字</td><td>年报、主流媒体</td></tr>
+    <tr><td>11/17 季度业绩</td><td>英伟达官方新闻稿和电话会记录</td></tr>
+  </table></div>
+  <div class="grid">
+    <div class="card"><span class="tag no">红线</span><p>不讲英伟达股票买不买、值多少；不引用分析师目标价；不复述私生活和间谍指控细节；不用黄仁勋照片、新闻片段和别人做的图表；不评论他该不该回来。</p></div>
+    <div class="card"><span class="tag warn">黄线</span><p>「短期不会平庸、长期打问号」要明确是「我哋嘅睇法」，并且讲的是公司的路，不是股价；「借钱去信」只讲一般原则，不点名任何产品；研究机构估算要说是估算。</p></div>
+    <div class="card"><span class="tag info">持仓披露</span><p>撰稿人如持有英伟达或包含英伟达的 ETF（例如半导体 ETF），要在描述栏写明，或者先问合规怎么处理。</p></div>
+  </div>
+</section>
+
+<footer>
+  来源：<a href="https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition">英伟达公告</a> · <a href="https://www.cnbc.com/2026/11/16/nvidia-ceo-jensen-huang.html">CNBC 11/16（董事会、联署、特朗普）</a> · <a href="https://www.cnbc.com/2026/11/16/nvidia-jensen-huang-return-tech.html">CNBC 回归呼声</a> · <a href="https://en.fnnews.com/news/202611141730429438">Financial News（AI 央行）</a> · <a href="https://newsletter.semianalysis.com/p/nvidia-and-the-world-without-jensen">SemiAnalysis</a> · <a href="https://fortune.com/article/jensen-huang-had-a-strict-no-one-on-one-meetings-rule-for-his-60-direct-reports/">Fortune（60 名直属）</a> · <a href="https://interconnected.blog/jensen-huang-ntu-commencement-speech-2023/">2023 台大演讲</a> · <a href="https://www.aljazeera.com/news/2026/11/12/why-did-nvidia-ceo-jensen-huang-resign-and-who-is-colette-kress">Al Jazeera</a> · <a href="https://finance.yahoo.com/markets/stocks/articles/nvidia-reports-earnings-tuesday-without-164548681.html">Yahoo（11/17 业绩）</a><br>
+  同行片单：11/17 YouTube 抓取，存于 ~/finance-hits/studies/fun-bench/ep1-yue-search.txt。<br>
+  这一版没验证的：Simon Lab、肥仔傑等同行片的具体内容；1993–2022 公司史原始出处；AI 央行各笔金额；前例数字；「Rene Haas」传闻。
+</footer>
+
+</div>
