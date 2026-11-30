@@ -1,0 +1,266 @@
+<title>1973 恒指嘅故仔</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+HK:wght@600;900&family=Noto+Sans+HK:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#F5F7F6; --surface:#FFFFFF; --ink:#18211E; --muted:#5B6863; --line:#D9E0DD;
+  --accent:#0F6B52; --accent-soft:#E2F0EA; --amber:#B76E0E; --amber-soft:#FBF0DE;
+  --red:#B23A2E; --red-soft:#F8E4E1; --blue:#2F5C8F; --blue-soft:#E3ECF6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#111715; --surface:#18201D; --ink:#E5ECE9; --muted:#9AA9A3; --line:#2C3833;
+    --accent:#4FC39A; --accent-soft:#17352B; --amber:#E2A24B; --amber-soft:#3A2C17;
+    --red:#EE7F72; --red-soft:#3D2220; --blue:#83AEE0; --blue-soft:#1C2B3D;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#111715; --surface:#18201D; --ink:#E5ECE9; --muted:#9AA9A3; --line:#2C3833;
+  --accent:#4FC39A; --accent-soft:#17352B; --amber:#E2A24B; --amber-soft:#3A2C17;
+  --red:#EE7F72; --red-soft:#3D2220; --blue:#83AEE0; --blue-soft:#1C2B3D;
+}
+body{background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans HK","PingFang HK","PingFang SC",system-ui,sans-serif;padding-inline:16px;padding-block:32px 64px}
+.wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:48px}
+h1,h2,h3{font-family:"Noto Serif HK","Songti SC",serif;text-wrap:balance;margin:0;line-height:1.3}
+h1{font-size:clamp(30px,6vw,44px);font-weight:900}
+h2{font-size:24px;font-weight:900;display:flex;gap:12px;align-items:baseline}
+h2 .n{font:500 13px/1 "IBM Plex Mono",monospace;color:var(--accent);letter-spacing:.06em}
+h3{font-size:18px;font-weight:600}
+p{margin:0}
+section{display:flex;flex-direction:column;gap:16px}
+.eyebrow{font:500 12px/1.4 "IBM Plex Mono",monospace;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.dek{font-size:18px;color:var(--muted);max-width:62ch}
+header{display:flex;flex-direction:column;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:24px}
+.howto{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.howto b{color:var(--accent)}
+.howto ol{margin:6px 0 0;padding-left:20px}
+.verdict{background:var(--accent);color:#fff;border-radius:12px;padding:22px 22px;display:flex;flex-direction:column;gap:10px}
+:root[data-theme="dark"] .verdict{color:#0B1512}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .verdict{color:#0B1512}}
+.verdict .big{font:900 22px/1.45 "Noto Serif HK",serif}
+.verdict ul{margin:0;padding-left:20px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:700;color:var(--muted);font-size:13px;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;white-space:nowrap}
+.ok{background:var(--accent-soft);color:var(--accent)}
+.warn{background:var(--amber-soft);color:var(--amber)}
+.no{background:var(--red-soft);color:var(--red)}
+.info{background:var(--blue-soft);color:var(--blue)}
+.ev{font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding-left:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card .k{font:500 12px/1 "IBM Plex Mono",monospace;color:var(--accent);letter-spacing:.06em}
+.ep{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;grid-template-columns:86px 1fr;gap:6px 16px}
+.ep .date{font:500 13px/1.4 "IBM Plex Mono",monospace;color:var(--muted)}
+.ep .no{grid-row:span 6;font:900 34px/1 "Noto Serif HK",serif;color:var(--accent);background:none;padding:0}
+.ep h3{font-size:19px}
+.ep dl{margin:0;display:grid;grid-template-columns:72px 1fr;gap:4px 10px;font-size:14.5px}
+.ep dt{color:var(--muted);font-weight:700}
+.ep dd{margin:0}
+@media (max-width:520px){.ep{grid-template-columns:1fr}.ep .no{grid-row:auto}.ep dl{grid-template-columns:1fr}.ep dt{margin-top:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.flow span.s{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.flow span.s.h{border-color:var(--amber);background:var(--amber-soft)}
+.flow .arr{color:var(--muted)}
+ul.tight{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.ask{border:2px solid var(--amber);border-radius:12px;padding:18px;background:var(--surface);display:flex;flex-direction:column;gap:10px}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:13px}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+a{color:var(--accent)}
+.script{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.beat{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.beat:last-child{border-bottom:0}
+.beat .tc{font:500 13px/1.6 "IBM Plex Mono",monospace;color:var(--accent)}
+.beat>div{display:flex;flex-direction:column;gap:8px}
+@media (max-width:520px){.beat{grid-template-columns:1fr;gap:4px}}
+</style>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">錢嘅故仔 · EP4 · 资料包与脚本初稿 · v1 · 2026-11-30 · AI 初稿，数字待 Tim 核 · 暂定 2026-12-20 周日 20:00 播出</div>
+  <h1>跌九成，要升十倍先翻到本：<br>1973 年恒指嘅故仔</h1>
+  <p class="dek">1973 年 3 月恒指见 1,774.96，1974 年 12 月见 150.11，21 个月跌 91.5%。本期不做「历史重演」，只讲一件带得走的事：跌幅和回本幅度不对称。</p>
+  <div class="howto">
+    <b>怎么用这一页（给 Tim 和剪辑）</b>
+    <ol>
+      <li>第 1 节一分钟看完：选了哪个角度、三问结果、本期守則 #4。</li>
+      <li>第 2 节是数字清单（数字 / 出处 / 等级）。<b>1973 年点位主要来自 Robert Fell 1992 年著作的节录（证监会网站）和媒体，不是恒指公司原始日线；上片前请核恒指公司或港交所历史数据。</b>第 3 节是同行扫描、可类比/不可类比表。</li>
+      <li>第 4 节是约 8 分钟脚本（书面中文，粤语化另做），【方括号】是画面提示，〔待核〕是开工前要核的数字。</li>
+      <li>第 5 节是合规清单和待办。标签 <span class="tag ok">已核实</span> <span class="tag warn">部分证据</span> <span class="tag no">未核实/推断</span> 是可信度。出处全表在 <span class="mono">ep4-sources.md</span>。</li>
+    </ol>
+  </div>
+</header>
+
+<section>
+  <h2><span class="n">01</span>角度选择与三问</h2>
+  <div class="tbl"><table>
+    <tr><th>候选角度</th><th>带得走</th><th>对人公道</th><th>离开热点还成立</th><th>结论</th></tr>
+    <tr><td><b>A · 跌幅不对称：跌 91.5% 要升 1,082% 才回本（用 1973 作案例）</b></td><td><span class="tag ok">是</span> 任何人看任何一次大跌都能用，一个除法就算</td><td><span class="tag ok">是</span> 只用指数点位和政府/学者的历史叙述，不点名公司、不点名个人</td><td><span class="tag ok">是</span> 拿掉 1973，换成 2000、2008 都成立</td><td><span class="tag ok">选这个</span></td></tr>
+    <tr><td>B · 全民炒股的故事（恒生银行 1972 年上市超额认购 29 倍、取款排队认购）</td><td><span class="tag warn">半</span> 有趣，但「所以呢」不清晰</td><td><span class="tag ok">是</span></td><td><span class="tag ok">是</span></td><td>做开场钩子和第二幕，不单独做主线</td></tr>
+    <tr><td>C · 「1973 对比今日」：今天像不像 1973？</td><td><span class="tag warn">半</span></td><td><span class="tag no">否</span> 把历史和今日行情并排，等于暗示预测；同行里这类标题很多（见第 3 节），我们不跟</td><td><span class="tag no">否</span> 一两个月后行情变了就过时</td><td>只保留一个克制的「可类比/不可类比」表，不下结论</td></tr>
+  </table></div>
+  <div class="verdict">
+    <div class="big">选 A。理由：它是唯一三问全过的，而且数字都能自己算：1,774.96 → 150.11，−91.5%，回本要 +1,082%（约 11.8 倍）；用同一条公式再算 2021–2022 年恒指的 −52.7%，观众马上有对照。</div>
+    <ul>
+      <li><b>本期守則 #4：</b>「跌得愈深，翻本愈難：跌九成，要升十倍。」（跌幅同回本幅度唔係對稱嘅。）</li>
+      <li><b>红线：</b>不说「今天会不会重演」，不预测任何市场，不荐股、不给目标价；不点名真实个人的亏损；涉及真实公司只写有出处的事实，并标明单一来源。</li>
+      <li><b>一处出处冲突要处理：</b>星岛头条（2025-04）写「合和假股票事件」，SCMP 历史栏目记的是「和記國際（Hutchison International）」伪造股票；证监会网站上 Fell 的节录只写「伪造股票证书」，不写公司名。<b>结论：脚本只说「伪造股票证书被发现」，不点公司名</b>，除非 Tim 找到一手出处。</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">02</span>数字清单</h2>
+  <p class="ev">体检结论：1973 年的数字全是二手（学者著作节录、媒体），一手日线未取得 <span class="tag warn">部分证据</span>；今日恒指和 2021–2022 回撤是我用 yfinance 自算 <span class="tag ok">已核实</span>（Yahoo，未与恒指公司交叉）。算术部分（91.5%、11.8 倍）是公式，<span class="tag ok">已核实</span>，但输入的 1,774.96 和 150.11 的等级见表。</p>
+  <div class="tbl"><table>
+    <tr><th>数字</th><th>出处</th><th>等级</th></tr>
+    <tr><td colspan="3"><b>A · 点位与时间</b></td></tr>
+    <tr><td>1973-03-09 恒指高位 1,774.96；1974 年见 150.11；跌幅超九成，累计 91.54%</td><td>星岛头条 2025-04-13 <a href="https://www.stheadline.com/zh-hans/society/3445890/同你讲故-多图七三股灾股票跌9成-倪匡买一只股惨赔9887年股灾成港股最大跌幅">链接</a>（日期 3 月 9 日写明；低点只写「1974 年」）</td><td><span class="tag warn">部分证据</span></td></tr>
+    <tr><td>1973 年初高位约 1,775；1973 年 12 月跌至约 400；1974 年 12 月创纪录低位 150 点</td><td>Robert Fell《Crisis and Change》(Longman, 1992) 节录，证监会网站 <a href="https://www.sfc.hk/sfc/doc/EN/speeches/public/others/speechbook/chapter1.pdf">PDF</a>，本机已读原文</td><td><span class="tag warn">部分证据</span>（学术著作，非日线）</td></tr>
+    <tr><td>低点日期「1974-12-10」150.11</td><td>仅见于检索摘要，未能打开对应页面；Fell 只写「1974 年 12 月」</td><td><span class="tag no">未核实</span>，脚本只说「1974 年 12 月」</td></tr>
+    <tr><td>算术：150.11 ÷ 1,774.96 = 0.0846，即 −91.54%；1,774.96 ÷ 150.11 = 11.82 倍，回本需 +1,082%；3 月至 12 月 = 21 个月</td><td>自算</td><td><span class="tag ok">已核实</span>（公式；输入见上）</td></tr>
+    <tr><td>1973 年 12 月约 400：400 ÷ 1,774.96 = −77.5%（自算）</td><td>Fell，同上</td><td><span class="tag warn">部分证据</span></td></tr>
+    <tr><td>1981-06-12 收 1,780.55，首次重越 1973 年高位，约 8 年 3 个月</td><td>德文维基转引，检索摘要</td><td><span class="tag no">未核实</span>，只作 〔待核〕备用，不写进正片，或写「约八年」并标注</td></tr>
+    <tr><td colspan="3"><b>B · 全民炒股与四会</b></td></tr>
+    <tr><td>远东交易所 1969-12-17 开业；金银 1971-03-15；九龙 1972-01-05；加上有 1891 年渊源的香港证券交易所，共四会</td><td>Fell，同上</td><td><span class="tag warn">部分证据</span></td></tr>
+    <tr><td>四会 1973 年合计成交 HK$490 亿，约为 1969 年的 25 倍；1973 年有 1,006 名经纪；全年 53 宗公开发售 + 48 宗配售；1974 年成交跌至约 HK$110 亿，不足 1973 年高峰的四分之一</td><td>Fell，同上</td><td><span class="tag warn">部分证据</span></td></tr>
+    <tr><td>恒生银行 1972-06 上市：认购 HK$28 亿，超额 29 倍，约等于政府 1971 年收入的近一半；首日高见 HK$186（面值 100 元股）；存户到别家银行提款去认购</td><td>Fell，同上（引 SCMP 当时报道）</td><td><span class="tag warn">部分证据</span></td></tr>
+    <tr><td>恒指 1969 年 11 月对公众开放；基期 1964-07-31 = 100，起初 33 只成份股</td><td>Fell，同上</td><td><span class="tag warn">部分证据</span></td></tr>
+    <tr><td>1972 年 9 月止，银行贷款逾 20% 以股票作抵押（1973 年 1 月银行监理专员去信各银行）</td><td>检索摘要引述香港历史教材页（hkintexts.histsyn.com），未打开原页</td><td><span class="tag no">未核实</span></td></tr>
+    <tr><td colspan="3"><b>C · 下跌的触发与后果</b></td></tr>
+    <tr><td>1973 年底赎罪日战争与油价大涨结束牛市；「刺破泡沫的一针」是发现伪造股票证书；1974 年信贷收紧泡沫彻底破裂</td><td>Fell，同上</td><td><span class="tag warn">部分证据</span></td></tr>
+    <tr><td>1973 年发现 15.5 万股以上伪造和记国际股票，价值约 260 万元；当日恒指收 606.79，跌 16.79 点</td><td>SCMP「历史上的今天」栏目 <a href="https://www.scmp.com/article/324239/day-history">链接</a>（403，仅见检索摘要，日期未取得）</td><td><span class="tag no">未核实</span>，不用公司名</td></tr>
+    <tr><td>1973 年 1 月委任首位证券事务监察委员；1974-03-01 起《证券条例》《保障投资者条例》生效；买卖人要注册，收到 1,200 宗申请</td><td>Fell，同上</td><td><span class="tag warn">部分证据</span></td></tr>
+    <tr><td>1974 年 7 月四会成立联合会；1986 年四会停市（3 月 27 日收市），统一交易所 4 月 2 日开市</td><td>Fell（联合会）；港交所史（检索摘要，1986 日期）</td><td><span class="tag warn">部分证据</span></td></tr>
+    <tr><td>1973 年 3 月至 1975 年 3 月实质工资下降逾 18%；1978 年回到 1973 年水平</td><td>Fell，同上</td><td><span class="tag warn">部分证据</span></td></tr>
+    <tr><td colspan="3"><b>D · 今日对照（自算）</b></td></tr>
+    <tr><td>恒指 2021-02-17 收 31,084.94 → 2022-10-31 收 14,687.02：<b>−52.7%</b>，回本需 +111.6%（未复权收盘，价格指数）</td><td>yfinance ^HSI，本机 2026-11-30 拉取</td><td><span class="tag ok">已核实</span>（Yahoo，未与恒指公司交叉）</td></tr>
+    <tr><td>恒指 2026-11-27 收 22,694.77，较 2021-02-17 高位 −27.0%</td><td>同上</td><td><span class="tag ok">已核实</span>；播前更新</td></tr>
+  </table></div>
+  <p class="ev">待 Tim 核：⓪ 恒指公司/港交所的 1973–74 日线（高点日期 3 月 9 日、低点具体日期）；① 点位是价格指数，不含股息；1973 年指数只有 33 只成份股，和今日不能直接比点数，脚本里不拿 150 对 22,000 比；② 「全民炒股」的描述只用 Fell 的措辞（排队、超额认购），不扩写；③ 未用：倪匡亏损、「香港天线」、「置地飲牛奶」等——见第 3 节原因。</p>
+</section>
+
+<section>
+  <h2><span class="n">03</span>同行扫描与可类比 / 不可类比</h2>
+  <div class="tbl"><table>
+    <tr><th>项目</th><th>发现</th><th>等级</th></tr>
+    <tr><td>同行扫描（yt-dlp，2 个关键词，各 15 条；原始结果 <span class="mono">ep4-yue-search.txt</span>）</td><td>1973 主题粤语里最高播放：「香港大事之1973（上）」约 53.6 万；「一九七三年三月九號，恒指升到一千七百七十四點，二十一個月後跌剩一百五十點」约 10 万（百科老師傅）；「置地飲牛奶」品牌史约 12.4 万（We Toast HK）。另有大量「1973 重演？」「現在竟與1973年如此相像」「1973 vs 2026」类标题，把历史和今日行情并排（股乾爹 3.8 万、Insight Frontier 4.4 万、翰你看新聞 6.9 万，播放数以检索当日为准）。</td><td><span class="tag ok">已核实</span>（标题和播放数；内容我没看）</td></tr>
+    <tr><td>我们的差异</td><td>同行两种路线：叙事型（置地、电影、人物）和「重演」型。我们走第三条：<b>不叙事到底、不预测，只拿 1973 做一个可算的例子</b>，落到回本公式和今日对照。「置地飲牛奶」有「引发股灾」的因果说法，出处不一，我们不碰因果。</td><td><span class="tag no">推断</span>（需 Tim 看前几条内容确认）</td></tr>
+  </table></div>
+  <h3>今日可类比 / 不可类比</h3>
+  <div class="tbl"><table>
+    <tr><th>可以类比（只说结构，不说今天会怎样）</th><th>不可类比（脚本里要说清）</th></tr>
+    <tr><td><b>数学：</b>任何大跌都是同一条回本公式。<span class="tag ok">已核实</span><br><br><b>资金面：</b>1973 年成交一度是 1969 年的 25 倍，银行借钱给人炒股；今天可以问「买入的钱是自己的还是借的」。〔只提问题，不判断今日〕</td><td><b>监管：</b>1973 年同年才有第一位证券监察委员，1974 年 3 月才有证券条例，当时有四个交易所各自开市；今天是统一交易所和成熟的监管框架。<span class="tag warn">部分证据</span><br><br><b>指数本身：</b>当年成份股 33 只，成交和市值规模和今天不同，点数不能直接比。<br><br><b>宏观：</b>当年叠加石油危机和全球熊市，工资实质下降逾 18%。今天的背景不同，我们不下判断。</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2><span class="n">04</span>脚本 v1（约 8 分钟，书面中文）</h2>
+  <p class="ev">约 2,200 字。粤语化、配音节奏、画面细节由 Tim 和剪辑下一步处理。数字来源序号对应第 2 节的 A–D 组。</p>
+  <div class="script">
+    <div class="beat"><div class="tc">0:00</div><div><h3>开场钩子 · 21 个月</h3>
+      <p>【黑底，一条恒指折线从左边升到顶，再往下掉；顶端标 1,774.96】</p>
+      <p>1973 年 3 月 9 日，恒生指数收在 1,774.96，是当时的新高。到了 1974 年 12 月，指数低见 150 点。〔A，二手：星岛、Fell〕21 个月，跌了 91.5%。〔自算〕</p>
+      <p>一个问题：跌了 91.5%，要升回多少才回到原位？A 91.5%　B 200%　C 1,082%。答案在片尾之前。我是葉榮添 Tim，这里是《錢嘅故仔》。</p>
+    </div></div>
+
+    <div class="beat"><div class="tc">0:50</div><div><h3>全民炒股：四会和排队认购</h3>
+      <p>【老照片感的交易厅，不用真实照片，用自己画的插画；四个交易所名字依次亮起】</p>
+      <p>1969 年底之前，香港主要就一个证券交易所。到 1969 年 12 月远东交易所开业，1971 年金银，1972 年九龙，连同原有的一间，一共四间。〔B，Fell〕1973 年四间合计成交 490 亿元，是 1969 年的约 25 倍。〔B〕</p>
+      <p>1972 年 6 月恒生银行上市，认购额 28 亿元，超额认购 29 倍，约等于当年政府一年收入的近一半；有人为了认购，去别的银行提钱。〔B，Fell 引当时报道〕有观察者当时说，股票的价值和经济指标无关，只看明天能卖什么价。〔Fell 转述，原话不引〕</p>
+      <p>这就是后来人们说的「全民炒股」。这里只记录事实，不评价当年的人。</p>
+    </div></div>
+
+    <div class="beat"><div class="tc">2:30</div><div><h3>顶点和下跌</h3>
+      <p>【折线图：1973 年 3 月 → 1973 年 12 月 → 1974 年 12 月，三个标点：1,775 / 约 400 / 150】</p>
+      <p>1973 年 3 月，恒指约 1,775 点。到了 1973 年 12 月，约 400 点，比高位低大约 77.5%。到了 1974 年 12 月，150 点。〔C，Fell，自算〕</p>
+      <p>当时发生了什么？学者 Robert Fell 的记述是：1973 年底爆发赎罪日战争、油价大涨，全球经济环境转差，牛市结束；伪造股票证书被发现，是刺破泡沫的一针；1974 年信贷收紧，泡沫彻底破裂。成交从 1973 年的 490 亿元，跌到 1974 年约 110 亿元。〔C，转述〕</p>
+      <p>对普通人的影响不只在股票。同一份记述说，1973 年 3 月到 1975 年 3 月，实质工资下降超过 18%。〔C〕</p>
+      <p>政府也是事后才加强规管：1974 年 3 月 1 日起，《证券条例》和《保障投资者条例》生效，买卖人要注册。〔C〕</p>
+      <p>〔注意：伪造股票只说「证书」，不点公司名。〕</p>
+    </div></div>
+
+    <div class="beat"><div class="tc">4:10</div><div><h3>估一估</h3>
+      <p>【大数字卡】如果有一个「恒指基金」，1973 年 3 月 9 日的 100 蚊，到 1974 年 12 月剩几多？A 50 蚊　B 25 蚊　C 8.5 蚊</p>
+      <p>【停两秒】答案 C：约 8.5 蚊。（150.11 ÷ 1,774.96 ≈ 0.0846。）</p>
+      <p>声明：这是「如果」的数学，当年没有这种基金；恒指是价格指数，没计股息；不是任何人的真实经历。</p>
+    </div></div>
+
+    <div class="beat"><div class="tc">4:50</div><div><h3>換算機 · 要升几多才翻到本</h3>
+      <p>【公式字幕：回本要升 = 1 ÷（1 − 跌幅）− 1】</p>
+      <ul class="tight">
+        <li>跌 20%，要升 25% 才回本。</li>
+        <li>跌 50%，要升 100%。</li>
+        <li>恒指 2021 年 2 月 17 日 31,085 到 2022 年 10 月 31 日 14,687，跌 52.7%，要升约 111.6% 才回本。〔D，自算，Yahoo〕</li>
+        <li>跌 91.5%（1973–74），要升 1,082%，约 11.8 倍。〔自算〕</li>
+      </ul>
+      <p>回答开场问题：答案是 C。1973 年那次，指数大约用了八年才重新越过当年高位。〔待核：1981 年 6 月，德文维基转引，未核；若核不到就说「很多年」〕</p>
+      <p>重点不在这个年数，在于这个不对称：跌得愈深，回本愈难，难度是加速上去的。</p>
+    </div></div>
+
+    <div class="beat"><div class="tc">6:10</div><div><h3>镜子 · 有咩同今日一样，有咩唔同</h3>
+      <p>【左右两栏字卡，来自第 3 节表】</p>
+      <p>一样的，是数学：任何一次大跌，都用同一条公式回本。还有一个可以问自己的问题：买入的钱，是自己的，还是借来的？1973 年银行借钱给人炒股的情况，在不同来源里都有提到。〔B；银行贷款占比未核，不报数〕</p>
+      <p>不一样的，有很多：当年同年才有第一位证券监察委员，1974 年才有证券条例，交易所有四间，今天是统一交易所和成熟的监管。指数当时只有 33 只成份股；当年还叠加了石油危机和全球熊市。〔B、C〕</p>
+      <p>所以我们不说「历史会重演」。我们只想你知道一件事：当一个市场跌到九成，数字上是什么意思。</p>
+    </div></div>
+
+    <div class="beat"><div class="tc">7:10</div><div><h3>傾完 · 同你有咩關係</h3>
+      <p>【三张卡】</p>
+      <ul class="tight">
+        <li>第一，看到「跌了 X%」，立刻算「要升多少才回本」。这一步 3 秒钟，用计算机就好。</li>
+        <li>第二，问一句：买入的钱是自己的还是借的？借来的钱，跌的时候你没有选择什么时候离场。（这是常识性提问，不是对任何市场的判断。）</li>
+        <li>第三，历史上的大跌，很多是「外部冲击 + 信用收紧 + 一件小事」叠在一起，才出现。我们不预测，只是记住「一件小事」前面已经有很多条件。（这是 Fell 对 1973 的描述，不是规律。）</li>
+      </ul>
+      <p>以上不是叫你买或不买任何东西，也不是说现在的市场像什么年份。</p>
+    </div></div>
+
+    <div class="beat"><div class="tc">7:50</div><div><h3>收尾 · 守则 #4</h3>
+      <p>【守则字卡 #4】今日的守则：跌得愈深，翻本愈難：跌九成，要升十倍。</p>
+      <p>留个问题：你经历过最深的一次账面下跌，是多少？当时你有算过要升多少才回本吗？留言讲讲。</p>
+      <p>【片尾 10 秒赞助时段与声明字卡，和正片隔开；资料来源字卡：证监会网站 Fell 节录、星岛头条、Yahoo Finance 等】</p>
+    </div></div>
+  </div>
+
+  <h3>标题和封面</h3>
+  <div class="tbl"><table>
+    <tr><th>标题</th><th>思路</th></tr>
+    <tr><td><b>跌九成，要升十倍先翻到本｜1973 恒指嘅故仔｜錢嘅故仔 EP4</b></td><td>推荐。可带走的一句话，不预测</td></tr>
+    <tr><td>21 個月，恒指由 1,775 跌到 150｜錢嘅故仔 EP4</td><td>数字型，利于搜索，对标「百科老師傅」同题材</td></tr>
+    <tr><td>跌咗 50%，要升幾多先翻本？｜錢嘅故仔 EP4</td><td>更常青；缺点是 1973 作为钩子变弱</td></tr>
+  </table></div>
+  <p>封面：一条陡直下落再缓慢爬升的折线，旁边一个写着「+1,082%」的大字；不用真实交易厅照片，不用任何公司标志。</p>
+  <p class="ev">不用的标题：任何带「重演」「又一次」「下一个 1973」「崩」「抄底」的字眼。</p>
+</section>
+
+<section>
+  <h2><span class="n">05</span>合规清单和待办</h2>
+  <div class="grid">
+    <div class="card"><span class="tag no">红线</span><p>不荐股、不说买卖、不给目标价；不预测恒指或任何市场；不说「今天像 1973」「历史重演」；不点名真实个人的亏损（倪匡等不用）；不写任何券商名称和评级。</p></div>
+    <div class="card"><span class="tag warn">黄线</span><p>伪造股票事件只写「证书」，公司名两个来源互相矛盾（和記 vs 合和），一手出处未取得前不点名；「置地飲牛奶」引发股灾的因果说法不用；「估一估」要说是假设性数学；点位是价格指数。</p></div>
+    <div class="card"><span class="tag info">披露（Tim 填）</span><p>① Tim 本人是否持有恒指相关基金/ETF；② 方德是否有相关产品或推广；任何一个「是」，描述栏和片尾都要披露，或先问合规；③ 本期不提券商名称，沿用 EP1 立场。</p></div>
+  </div>
+  <div class="ask">
+    <b>上片前待办（按重要性）</b>
+    <ul class="tight">
+      <li>找恒指公司或港交所的 1973–74 历史日线，核 1,774.96（1973-03-09）和 150.11 的日期，把第 2 节 A 组升级。</li>
+      <li>核伪造股票事件：SCMP 原文（403，未打开）和日期，或香港公共图书馆旧报纸；没核到就保持不点名。</li>
+      <li>1981 年重越高位的日期是否用：核不到就改说「很多年」。</li>
+      <li>看一眼同行前 3 条内容（尤其 53.6 万播放那条和 10 万那条），确认我们的差异点，避免重复他们的核心画面。</li>
+      <li>播出前更新「今日对照」恒指收盘，如有大变动，第 6:10 一幕要重审。</li>
+      <li>Tim 想不想用「全民炒股」一幕里的一手影像：需要自己找有版权许可的素材，我没有。</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  来源：见 <span class="mono">ep4-sources.md</span> · <a href="https://www.sfc.hk/sfc/doc/EN/speeches/public/others/speechbook/chapter1.pdf">Fell《Crisis and Change》节录（证监会网站）</a> · <a href="https://www.stheadline.com/zh-hans/society/3445890/同你讲故-多图七三股灾股票跌9成-倪匡买一只股惨赔9887年股灾成港股最大跌幅">星岛头条</a> · 今日数据：Yahoo Finance via yfinance，^HSI 日 K，2026-11-30 拉取。<br>
+  这一版没验证的：恒指公司一手日线；低点具体日期；伪造股票涉事公司；1981 年重越高位；银行抵押贷款占比；粤语同行的实际内容。
+</footer>
+
+</div>
