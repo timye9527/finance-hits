@@ -7,6 +7,13 @@
 页头期数卡片可以在各期之间跳转(每期是独立页面 `weeks/<周>.html`),缩略图直接从 YouTube 加载。
 源码仓库(公开):https://github.com/timye9527/finance-hits
 
+## 云端采集(2026-12 起)
+`collect_api.py` 用 YouTube 官方接口(Data API v3)在云端采集,输出和 `collect.py` 完全相同,`build.py` 不用改。
+密钥存在云端环境的 Network secrets(`www.googleapis.com`,header `X-Goog-Api-Key`),不进仓库;在 Mac 上跑设 `YOUTUBE_API_KEY`。
+没有机器人验证,所以不需要 `backfill.py`。频道名单统一放在 `channels.py`,两个采集脚本共用。
+W49 对比:接口版覆盖了 Mac 版全部 56 条,另多出 13 条(Mac 漏抓 7 条、上周切段 6 条),爆款/差一口气/投流判定完全一致。
+判断「直播回放 vs 首映」:首映的 publishedAt 与开播时间相差几秒,直播回放要播完才发布(约晚一小时)。
+
 ## 自动更新(已配置好,不用管)
 每周只会真跑一次,但有**三个触发时机**,哪个先到算哪个:
 
