@@ -11,17 +11,20 @@
   studies/interview-bench/radar/ —— 本地私有(.git/info/exclude 排除),own_series.json 里的
   自家栏目只在这里抓、存、比,含自家的全量快照也只写这里。
 
-做法:每档栏目拉一次播放列表(flat,一次请求就有每集播放),新出现的集再补抓日期/点赞/评论。
+做法(2026-12 起走 YouTube Data API,和 collect_api.py 同一把密钥,云端可跑,每周约 60 额度):
+每档栏目拉一次播放列表,逐集拿准确日期/播放/点赞/评论(每周全部刷新)。
 每周存一份快照,和上周快照相减得到每集周增量。
 
 运行:  python3 interviews.py            # 写 data/interviews/<上一ISO周>.json + 打印摘要
        python3 interviews.py --no-fetch  # 只用已有数据重算(调试用)
 """
-import argparse, datetime, json, pathlib, re, statistics, subprocess, sys
+import argparse, datetime, json, os, pathlib, re, statistics, sys, urllib.error, urllib.parse, urllib.request
 
 ROOT = pathlib.Path(__file__).parent
 OUT = ROOT / "data" / "interviews"
-YT = "/opt/anaconda3/bin/yt-dlp"
+API = "https://www.googleapis.com/youtube/v3/"
+KEY = os.environ.get("YOUTUBE_API_KEY")   # 云端走环境的 network secret(X-Goog-Api-Key),本机才需要设这个
+META = {}
 TODAY = datetime.date.today()
 ISO = (TODAY - datetime.timedelta(days=7)).isocalendar()
 WEEK = f"{ISO[0]}-W{ISO[1]:02d}"
@@ -54,29 +57,59 @@ CJK = re.compile(r"[\u3400-\u9fff]")
 META_KEEP = ["id", "title", "upload_date", "view_count", "like_count", "comment_count", "duration", "description"]
 
 
-def flat(pl):
-    p = subprocess.run([YT, "--flat-playlist", "-J", "--no-warnings", "--extractor-args", "youtubetab:approximate_date",
-                        f"https://www.youtube.com/playlist?list={pl}"],
-                       capture_output=True, text=True, timeout=300)
-    if p.returncode != 0 or not p.stdout.strip():
+def call(endpoint, **params):
+    if KEY:
+        params["key"] = KEY
+    url = API + endpoint + "?" + urllib.parse.urlencode(params)
+    with urllib.request.urlopen(url, timeout=30) as r:
+        return json.load(r)
+
+
+def seconds(iso):
+    m = re.fullmatch(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", iso or "")
+    if not m:
         return None
-    return [e for e in (json.loads(p.stdout).get("entries") or []) if e and e.get("id")]
+    d, h, mi, se = (int(x or 0) for x in m.groups())
+    return d * 86400 + h * 3600 + mi * 60 + se
+
+
+def flat(pl):
+    """一个播放列表的全部集数(官方接口):playlistItems 拿 id,videos.list 一次补齐日期/播放/赞/评论/时长。
+    已删除或私享的集 videos.list 不返回,直接跳过。完整元数据存进 META,full_meta 不再另外请求。"""
+    ids, token = [], None
+    try:
+        while True:
+            q = dict(part="contentDetails", playlistId=pl, maxResults=50)
+            if token:
+                q["pageToken"] = token
+            d = call("playlistItems", **q)
+            ids += [it["contentDetails"]["videoId"] for it in d.get("items", [])]
+            token = d.get("nextPageToken")
+            if not token:
+                break
+        out = []
+        for i in range(0, len(ids), 50):
+            for v in call("videos", part="snippet,statistics,contentDetails", id=",".join(ids[i:i + 50])).get("items", []):
+                sn, st = v["snippet"], v.get("statistics", {})
+                num = lambda k: int(st[k]) if k in st else None
+                META[v["id"]] = {"id": v["id"], "title": sn.get("title"),
+                                 "upload_date": sn["publishedAt"][:10].replace("-", ""),
+                                 "view_count": num("viewCount"), "like_count": num("likeCount"),
+                                 "comment_count": num("commentCount"),
+                                 "duration": seconds(v.get("contentDetails", {}).get("duration")),
+                                 "description": (sn.get("description") or "")[:600]}
+                out.append({"id": v["id"], "title": sn.get("title"), "view_count": num("viewCount")})
+        return out
+    except urllib.error.HTTPError as e:
+        if e.code in (400, 401, 403):
+            print(f"[api] HTTP {e.code} -- 密钥失效或额度用完? {e.read()[:200]!r}", file=sys.stderr)
+        return None
+    except (urllib.error.URLError, TimeoutError, ValueError):
+        return None
 
 
 def full_meta(ids):
-    got = {}
-    for i in range(0, len(ids), 20):
-        batch = ids[i:i + 20]
-        p = subprocess.run([YT, "-j", "--skip-download", "--no-warnings", "--ignore-errors", "--sleep-requests", "0.5"]
-                           + [f"https://www.youtube.com/watch?v={x}" for x in batch], capture_output=True, text=True, timeout=1200)
-        for line in p.stdout.splitlines():
-            try:
-                d = json.loads(line)
-            except ValueError:
-                continue
-            got[d["id"]] = {k: d.get(k) for k in META_KEEP}
-            got[d["id"]]["description"] = (d.get("description") or "")[:600]
-    return got
+    return {i: META[i] for i in ids if i in META}
 
 
 def paid(v, l, c):
@@ -86,16 +119,21 @@ def paid(v, l, c):
         return None
     if l >= 1000:
         return False
+    # 2026-11-16 起与 build.py classify() 同一条:赞率低且评论几乎为零(≤0.2/千)才算;娱乐向访谈赞率低但评论正常,不标
     lr, cr = l / v * 1000, (c or 0) / v * 1000
     line = 4 if v >= 5e5 else 7 if v >= 1e5 else 8 if v >= 3e4 else 6
-    return (lr < line and cr < 0.5) or (v >= 3e4 and (c or 0) <= 5)
+    return (v >= 15000 and lr < line and cr < 0.2) or (v >= 3e4 and (c or 0) <= 5 and lr < 8)
 
 
 def guests():
-    try:
-        people = json.loads(KOL.read_text()).get("people", [])
-    except (OSError, ValueError):
-        return []
+    # 本机有 kol-desk 的别名表就用它;云端没有,退回仓库里的 interview_guests.json(只有公开人名,首批取自 W50 本机雷达的同嘉宾名单)
+    people = []
+    for f in (KOL, ROOT / "interview_guests.json"):
+        try:
+            people = json.loads(f.read_text()).get("people", [])
+            break
+        except (OSError, ValueError):
+            continue
     out = []
     for p in people:
         names = [a for a in ([p.get("name")] + (p.get("aliases") or [])) if a and len(a) >= 3]
@@ -171,6 +209,10 @@ def main():
     # 这种集补抓一次单集信息(默认给原语言标题),抓到后有了 upload_date 就不会再重抓。
     retitle = [i for i, s in store.items() if i in views and not s.get("upload_date")
                and s.get("title") and not CJK.search(s["title"]) and i not in need]
+    if not a.no_fetch:   # 接口每次都拿到全部集的元数据,直接全量刷新
+        for i, m in META.items():
+            store.setdefault(i, {}).update(m)
+        need = recent = retitle = []
     if not a.no_fetch and (need or recent or retitle):
         print(f"[meta] new {len(need)} + refresh {len(recent)} + 原文标题 {len(retitle)}", flush=True)
         for i, m in full_meta(need + recent + retitle).items():
@@ -213,7 +255,7 @@ def main():
                                          if (j := sum(1 for e in last90 if e["paid"] is not None)) else None)})
     same = same_guest(eps)
     snap = {"week": WEEK, "generated": datetime.datetime.now().isoformat(timespec="seconds"),
-            "range": [WEEK_START.isoformat(), WEEK_END.isoformat()], "prev": prev[-1].stem if prev else None,
+            "range": [WEEK_START.isoformat(), WEEK_END.isoformat()], "prev": prev[-1] if prev else None,
             "errors": errors, "views": views, "new": new, "slow_burn": slow, "series": table, "same_guest": same}
     if not a.no_fetch and len(views) < 100:
         print(f"FATAL: only {len(views)} episodes -- refusing to write snapshot.", file=sys.stderr)
