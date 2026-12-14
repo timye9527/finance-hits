@@ -128,18 +128,6 @@ h2 .cnt { color: var(--muted); font-weight: 400; font-size: 15px; margin-left: 8
 /* 2026-12 汇报→决策→落地 */
 .copybtn { margin-left: 12px; vertical-align: middle; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--c-hit); background: var(--hit-bg); border: 1px solid color-mix(in srgb, var(--c-hit) 35%, transparent); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
 .copybtn.done { color: var(--c-good); }
-.decgrid { display: grid; gap: 12px; }
-.dec { display: flex; gap: 14px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--c-near); border-radius: 14px; padding: 16px 18px; }
-.decno { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--c-near); color: #fff; font-weight: 800; display: grid; place-items: center; }
-.decbody { min-width: 0; flex: 1; }
-.dec h3 { font-size: 17px; line-height: 1.4; }
-.dec .rec { margin-top: 6px; font-size: 15px; font-weight: 600; }
-.rectag { font-size: 12px; font-weight: 800; color: #fff; background: var(--c-good); border-radius: 6px; padding: 1px 7px; margin-right: 8px; }
-.decwhy { margin: 8px 0 0; padding-left: 1.1em; color: var(--ink2); font-size: 13.5px; display: grid; gap: 4px; }
-.decmeta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; margin: 10px 0 0; font-size: 13px; }
-.decmeta dt { color: var(--muted); font-size: 12px; font-weight: 700; }
-.decmeta dd { margin: 0; }
-.dec .proof { padding-top: 10px; }
 .tdlist { display: grid; gap: 12px; }
 .td { display: grid; grid-template-columns: 200px 1fr; gap: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
 .tdthumb img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 9px; display: block; background: var(--grid); }
@@ -168,7 +156,7 @@ table.pb details summary { cursor: pointer; color: var(--c-hit); font-size: 12.5
 table.pb details ul { margin: 6px 0 0; padding-left: 1.1em; font-size: 12.5px; color: var(--ink2); display: grid; gap: 3px; min-width: 220px; }
 @media (max-width: 720px) {
   .td { grid-template-columns: 1fr; } .tdthumb { max-width: 180px; }
-  .tdparts { grid-template-columns: 1fr 1fr; } .decmeta { grid-template-columns: 1fr; }
+  .tdparts { grid-template-columns: 1fr 1fr; }
   .copybtn { display: block; margin: 8px 0 0; }
 }
 @media print { .copybtn { display: none; } }
@@ -350,7 +338,7 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
 </header>
 
 <div class="jumpbar"><nav class="jumpnav" aria-label="页面快捷导航">
-  <a href="#brief">30 秒复盘</a><a href="#decide">要拍板</a><a href="#teardown">爆款拆解</a><a href="#formats">三类节目</a><a href="#playbook">打法库</a><a href="#gaps">题材空位</a><a href="#review">上期复盘</a><a href="#hits">爆款证据</a><a href="#shows">新节目</a><a href="#topics">选题与标题</a><a href="#radar">投流识别</a><a href="#interviews">访谈雷达</a><a href="#en">英文雷达</a><a href="#channels">频道体检</a><a href="#method">口径说明</a>
+  <a href="#brief">30 秒复盘</a><a href="#teardown">爆款拆解</a><a href="#formats">三类节目</a><a href="#playbook">打法库</a><a href="#gaps">题材空位</a><a href="#review">上期复盘</a><a href="#hits">爆款证据</a><a href="#shows">新节目</a><a href="#topics">选题与标题</a><a href="#radar">投流识别</a><a href="#interviews">访谈雷达</a><a href="#en">英文雷达</a><a href="#channels">频道体检</a><a href="#method">口径说明</a>
 </nav></div>
 
 <section id="brief" class="brief">
@@ -362,18 +350,13 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
 · 访谈:财富传承、遗产税这类「家里的钱」访谈,在 HKET 做到 17.9 万,是访谈里少见的非行情题。
 · 短片:本地工程造假、命案这类社会新闻懒人包评论多,但赞率低,适合拉讨论,不适合拿爆款。
 
-要拍板:
-1. 12 月内要不要上一期「2027 运程」？ 建议:做,12/28 前上线。
-2. 直播结束后,整集要不要也放上「影片」页？ 建议:试 4 周,切段照发。
-3. 要不要跟 Finance730 碰地缘、军工这类非财经题？ 建议:不开新线,只在访谈里请嘉宾讲「对港股、对钱包有什么影响」。
-
 爆款拆解:
 · Finance730 14.5w:同一次录影的下集,讲本地救市和「恒指穿兩萬」,是讲美股那集(5.9 万)的 2.5 倍。 → 访谈:上下集里本地题那集,标题放一个极端数字加嘉宾一句原话。
 · AASTOCKS 9.5w:年底运程窗口,师傅给出明确判断「先升後跌」,不是泛泛讲运势。 → 访谈:12 月内做一期,标题写年份、生肖和一个具体判断。
 · RagaFinance財經台 8.8w:整集放上「影片」页,赞率 36.7,是熟客一次看完全场;同日切段只有 1.5 万。 → 直播:直播结束后整集也上「影片」页,标题写主持阵容。
 · 熊麗萍Conita 3.7w:标题只写了日期仍有 3.7 万:观众是冲熊麗萍和每周六这个档期来的。 → 直播:直播固定周几、固定栏目名,先攒熟客;熟客够了标题好坏影响才会变小。
 
-全文:https://timye9527.github.io/finance-hits/weeks/2026-W50.html">复制周会版</button></h2>
+全文:https://timye9527.github.io/finance-hits/weeks/2026-W50.html">复制分享文字</button></h2>
   <div class="statgrid">
   <div class="stat"><b>5</b><span>自然爆款</span><small>三项全达标</small></div>
   <div class="stat paidstat"><b>1</b><span>疑似投流</span><small>本周新增内容</small></div>
@@ -385,42 +368,6 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
   </div>
 </section>
 
-
-<section id="decide">
-  <h2>本周要拍板<span class="cnt">周会只讨论这几件</span></h2>
-  <p class="secdesc">每件给出建议和依据;不同意就改建议,但要当场定下做不做、谁来做。下期「上期复盘」按「怎么算成」检查。</p>
-  <div class="decgrid">
-  <article class="dec"><div class="decno">1</div><div class="decbody">
-    <h3>12 月内要不要上一期「2027 运程」？</h3>
-    <p class="rec"><span class="rectag">建议</span>做,<strong>12/28 前上线</strong>。</p>
-    <ul class="decwhy"><li>AASTOCKS 李應聰羊年部署 9.5 万,本周爆款第三</li><li>InvesTalk 蘇民峰「2027羊年」累计 38.0 万;光大讲十二生肖那集 65.2 万</li><li>打法库里是「季节性」打法:窗口只到农历新年前</li></ul>
-    <dl class="decmeta">
-      <div><dt>不做的代价</dt><dd>窗口一年一次,过了农历新年就没有。</dd></div>
-      <div><dt>怎么算成</dt><dd>上线一周的播放超过同栏目中位数的 2 倍。</dd></div>
-    </dl>
-    <div class="proof"><b>参考</b><a href="https://www.youtube.com/watch?v=caGe3x0okKc" target="_blank" rel="noopener">AASTOCKS · 9.5w</a></div>
-  </div></article>
-  <article class="dec"><div class="decno">2</div><div class="decbody">
-    <h3>直播结束后,整集要不要也放上「影片」页？</h3>
-    <p class="rec"><span class="rectag">建议</span><strong>试 4 周</strong>,切段照发。</p>
-    <ul class="decwhy"><li>Raga 两次整集上传:9/29 8.1 万、12/10 8.8 万</li><li>同日切段都只有 1.3–1.5 万</li><li>成本只是多传一个文件</li></ul>
-    <dl class="decmeta">
-      <div><dt>不做的代价</dt><dd>几乎没有;不试就不知道整集能不能带来新观众。</dd></div>
-      <div><dt>怎么算成</dt><dd>4 周后整集平均播放高于同期切段平均。</dd></div>
-    </dl>
-    <div class="proof"><b>参考</b><a href="https://www.youtube.com/watch?v=47JnF7Bzi5w" target="_blank" rel="noopener">RagaFinance財經台 · 8.8w</a></div>
-  </div></article>
-  <article class="dec"><div class="decno">3</div><div class="decbody">
-    <h3>要不要跟 Finance730 碰地缘、军工这类非财经题？</h3>
-    <p class="rec"><span class="rectag">建议</span><strong>不开新线</strong>,只在访谈里请嘉宾讲「对港股、对钱包有什么影响」。</p>
-    <ul class="decwhy"><li>Finance730 许楨这条线有 4 条过 9 万,最高 19.2 万;本周「中國空軍十大神兵」9.5 万、赞率 18.5</li><li>但题材立场敏感,看这类内容的人不一定是想投资开户的人</li></ul>
-    <dl class="decmeta">
-      <div><dt>不做的代价</dt><dd>放掉一类稳定流量,但不影响主线。</dd></div>
-      <div><dt>怎么算成</dt><dd>不设判据,每月看一次这条线是否继续稳定。</dd></div>
-    </dl>
-    <div class="proof"><b>参考</b><a href="https://www.youtube.com/watch?v=KpJ-O4RBDxg" target="_blank" rel="noopener">Finance730 · 9.5w</a></div>
-  </div></article></div>
-</section>
 
 <section id="teardown">
   <h2>爆款拆解<span class="cnt">拆成能照做的零件</span></h2>
@@ -563,8 +510,8 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
 </section>
 
 <section id="signals">
-  <h2>关键变化<span class="cnt">支撑本周判断的 5 条信号</span></h2>
-  <div class="tgrid"><div class="tcard"><div class="tnum">1</div><div><h4>施永青《股壇C見》「恒指最壞恐穿兩萬點?」14.5 万</h4><p>【已核实】本周中文区最高,74 条评论。</p></div></div><div class="tcard"><div class="tnum">2</div><div><h4>AASTOCKS 李應聰羊年部署 9.5 万</h4><p>【已核实】年底运程窗口第二个验证。</p></div></div><div class="tcard"><div class="tnum">3</div><div><h4>Raga《一名經人》整集 8.8 万,切段 1.5 万</h4><p>【已核实】第二次出现整集远高于切段。</p></div></div><div class="tcard"><div class="tnum">4</div><div><h4>访谈雷达上线:HKET 访谈 17.9 万</h4><p>【已核实】HKET 下周起进爆款统计。</p></div></div><div class="tcard"><div class="tnum">5</div><div><h4>本周爆款 5 条</h4><p>【已核实】疑似投流 1 条(老虎证券)。</p></div></div></div>
+  <h2>关键变化<span class="cnt">支撑本周判断的 6 条信号</span></h2>
+  <div class="tgrid"><div class="tcard"><div class="tnum">1</div><div><h4>施永青《股壇C見》「恒指最壞恐穿兩萬點?」14.5 万</h4><p>【已核实】本周中文区最高,74 条评论。</p></div></div><div class="tcard"><div class="tnum">2</div><div><h4>AASTOCKS 李應聰羊年部署 9.5 万</h4><p>【已核实】年底运程窗口第二个验证。</p></div></div><div class="tcard"><div class="tnum">3</div><div><h4>Raga《一名經人》整集 8.8 万,切段 1.5 万</h4><p>【已核实】第二次出现整集远高于切段。</p></div></div><div class="tcard"><div class="tnum">4</div><div><h4>访谈雷达上线:HKET 访谈 17.9 万</h4><p>【已核实】HKET 下周起进爆款统计。</p></div></div><div class="tcard"><div class="tnum">5</div><div><h4>Finance730 地缘、军工线稳定过 9 万</h4><p>【已核实】许楨这条线 4 条过 9 万,最高 19.2 万;本周「中國空軍十大神兵」9.5 万、赞率 18.5。题材立场敏感,看的人不一定是想投资的人【推断】。</p></div></div><div class="tcard"><div class="tnum">6</div><div><h4>本周爆款 5 条</h4><p>【已核实】疑似投流 1 条(老虎证券)。</p></div></div></div>
 </section>
 
 <section id="shows">
@@ -1702,7 +1649,7 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
 <script>
 document.addEventListener("click", function (e) {
   var b = e.target.closest && e.target.closest(".copybtn"); if (!b) return;
-  var t = b.getAttribute("data-text"), done = function () { b.textContent = "已复制"; b.classList.add("done"); setTimeout(function () { b.textContent = "复制周会版"; b.classList.remove("done"); }, 1800); };
+  var t = b.getAttribute("data-text"), done = function () { b.textContent = "已复制"; b.classList.add("done"); setTimeout(function () { b.textContent = "复制分享文字"; b.classList.remove("done"); }, 1800); };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fallback); else fallback();
   function fallback() { var a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); done(); } catch (x) {} a.remove(); }
 });

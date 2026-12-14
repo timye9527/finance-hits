@@ -564,29 +564,6 @@ formats_section = f"""
 </section>""" if formats else ""
 
 # ---- 2026-12 改版:汇报→决策→落地 ----
-# 本周要拍板: the 2-3 calls the weekly meeting has to make, each with a recommendation,
-# the evidence, what skipping it costs, and how next week's review will check it.
-decisions = cur.get("decisions", [])
-def _dec_card(i, d):
-    why = "".join(f"<li>{rich(_plain(x))}</li>" for x in d.get("why", []))
-    return f"""
-  <article class="dec"><div class="decno">{i}</div><div class="decbody">
-    <h3>{esc(d.get('q', ''))}</h3>
-    <p class="rec"><span class="rectag">建议</span>{rich(d.get('rec', ''))}</p>
-    {f'<ul class="decwhy">{why}</ul>' if why else ''}
-    <dl class="decmeta">
-      {f'<div><dt>不做的代价</dt><dd>{esc(d.get("cost", ""))}</dd></div>' if d.get('cost') else ''}
-      {f'<div><dt>怎么算成</dt><dd>{esc(d.get("check", ""))}</dd></div>' if d.get('check') else ''}
-    </dl>
-    {f'<div class="proof"><b>参考</b>{action_sources(d)}</div>' if action_sources(d) else ''}
-  </div></article>"""
-decisions_section = f"""
-<section id="decide">
-  <h2>本周要拍板<span class="cnt">周会只讨论这几件</span></h2>
-  <p class="secdesc">每件给出建议和依据;不同意就改建议,但要当场定下做不做、谁来做。下期「上期复盘」按「怎么算成」检查。</p>
-  <div class="decgrid">{''.join(_dec_card(i + 1, d) for i, d in enumerate(decisions))}</div>
-</section>""" if decisions else ""
-
 # 爆款拆解: why each of this week's top hits worked, broken into reusable parts,
 # and which of our lines can borrow it. Formula keys are free-form (选题/钩子/包装/形式).
 teardowns = cur.get("teardowns", [])
@@ -640,14 +617,11 @@ playbook_section = f"""
   </table></div>
 </section>""" if PLAYBOOK.get("rules") and WEEK == _latest else ""
 
-# 周会版: plain text of the brief, decisions and teardowns for pasting into the meeting chat.
+# 分享文字: plain text of the brief and teardowns for pasting into the team chat.
 def _meeting_text():
     L = [f"【粤语财经爆款周报 {cur.get('label', WEEK)}】{cur.get('range', '')}", "", "一句话:" + _plain(brief.get("headline", ""))]
     for x in brief.get("so_what", []):
         L.append(f"· {x.get('to', '')}:{_plain(x.get('say', ''))}")
-    if decisions:
-        L += ["", "要拍板:"]
-        L += [f"{i + 1}. {d.get('q', '')} 建议:{re.sub(r'[*]', '', d.get('rec', ''))}" for i, d in enumerate(decisions)]
     if teardowns:
         L += ["", "爆款拆解:"]
         for t in teardowns:
@@ -658,14 +632,14 @@ def _meeting_text():
 COPY_JS = '''<script>
 document.addEventListener("click", function (e) {
   var b = e.target.closest && e.target.closest(".copybtn"); if (!b) return;
-  var t = b.getAttribute("data-text"), done = function () { b.textContent = "已复制"; b.classList.add("done"); setTimeout(function () { b.textContent = "复制周会版"; b.classList.remove("done"); }, 1800); };
+  var t = b.getAttribute("data-text"), done = function () { b.textContent = "已复制"; b.classList.add("done"); setTimeout(function () { b.textContent = "复制分享文字"; b.classList.remove("done"); }, 1800); };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fallback); else fallback();
   function fallback() { var a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); done(); } catch (x) {} a.remove(); }
 });
 </script>
 '''
-meeting_btn = (f'<button class="copybtn" type="button" data-text="{esc(_meeting_text())}">复制周会版</button>'
-               if brief.get("headline") and (decisions or teardowns) else "")
+meeting_btn = (f'<button class="copybtn" type="button" data-text="{esc(_meeting_text())}">复制分享文字</button>'
+               if brief.get("headline") and teardowns else "")
 
 # 题材空位提醒: topics already hot elsewhere that no Cantonese channel has done in full
 gaps = cur.get("gaps", [])
@@ -931,18 +905,6 @@ h2 .cnt {{ color: var(--muted); font-weight: 400; font-size: 15px; margin-left: 
 /* 2026-12 汇报→决策→落地 */
 .copybtn {{ margin-left: 12px; vertical-align: middle; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--c-hit); background: var(--hit-bg); border: 1px solid color-mix(in srgb, var(--c-hit) 35%, transparent); border-radius: 999px; padding: 4px 12px; cursor: pointer; }}
 .copybtn.done {{ color: var(--c-good); }}
-.decgrid {{ display: grid; gap: 12px; }}
-.dec {{ display: flex; gap: 14px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--c-near); border-radius: 14px; padding: 16px 18px; }}
-.decno {{ flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--c-near); color: #fff; font-weight: 800; display: grid; place-items: center; }}
-.decbody {{ min-width: 0; flex: 1; }}
-.dec h3 {{ font-size: 17px; line-height: 1.4; }}
-.dec .rec {{ margin-top: 6px; font-size: 15px; font-weight: 600; }}
-.rectag {{ font-size: 12px; font-weight: 800; color: #fff; background: var(--c-good); border-radius: 6px; padding: 1px 7px; margin-right: 8px; }}
-.decwhy {{ margin: 8px 0 0; padding-left: 1.1em; color: var(--ink2); font-size: 13.5px; display: grid; gap: 4px; }}
-.decmeta {{ display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; margin: 10px 0 0; font-size: 13px; }}
-.decmeta dt {{ color: var(--muted); font-size: 12px; font-weight: 700; }}
-.decmeta dd {{ margin: 0; }}
-.dec .proof {{ padding-top: 10px; }}
 .tdlist {{ display: grid; gap: 12px; }}
 .td {{ display: grid; grid-template-columns: 200px 1fr; gap: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }}
 .tdthumb img {{ width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 9px; display: block; background: var(--grid); }}
@@ -971,7 +933,7 @@ table.pb details summary {{ cursor: pointer; color: var(--c-hit); font-size: 12.
 table.pb details ul {{ margin: 6px 0 0; padding-left: 1.1em; font-size: 12.5px; color: var(--ink2); display: grid; gap: 3px; min-width: 220px; }}
 @media (max-width: 720px) {{
   .td {{ grid-template-columns: 1fr; }} .tdthumb {{ max-width: 180px; }}
-  .tdparts {{ grid-template-columns: 1fr 1fr; }} .decmeta {{ grid-template-columns: 1fr; }}
+  .tdparts {{ grid-template-columns: 1fr 1fr; }}
   .copybtn {{ display: block; margin: 8px 0 0; }}
 }}
 @media print {{ .copybtn {{ display: none; }} }}
@@ -1153,7 +1115,7 @@ footer {{ margin-top: 40px; color: var(--muted); font-size: 12.5px; }}
 </header>
 
 <div class="jumpbar"><nav class="jumpnav" aria-label="页面快捷导航">
-  <a href="#brief">30 秒复盘</a>{'<a href="#decide">要拍板</a>' if decisions else ''}{'<a href="#teardown">爆款拆解</a>' if teardowns else ''}{'<a href="#formats">三类节目</a>' if formats else ''}{'<a href="#playbook">打法库</a>' if playbook_section else ''}{action_jump}{'<a href="#gaps">题材空位</a>' if gaps else ''}{'<a href="#review">上期复盘</a>' if review else ''}<a href="#hits">爆款证据</a>{'<a href="#shows">新节目</a>' if shows else ''}<a href="#topics">选题与标题</a><a href="#radar">投流识别</a>{'<a href="#interviews">访谈雷达</a>' if iv_section else ''}<a href="#en">英文雷达</a><a href="#channels">频道体检</a><a href="#method">口径说明</a>
+  <a href="#brief">30 秒复盘</a>{'<a href="#teardown">爆款拆解</a>' if teardowns else ''}{'<a href="#formats">三类节目</a>' if formats else ''}{'<a href="#playbook">打法库</a>' if playbook_section else ''}{action_jump}{'<a href="#gaps">题材空位</a>' if gaps else ''}{'<a href="#review">上期复盘</a>' if review else ''}<a href="#hits">爆款证据</a>{'<a href="#shows">新节目</a>' if shows else ''}<a href="#topics">选题与标题</a><a href="#radar">投流识别</a>{'<a href="#interviews">访谈雷达</a>' if iv_section else ''}<a href="#en">英文雷达</a><a href="#channels">频道体检</a><a href="#method">口径说明</a>
 </nav></div>
 
 <section id="brief" class="brief">
@@ -1166,7 +1128,6 @@ footer {{ margin-top: 40px; color: var(--muted); font-size: 12.5px; }}
   </div>
 </section>
 
-{decisions_section}
 {teardowns_section}
 {formats_section}
 {playbook_section}
