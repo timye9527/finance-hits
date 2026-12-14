@@ -1,0 +1,1329 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>粤语财经爆款周报 · 2026-W50</title>
+<meta name="description" content="每周追踪粤语财经频道的真实爆款、投流信号、选题机会与可执行建议。">
+<meta property="og:title" content="粤语财经爆款周报 · 2026-W50">
+<meta property="og:description" content="真实爆款、投流信号、选题机会与下周行动，一页完成复盘。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://timye9527.github.io/finance-hits/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="粤语财经爆款周报 · 2026-W50">
+<meta name="twitter:description" content="真实爆款、投流信号、选题机会与下周行动，一页完成复盘。">
+<meta name="twitter:image" content="https://timye9527.github.io/finance-hits/og.png">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink2: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axisc: #c3c2b7; --border: rgba(11,11,11,.10);
+  --c-hit: #2a78d6; --c-near: #eda100; --c-paid: #e34948; --c-miss: #898781; --c-good: #006300; --c-mid: #4a3aa7;
+  --mid-bg: rgba(74,58,167,.10);
+  --hit-bg: rgba(42,120,214,.09); --near-bg: rgba(237,161,0,.12); --paid-bg: rgba(227,73,72,.09);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d0d0d; --surface: #1a1a19; --ink: #fff; --ink2: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axisc: #383835; --border: rgba(255,255,255,.10);
+    --c-hit: #3987e5; --c-near: #c98500; --c-paid: #e66767; --c-good: #0ca30c; --c-mid: #9085e9;
+    --mid-bg: rgba(144,133,233,.15);
+    --hit-bg: rgba(57,135,229,.14); --near-bg: rgba(201,133,0,.16); --paid-bg: rgba(230,103,103,.13);
+  }
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.65 system-ui, -apple-system, "PingFang SC", "Segoe UI", sans-serif; }
+a { color: inherit; }
+a:focus-visible, summary:focus-visible { outline: 3px solid color-mix(in srgb, var(--c-hit) 45%, transparent); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 28px 20px 80px; }
+header.top { padding: 34px 0 10px; }
+.ownlink { margin-left: 12px; font-weight: 600; letter-spacing: 0; font-size: 12.5px; color: var(--ink2); text-decoration: none; border-bottom: 1px dashed var(--muted); }
+.ownlink:hover { color: var(--c-hit); }
+.kicker { color: var(--c-hit); font-weight: 700; letter-spacing: .12em; font-size: 13px; }
+h1 { font-size: 34px; line-height: 1.25; margin: 6px 0 10px; }
+.sub { color: var(--ink2); max-width: 72ch; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.badge { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 5px 14px; font-size: 13px; color: var(--ink2); }
+.badge b { color: var(--ink); }
+.weeks { margin-top: 22px; display: flex; gap: 10px; align-items: stretch; overflow-x: auto; padding-bottom: 4px; }
+.wklab { align-self: center; font-size: 12px; color: var(--muted); letter-spacing: .1em; flex: 0 0 auto; padding-right: 2px; }
+.wk { flex: 0 0 auto; display: flex; flex-direction: column; gap: 2px; min-width: 132px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 14px; text-decoration: none; color: var(--ink2); transition: border-color .12s, transform .12s; }
+.wk b { font-size: 15px; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+.wkr { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.wkh { font-size: 12.5px; color: var(--ink2); }
+.wknew { font-size: 10px; font-weight: 700; letter-spacing: .05em; color: var(--c-hit);
+         background: var(--hit-bg); border-radius: 4px; padding: 1px 5px; }
+.wk.cur { border-color: var(--c-hit); box-shadow: inset 0 0 0 1px var(--c-hit); }
+.wk.cur b { color: var(--c-hit); }
+a.wk:hover { border-color: var(--c-hit); transform: translateY(-1px); }
+.jumpbar { position: sticky; top: 0; z-index: 10; margin: 18px -20px 0; padding: 9px 20px;
+            background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(14px);
+            border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.jumpnav { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.jumpnav::-webkit-scrollbar { display: none; }
+.jumpnav a { flex: 0 0 auto; text-decoration: none; color: var(--ink2); font-size: 12.5px; font-weight: 650;
+              padding: 5px 10px; border-radius: 999px; }
+.jumpnav a:hover { color: var(--c-hit); background: var(--hit-bg); }
+section { scroll-margin-top: 58px; }
+h2 { font-size: 22px; margin: 54px 0 6px; }
+h2 .cnt { color: var(--muted); font-weight: 400; font-size: 15px; margin-left: 8px; }
+.secdesc { color: var(--ink2); margin-bottom: 18px; max-width: 78ch; font-size: 14px; }
+/* executive brief */
+.brief { scroll-margin-top: 58px; }
+.brief h2 { margin-top: 34px; }
+.eyebrow { color: var(--c-hit); font-size: 12px; font-weight: 800; letter-spacing: .1em; margin-bottom: -48px; }
+.statgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; }
+.stat { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: baseline;
+         background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+.stat b { grid-row: 1 / span 2; font-size: 28px; line-height: 1; color: var(--c-hit); font-variant-numeric: tabular-nums; }
+.stat span { font-weight: 750; font-size: 13.5px; line-height: 1.2; }
+.stat small { color: var(--muted); font-size: 11.5px; line-height: 1.3; }
+.stat.paidstat b { color: var(--c-paid); } .stat.growthstat b { color: var(--c-good); font-size: 24px; }
+.verdict { margin-top: 12px; padding: 20px 22px; border-radius: 16px; color: #fff;
+            background: linear-gradient(125deg, #10243e, #1f5799); box-shadow: 0 12px 30px rgba(20,66,116,.16); }
+.verdict .label { display: inline-block; color: #bcd9ff; font-size: 12px; font-weight: 800; letter-spacing: .08em; margin-bottom: 5px; }
+.verdict h3 { font-size: 20px; line-height: 1.4; }
+.verdict p { color: #dceaff; margin-top: 5px; font-size: 14px; max-width: 78ch; }
+.sowhat { list-style: none; padding: 0; margin-top: 12px; display: grid; gap: 7px; }
+.sowhat li { display: flex; gap: 10px; align-items: baseline; color: #dceaff; font-size: 14.5px; line-height: 1.5; }
+.sowhat b { flex: 0 0 auto; font-size: 12px; color: #10243e; background: #bcd9ff; border-radius: 999px; padding: 1px 9px; }
+.action p.do { color: var(--ink); font-size: 14.5px; line-height: 1.55; }
+.action details.why { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.action details.why summary { cursor: pointer; font-weight: 650; }
+.action details.why p { margin-top: 6px; color: var(--ink2); font-size: 13px; }
+.gapst { font-size: 12px; font-weight: 800; border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+.gapst.open { color: var(--c-good); background: color-mix(in srgb, var(--c-good) 12%, transparent); }
+.gapst.closed { color: var(--muted); background: color-mix(in srgb, var(--muted) 14%, transparent); }
+.fmtgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.fmt { min-width: 0; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--c-hit); border-radius: 14px; padding: 16px 18px; }
+.fmthead { display: flex; align-items: baseline; gap: 8px; }
+.fmttag { font-size: 12px; font-weight: 800; color: var(--c-hit); background: var(--hit-bg); border-radius: 999px; padding: 2px 9px; }
+.fmt h3 { font-size: 16px; line-height: 1.4; }
+.fmt h4 { font-size: 12px; color: var(--muted); letter-spacing: .06em; margin: 12px 0 4px; }
+.fmt ul { margin: 0; padding-left: 1.1em; display: grid; gap: 5px; font-size: 13.5px; }
+.fmt ul.seen { color: var(--ink2); }
+.fmt ul.moves li { font-weight: 600; }
+@media (max-width: 900px) { .fmtgrid { grid-template-columns: 1fr; } }
+/* review */
+.rvlist { display: grid; gap: 10px; }
+.rv { display: flex; gap: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+.rvst { flex: 0 0 auto; align-self: flex-start; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 3px 10px; }
+.rvst.ok { color: var(--c-good); background: color-mix(in srgb, var(--c-good) 12%, transparent); }
+.rvst.bad { color: var(--c-paid); background: var(--paid-bg); }
+.rvst.part { color: var(--c-near); background: var(--near-bg); }
+.rvst.wait { color: var(--muted); background: color-mix(in srgb, var(--muted) 14%, transparent); }
+.rv h4 { font-size: 15px; margin-bottom: 3px; } .rv p { color: var(--ink2); font-size: 13.5px; }
+/* shows */
+.showgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.show { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+.showhead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.showhead h4 { font-size: 16px; }
+.showst { margin-left: auto; font-size: 12px; font-weight: 800; color: var(--c-hit); }
+.eps { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 8px; }
+.ep { display: flex; flex-direction: column; min-width: 64px; background: var(--hit-bg); border-radius: 8px; padding: 5px 9px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.ep b { font-size: 11px; color: var(--c-hit); }
+.show p { color: var(--ink2); font-size: 13.5px; }
+/* english radar */
+.ergrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.er { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--c-mid); border-radius: 14px; padding: 16px 18px; }
+.erhead { display: flex; gap: 8px; align-items: baseline; justify-content: space-between; }
+.erhead h4 { font-size: 15.5px; }
+.erst { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--c-mid); background: var(--mid-bg); border-radius: 999px; padding: 2px 9px; }
+.erev { color: var(--ink2); font-size: 13.5px; margin-top: 6px; }
+.erang { font-size: 13.5px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); }
+.erang b { color: var(--c-mid); margin-right: 8px; font-size: 12px; }
+/* action board */
+.actiongrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+.action { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border);
+           border-top: 3px solid var(--c-hit); border-radius: 14px; padding: 16px 18px; }
+.actionmeta { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+.priority { color: var(--c-hit); background: var(--hit-bg); font-weight: 800; border-radius: 999px; padding: 2px 8px; }
+.action h3 { font-size: 16px; line-height: 1.4; margin: 12px 0 6px; }
+.action p { color: var(--ink2); font-size: 13.5px; }
+.proof { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: auto; padding-top: 14px; font-size: 11.5px; }
+.proof b { color: var(--muted); margin-right: 2px; }
+.proof a { color: var(--c-hit); text-decoration: none; background: var(--hit-bg); border-radius: 5px; padding: 2px 6px; }
+/* tldr */
+.tgrid { display: grid; gap: 12px; margin-top: 16px; }
+.tcard { display: flex; gap: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+.tnum { flex: 0 0 30px; height: 30px; border-radius: 8px; background: var(--hit-bg); color: var(--c-hit); font-weight: 800; display: grid; place-items: center; }
+.tcard h4 { font-size: 15.5px; margin-bottom: 3px; }
+.tcard p { color: var(--ink2); font-size: 14px; }
+/* cards */
+.cards { display: grid; gap: 14px; }
+.card { display: flex; gap: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+.card.hero { flex-direction: column; gap: 10px; }
+.card.hero .thumbwrap { width: 100%; max-height: 380px; }
+.thumbwrap { position: relative; flex: 0 0 210px; width: 210px; border-radius: 10px; overflow: hidden; align-self: flex-start; }
+.card.hero .thumbwrap { width: 100%; flex: none; }
+.thumbwrap img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+.rank { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,.72); color: #fff; font-weight: 800; border-radius: 8px; padding: 2px 10px; font-size: 14px; }
+.cbody { flex: 1; min-width: 0; }
+.chiprow { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.chip { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 10px; }
+.chip.sm { flex: 0 0 auto; align-self: flex-start; margin-top: 2px; }
+.chip.hit { background: var(--hit-bg); color: var(--c-hit); }
+.chip.near { background: var(--near-bg); color: var(--c-near); }
+.chip.paid { background: var(--paid-bg); color: var(--c-paid); }
+.chip.miss { background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
+.chip.mid { background: var(--mid-bg); color: var(--c-mid); }
+/* keyword tables */
+td.kw { font-weight: 700; white-space: nowrap; }
+.kwsrc { display: block; color: var(--muted); font-size: 12px; margin-top: 1px; }
+.hookgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.hookcard { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+.hookcard h4 { font-size: 15px; margin-bottom: 10px; }
+.hooklist { display: flex; flex-direction: column; gap: 7px; }
+.hk { display: flex; align-items: baseline; gap: 8px; font-size: 13.5px; }
+.hk b { color: var(--ink); min-width: 74px; }
+.hk i { font-style: normal; color: var(--muted); font-size: 12.5px; }
+.hk em { font-style: normal; margin-left: auto; color: var(--c-hit); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.chip.ghost { background: transparent; border: 1px solid var(--border); color: var(--ink2); font-weight: 500; }
+.chip.gap { background: var(--near-bg); color: var(--c-near); font-weight: 600; }
+.chip.lang { background: transparent; border: 1px dashed var(--border); color: var(--muted); font-weight: 500; }
+.chip.emo { background: var(--hit-bg); color: var(--c-hit); font-weight: 600; }
+.card h3 { font-size: 16.5px; line-height: 1.45; margin-bottom: 8px; }
+.card.hero h3 { font-size: 20px; }
+.card h3 a, .row a { text-decoration: none; }
+.card h3 a:hover, .row a:hover { text-decoration: underline; }
+.metrics { display: flex; flex-wrap: wrap; gap: 14px; color: var(--ink2); font-size: 13.5px; }
+.metrics b { color: var(--ink); font-size: 15px; }
+.m.lpk b { color: var(--c-hit); }
+.m.grow { color: var(--c-good); } .m.grow b { color: var(--c-good); }
+.m.stale { color: var(--muted); font-size: 12.5px; }
+.m.flat { color: var(--c-paid); } .m.flat b { color: var(--c-paid); }
+.tags { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 12px; color: var(--c-hit); background: var(--hit-bg); border-radius: 6px; padding: 1px 8px; }
+.note { margin-top: 9px; color: var(--ink2); font-size: 13.5px; border-left: 3px solid var(--grid); padding-left: 10px; }
+.note.sm { margin-top: 5px; }
+/* compact rows */
+.rows { display: grid; gap: 10px; }
+.row { display: flex; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+.rmain { min-width: 0; }
+.rmain > a { font-weight: 600; text-decoration: none; font-size: 14.5px; line-height: 1.45; display: block; }
+.rmeta { color: var(--muted); font-size: 12.5px; }
+.rdelta { margin-top: 4px; font-size: 12.5px; }
+/* chart */
+.chartbox { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 14px 8px; }
+.legend { display: flex; flex-wrap: wrap; gap: 18px; padding: 4px 10px 10px; font-size: 13px; color: var(--ink2); }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; }
+svg { width: 100%; height: auto; display: block; }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.axis { stroke: var(--axisc); stroke-width: 1.5; }
+.tick { fill: var(--muted); font-size: 12px; }
+.dlabel { fill: var(--ink2); font-size: 12px; font-weight: 600; }
+.dot { stroke: var(--surface); stroke-width: 2; }
+.ref { stroke: var(--axisc); stroke-dasharray: 5 4; stroke-width: 1.4; }
+.ref.danger { stroke: var(--c-paid); opacity: .75; }
+.ref.breakout { stroke: var(--c-hit); opacity: .8; stroke-dasharray: 2 4; }
+.reflabel { fill: var(--muted); font-size: 12px; font-weight: 600; }
+.reflabel.danger { fill: var(--c-paid); }
+.reflabel.breakout { fill: var(--c-hit); }
+/* themes & patterns */
+.themes { display: grid; gap: 12px; }
+.theme { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+.thead { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 6px; }
+.theme h4 { font-size: 16px; }
+.theme p { color: var(--ink2); font-size: 14px; }
+.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.pat { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+.pat h4 { margin-bottom: 4px; font-size: 15.5px; }
+.pat p { color: var(--ink2); font-size: 13.5px; }
+.ex { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+.ex span { font-size: 12.5px; color: var(--c-hit); background: var(--hit-bg); border-radius: 6px; padding: 2px 8px; }
+/* table */
+.tblwrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+table { border-collapse: collapse; width: 100%; min-width: 880px; font-size: 13.5px; }
+th, td { text-align: left; padding: 9px 12px; border-top: 1px solid var(--grid); vertical-align: top; }
+thead th { border-top: none; color: var(--muted); font-size: 12.5px; white-space: nowrap; position: sticky; top: 0; background: var(--surface); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.paidnum { color: var(--c-paid); font-weight: 700; }
+td.dim { color: var(--muted); white-space: nowrap; }
+td a { text-decoration: none; font-weight: 600; }
+.notecell { color: var(--ink2); font-size: 12.8px; min-width: 300px; }
+.excl { color: var(--c-paid); font-size: 13.5px; margin-top: 10px; }
+.warn { color: var(--c-near); }
+/* footer */
+.method { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; margin-top: 16px; }
+.method h4 { margin: 12px 0 4px; } .method h4:first-child { margin-top: 0; }
+.method p, .method li { color: var(--ink2); font-size: 14px; }
+.method code { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 1px 7px; font-size: 12.5px; }
+footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
+@media (max-width: 720px) {
+  .wrap { padding: 16px 14px 64px; }
+  header.top { padding-top: 22px; }
+  .jumpbar { margin-left: -14px; margin-right: -14px; padding-left: 14px; padding-right: 14px; }
+  .statgrid { grid-template-columns: repeat(2, 1fr); }
+  .stat { padding: 12px; } .stat b { font-size: 24px; }
+  .stat.growthstat b { font-size: 20px; }
+  .actiongrid { grid-template-columns: 1fr; }
+  .action { min-height: 0; }
+  .card { flex-direction: column; }
+  .thumbwrap { width: 100%; flex: none; }
+  h1 { font-size: 26px; }
+  h2 { font-size: 20px; scroll-margin-top: 54px; }
+  h2 .cnt { display: block; margin-left: 0; margin-top: 2px; font-size: 13px; }
+  .eyebrow { margin-bottom: -46px; }
+  .tcard { padding: 14px; gap: 10px; }
+  .tnum { flex-basis: 26px; width: 26px; height: 26px; }
+  .verdict { padding: 17px; } .verdict h3 { font-size: 17px; }
+  .chartbox { overflow-x: auto; }
+  .chartbox svg { min-width: 680px; }
+}
+@media print {
+  :root { color-scheme: light; --bg:#fff; --surface:#fff; --ink:#000; --ink2:#333; --muted:#666; }
+  .wrap { max-width: none; padding: 0; } .weeks, .jumpbar { display: none; }
+  header.top { padding-top: 0; } section, article, .tcard, .stat, .theme, .pat { break-inside: avoid; }
+  .verdict { background: #eef5ff; color: #10243e; box-shadow: none; }
+  .verdict .label, .verdict p { color: #254e7f; } a { text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">粤语财经 YOUTUBE 情报站<a class="ownlink" href="https://claude.ai/artifact/6tRcCLTcfiPC7T4rDnLLcL" target="_blank" rel="noopener">自家频道体检(内部)→</a></div>
+  <h1>爆款周报 · 2026-W50</h1>
+  <p class="sub">统计窗口 (上周  做对照)。榜单以粤语频道为主,普通话账号打标对照,英文 Podcast 顶流单列为选题预警雷达。</p>
+  <div class="badges">
+    <span class="badge">爆款标准:播放 ≥ <b>3w</b> · 评论 ≥ <b>20</b> · 点赞 ≥ <b>1k</b></span>
+    <span class="badge">基础投流红线:赞/千播 &lt; <b>8</b></span>
+    <span class="badge">监测频道 <b>27</b> 个 · 入库视频 <b>57</b> 条</span>
+    <span class="badge">数据采集 <b>2026.12.14</b></span>
+  </div>
+  <nav class="weeks"><span class="wklab">期数</span><span class="wk cur"><b>50 周<span class="wknew">最新</span></b><span class="wkr"></span><span class="wkh">5 条爆款</span></span><a class="wk" href="2026-W49.html"><b>49 周</b><span class="wkr">11.30 – 12.06</span><span class="wkh">5 条爆款</span></a><a class="wk" href="2026-W48.html"><b>48 周</b><span class="wkr">11.23 – 11.29</span><span class="wkh">4 条爆款</span></a><a class="wk" href="2026-W47.html"><b>47 周</b><span class="wkr">11.16 – 11.22</span><span class="wkh">7 条爆款</span></a><a class="wk" href="2026-W46.html"><b>46 周</b><span class="wkr">11.09 – 11.15</span><span class="wkh">3 条爆款</span></a><a class="wk" href="2026-W45.html"><b>45 周</b><span class="wkr">11.02 – 11.08</span><span class="wkh">10 条爆款</span></a><a class="wk" href="2026-W44.html"><b>44 周</b><span class="wkr">10.26 – 11.01</span><span class="wkh">3 条爆款</span></a><a class="wk" href="2026-W43.html"><b>43 周</b><span class="wkr">10.19 – 10.25</span><span class="wkh">5 条爆款</span></a><a class="wk" href="2026-W42.html"><b>42 周</b><span class="wkr">10.12 – 10.18</span><span class="wkh">5 条爆款</span></a><a class="wk" href="2026-W41.html"><b>41 周</b><span class="wkr">10.05 – 10.11</span><span class="wkh">7 条爆款</span></a><a class="wk" href="2026-W40.html"><b>40 周</b><span class="wkr">09.28 – 10.04</span><span class="wkh">8 条爆款</span></a><a class="wk" href="2026-W39.html"><b>39 周</b><span class="wkr">09.21 – 09.27</span><span class="wkh">6 条爆款</span></a><a class="wk" href="2026-W38.html"><b>38 周</b><span class="wkr">09.14 – 09.20</span><span class="wkh">6 条爆款</span></a><a class="wk" href="2026-W37.html"><b>37 周</b><span class="wkr">09.07 – 09.13</span><span class="wkh">5 条爆款</span></a><a class="wk" href="2026-W36.html"><b>36 周</b><span class="wkr">08.31 – 09.06</span><span class="wkh">5 条爆款</span></a><a class="wk" href="2026-W35.html"><b>35 周</b><span class="wkr">08.24 – 08.30</span><span class="wkh">5 条爆款</span></a><a class="wk" href="2026-W34.html"><b>34 周</b><span class="wkr">08.17 – 08.23</span><span class="wkh">4 条爆款</span></a><a class="wk" href="2026-W33.html"><b>33 周</b><span class="wkr">08.10 – 08.16</span><span class="wkh">3 条爆款</span></a><a class="wk" href="2026-W32.html"><b>32 周</b><span class="wkr">08.03 – 08.09</span><span class="wkh">2 条爆款</span></a><a class="wk" href="2026-W31.html"><b>31 周</b><span class="wkr">07.27 – 08.02</span><span class="wkh">7 条爆款</span></a><a class="wk" href="2026-W30.html"><b>30 周</b><span class="wkr">07.20 – 07.26</span><span class="wkh">4 条爆款</span></a><a class="wk" href="2026-W29.html"><b>29 周</b><span class="wkr">07.13 – 07.19</span><span class="wkh">4 条爆款</span></a></nav>
+</header>
+
+<div class="jumpbar"><nav class="jumpnav" aria-label="页面快捷导航">
+  <a href="#brief">30 秒复盘</a><a href="#hits">爆款证据</a><a href="#topics">选题与标题</a><a href="#radar">投流识别</a><a href="#en">英文雷达</a><a href="#channels">频道体检</a><a href="#method">口径说明</a>
+</nav></div>
+
+<section id="brief" class="brief">
+  <div class="eyebrow">EXECUTIVE BRIEF</div>
+  <h2>30 秒复盘</h2>
+  <div class="statgrid">
+  <div class="stat"><b>5</b><span>自然爆款</span><small>三项全达标</small></div>
+  <div class="stat paidstat"><b>1</b><span>疑似投流</span><small>本周新增内容</small></div>
+  <div class="stat"><b>3</b><span>可测试样本</span><small>中腰部 + 差一口气</small></div>
+  <div class="stat growthstat"><b>+80.5w</b><span>长尾冠军</span><small>小Lin说 单条周增量</small></div></div>
+  <div class="verdict">
+    <span class="label">本周判断</span>
+    <h3>本周录得 5 条自然爆款、1 条疑似投流；先看真实增长，再看表面播放。</h3>
+    <p>下周优先从已经被数据验证、但粤语区仍未充分供给的角度里选一个做小成本测试。</p>
+  </div>
+</section>
+
+
+
+
+
+
+<section id="signals">
+  <h2>关键变化<span class="cnt">支撑本周判断的 0 条信号</span></h2>
+  <div class="tgrid"></div>
+</section>
+
+
+<section id="hits">
+  <h2>本周爆款榜<span class="cnt"> · 三项全达标 5 条</span></h2>
+  <p class="secdesc">同时满足播放 ≥3w、评论 ≥20、点赞 ≥1k 的中文内容,按播放量排序。</p>
+  <div class="cards">
+    <article class="card hero st-hit">
+      <a class="thumbwrap" href="https://www.youtube.com/watch?v=4FgBeDEmYI0" target="_blank" rel="noopener">
+        <img loading="lazy" src="https://i.ytimg.com/vi/4FgBeDEmYI0/hq720.jpg" alt="國家隊救市失靈？恒指最壞恐穿兩萬點？林少陽：等兩因素現轉機；施永青籲做好三件事：你托市托得多少次呢｜港股｜A股｜23小時交易｜港交所｜美股｜加息｜股壇C見（Part 2/2）｜20261210" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/4FgBeDEmYI0/mqdefault.jpg'">
+        <span class="rank">1</span>
+      </a>
+      <div class="cbody">
+        <div class="chiprow">
+          <span class="chip hit">爆款</span>
+          <span class="chip ghost">Finance730</span>
+          <span class="chip ghost">12.10</span>
+
+        </div>
+        <h3><a href="https://www.youtube.com/watch?v=4FgBeDEmYI0" target="_blank" rel="noopener">國家隊救市失靈？恒指最壞恐穿兩萬點？林少陽：等兩因素現轉機；施永青籲做好三件事：你托市托得多少次呢｜港股｜A股｜23小時交易｜港交所｜美股｜加息｜股壇C見（Part 2/2）｜20261210</a></h3>
+        <div class="metrics"><span class="m"><b>14.5w</b> 播放</span><span class="m"><b>1,206</b> 赞</span><span class="m"><b>74</b> 评论</span><span class="m lpk"><b>8.3</b> 赞/千播</span></div>
+        
+        
+      </div>
+    </article>
+    <article class="card  st-hit">
+      <a class="thumbwrap" href="https://www.youtube.com/watch?v=KpJ-O4RBDxg" target="_blank" rel="noopener">
+        <img loading="lazy" src="https://i.ytimg.com/vi/KpJ-O4RBDxg/mqdefault.jpg" alt="【中國空軍十大神兵－空軍篇】中國戰鬥機引擎推力媲美美軍F-22？深度解構中國航空工業的突破丨殲35丨殲10CSE丨殲15T丨空警600丨鷹擊21E/S丨渦扇15丨渦扇21丨珠海航展 丨楨觀天下丨許楨" >
+        <span class="rank">2</span>
+      </a>
+      <div class="cbody">
+        <div class="chiprow">
+          <span class="chip hit">爆款</span>
+          <span class="chip ghost">Finance730</span>
+          <span class="chip ghost">12.8</span>
+
+        </div>
+        <h3><a href="https://www.youtube.com/watch?v=KpJ-O4RBDxg" target="_blank" rel="noopener">【中國空軍十大神兵－空軍篇】中國戰鬥機引擎推力媲美美軍F-22？深度解構中國航空工業的突破丨殲35丨殲10CSE丨殲15T丨空警600丨鷹擊21E/S丨渦扇15丨渦扇21丨珠海航展 丨楨觀天下丨許楨</a></h3>
+        <div class="metrics"><span class="m"><b>9.5w</b> 播放</span><span class="m"><b>1,757</b> 赞</span><span class="m"><b>82</b> 评论</span><span class="m lpk"><b>18.5</b> 赞/千播</span></div>
+        
+        
+      </div>
+    </article>
+    <article class="card  st-hit">
+      <a class="thumbwrap" href="https://www.youtube.com/watch?v=caGe3x0okKc" target="_blank" rel="noopener">
+        <img loading="lazy" src="https://i.ytimg.com/vi/caGe3x0okKc/mqdefault.jpg" alt="【李應聰師傅🧧羊年・投資部署】2027羊年 股市先升後跌？赤馬紅羊劫＋「7」字震盪密碼曝光！｜玄學｜AASTOCKS｜中文字幕｜" >
+        <span class="rank">3</span>
+      </a>
+      <div class="cbody">
+        <div class="chiprow">
+          <span class="chip hit">爆款</span>
+          <span class="chip ghost">AASTOCKS</span>
+          <span class="chip ghost">12.7</span>
+
+        </div>
+        <h3><a href="https://www.youtube.com/watch?v=caGe3x0okKc" target="_blank" rel="noopener">【李應聰師傅🧧羊年・投資部署】2027羊年 股市先升後跌？赤馬紅羊劫＋「7」字震盪密碼曝光！｜玄學｜AASTOCKS｜中文字幕｜</a></h3>
+        <div class="metrics"><span class="m"><b>9.5w</b> 播放</span><span class="m"><b>1,285</b> 赞</span><span class="m"><b>38</b> 评论</span><span class="m lpk"><b>13.5</b> 赞/千播</span></div>
+        
+        
+      </div>
+    </article>
+    <article class="card  st-hit">
+      <a class="thumbwrap" href="https://www.youtube.com/watch?v=47JnF7Bzi5w" target="_blank" rel="noopener">
+        <img loading="lazy" src="https://i.ytimg.com/vi/47JnF7Bzi5w/mqdefault.jpg" alt="CC Raga Finance：一名經人 20261210：主持：羅家聰 KC 博士、Eugene 羅尚沛、Debby 顧芷筠" >
+        <span class="rank">4</span>
+      </a>
+      <div class="cbody">
+        <div class="chiprow">
+          <span class="chip hit">爆款</span>
+          <span class="chip ghost">RagaFinance財經台</span>
+          <span class="chip ghost">12.10</span>
+
+        </div>
+        <h3><a href="https://www.youtube.com/watch?v=47JnF7Bzi5w" target="_blank" rel="noopener">CC Raga Finance：一名經人 20261210：主持：羅家聰 KC 博士、Eugene 羅尚沛、Debby 顧芷筠</a></h3>
+        <div class="metrics"><span class="m"><b>8.8w</b> 播放</span><span class="m"><b>3,249</b> 赞</span><span class="m"><b>46</b> 评论</span><span class="m lpk"><b>36.7</b> 赞/千播</span></div>
+        
+        
+      </div>
+    </article>
+    <article class="card  st-hit">
+      <a class="thumbwrap" href="https://www.youtube.com/watch?v=EKC7GB5fAVQ" target="_blank" rel="noopener">
+        <img loading="lazy" src="https://i.ytimg.com/vi/EKC7GB5fAVQ/mqdefault.jpg" alt="2026年12月12日" >
+        <span class="rank">5</span>
+      </a>
+      <div class="cbody">
+        <div class="chiprow">
+          <span class="chip hit">爆款</span>
+          <span class="chip ghost">熊麗萍Conita</span>
+          <span class="chip ghost">12.12</span>
+
+        </div>
+        <h3><a href="https://www.youtube.com/watch?v=EKC7GB5fAVQ" target="_blank" rel="noopener">2026年12月12日</a></h3>
+        <div class="metrics"><span class="m"><b>3.7w</b> 播放</span><span class="m"><b>1,578</b> 赞</span><span class="m"><b>58</b> 评论</span><span class="m lpk"><b>42.2</b> 赞/千播</span></div>
+        
+        
+      </div>
+    </article></div>
+</section>
+
+<section id="topics">
+  <h2>中腰部选题池<span class="cnt"> · 0 条</span></h2>
+  <p class="secdesc">播放 ≥1.5w、点赞 ≥500、评论 ≥10 —— 达不到爆款量级,但数据真实、题材成立。这一层看的不是「怎么打爆」,而是<b>「大家在做什么题」</b>:可复用的选题、可借的角度、可测试的方向都在这里。</p>
+  <div class="rows"></div>
+</section>
+
+<section>
+  <h2>选题关键词<span class="cnt">双周中文内容 39 条 · 已剔除投流</span></h2>
+  <p class="secdesc">对两周所有真实中文内容的标题做分词统计,按<b>累计播放</b>排序——出现得多不等于带量,这张表看的是「哪个词真的带来播放」。均播是该词下的平均水平,可以据此判断一个题值不值得做。</p>
+  <div class="tblwrap"><table>
+    <thead><tr><th>关键词</th><th class="num">出现</th><th class="num">累计播放</th><th class="num">均播</th><th>该词下最高播放的一条</th></tr></thead>
+    <tbody><tr>
+          <td class="kw">全球</td>
+          <td class="num">4</td>
+          <td class="num">312.8w</td>
+          <td class="num">78.2w</td>
+          <td><a href="https://www.youtube.com/watch?v=p5bC9gIP3hQ" target="_blank" rel="noopener">全球怎么同时陷入国债危机了？</a>
+              <span class="kwsrc">小Lin说 · 273.6w</span></td></tr><tr>
+          <td class="kw">市場</td>
+          <td class="num">3</td>
+          <td class="num">73w</td>
+          <td class="num">24.3w</td>
+          <td><a href="https://www.youtube.com/watch?v=-M2soRqOexM" target="_blank" rel="noopener">【一Pair傾】我是撈底派 市場永遠都有機會 ｜買樓就買了個債，一失業你就麻</a>
+              <span class="kwsrc">光大证券国际 · 65.6w</span></td></tr><tr>
+          <td class="kw">美股</td>
+          <td class="num">10</td>
+          <td class="num">35.1w</td>
+          <td class="num">3.5w</td>
+          <td><a href="https://www.youtube.com/watch?v=4FgBeDEmYI0" target="_blank" rel="noopener">國家隊救市失靈？恒指最壞恐穿兩萬點？林少陽：等兩因素現轉機；施永青籲做好三件</a>
+              <span class="kwsrc">Finance730 · 14.5w</span></td></tr><tr>
+          <td class="kw">加息</td>
+          <td class="num">6</td>
+          <td class="num">26.2w</td>
+          <td class="num">4.4w</td>
+          <td><a href="https://www.youtube.com/watch?v=4FgBeDEmYI0" target="_blank" rel="noopener">國家隊救市失靈？恒指最壞恐穿兩萬點？林少陽：等兩因素現轉機；施永青籲做好三件</a>
+              <span class="kwsrc">Finance730 · 14.5w</span></td></tr><tr>
+          <td class="kw">投資</td>
+          <td class="num">6</td>
+          <td class="num">26.1w</td>
+          <td class="num">4.4w</td>
+          <td><a href="https://www.youtube.com/watch?v=caGe3x0okKc" target="_blank" rel="noopener">【李應聰師傅🧧羊年・投資部署】2027羊年 股市先升後跌？赤馬紅羊劫＋「7」</a>
+              <span class="kwsrc">AASTOCKS · 9.5w</span></td></tr><tr>
+          <td class="kw">巴菲特</td>
+          <td class="num">5</td>
+          <td class="num">22.4w</td>
+          <td class="num">4.5w</td>
+          <td><a href="https://www.youtube.com/watch?v=r70ORRCrXNU" target="_blank" rel="noopener">巴菲特走了，留給投資者最後4個忠告。向老師致敬 🙇🏻‍♀️ [中文ENG]</a>
+              <span class="kwsrc">RainIsHere · 8.5w</span></td></tr><tr>
+          <td class="kw">交易</td>
+          <td class="num">4</td>
+          <td class="num">20.6w</td>
+          <td class="num">5.2w</td>
+          <td><a href="https://www.youtube.com/watch?v=4FgBeDEmYI0" target="_blank" rel="noopener">國家隊救市失靈？恒指最壞恐穿兩萬點？林少陽：等兩因素現轉機；施永青籲做好三件</a>
+              <span class="kwsrc">Finance730 · 14.5w</span></td></tr><tr>
+          <td class="kw">港股</td>
+          <td class="num">3</td>
+          <td class="num">19.3w</td>
+          <td class="num">6.4w</td>
+          <td><a href="https://www.youtube.com/watch?v=4FgBeDEmYI0" target="_blank" rel="noopener">國家隊救市失靈？恒指最壞恐穿兩萬點？林少陽：等兩因素現轉機；施永青籲做好三件</a>
+              <span class="kwsrc">Finance730 · 14.5w</span></td></tr><tr>
+          <td class="kw">忠告</td>
+          <td class="num">2</td>
+          <td class="num">19.2w</td>
+          <td class="num">9.6w</td>
+          <td><a href="https://www.youtube.com/watch?v=7xpiJPnAmPM" target="_blank" rel="noopener">Fresh Grad連入場券都冇？初階職位少20%，競爭多56％！人力資源專</a>
+              <span class="kwsrc">Finance730 · 10.7w</span></td></tr><tr>
+          <td class="kw">小時</td>
+          <td class="num">3</td>
+          <td class="num">18.3w</td>
+          <td class="num">6.1w</td>
+          <td><a href="https://www.youtube.com/watch?v=4FgBeDEmYI0" target="_blank" rel="noopener">國家隊救市失靈？恒指最壞恐穿兩萬點？林少陽：等兩因素現轉機；施永青籲做好三件</a>
+              <span class="kwsrc">Finance730 · 14.5w</span></td></tr><tr>
+          <td class="kw">中國</td>
+          <td class="num">3</td>
+          <td class="num">17.8w</td>
+          <td class="num">5.9w</td>
+          <td><a href="https://www.youtube.com/watch?v=KpJ-O4RBDxg" target="_blank" rel="noopener">【中國空軍十大神兵－空軍篇】中國戰鬥機引擎推力媲美美軍F-22？深度解構中國</a>
+              <span class="kwsrc">Finance730 · 9.5w</span></td></tr><tr>
+          <td class="kw">仁勳</td>
+          <td class="num">6</td>
+          <td class="num">16.6w</td>
+          <td class="num">2.8w</td>
+          <td><a href="https://www.youtube.com/watch?v=3u7W-3zd7Q0" target="_blank" rel="noopener">勳外情EP.9｜黃仁勳親認與黃樂發生4次性關係 改口認Nvidia晶片運中國</a>
+              <span class="kwsrc">Finance730 · 6.3w</span></td></tr><tr>
+          <td class="kw">國家隊</td>
+          <td class="num">2</td>
+          <td class="num">16.2w</td>
+          <td class="num">8.1w</td>
+          <td><a href="https://www.youtube.com/watch?v=4FgBeDEmYI0" target="_blank" rel="noopener">國家隊救市失靈？恒指最壞恐穿兩萬點？林少陽：等兩因素現轉機；施永青籲做好三件</a>
+              <span class="kwsrc">Finance730 · 14.5w</span></td></tr><tr>
+          <td class="kw">Raga</td>
+          <td class="num">5</td>
+          <td class="num">15.9w</td>
+          <td class="num">3.2w</td>
+          <td><a href="https://www.youtube.com/watch?v=47JnF7Bzi5w" target="_blank" rel="noopener">CC Raga Finance：一名經人 20261210：主持：羅家聰 K</a>
+              <span class="kwsrc">RagaFinance財經台 · 8.8w</span></td></tr><tr>
+          <td class="kw">Finance</td>
+          <td class="num">5</td>
+          <td class="num">15.9w</td>
+          <td class="num">3.2w</td>
+          <td><a href="https://www.youtube.com/watch?v=47JnF7Bzi5w" target="_blank" rel="noopener">CC Raga Finance：一名經人 20261210：主持：羅家聰 K</a>
+              <span class="kwsrc">RagaFinance財經台 · 8.8w</span></td></tr><tr>
+          <td class="kw">風險</td>
+          <td class="num">3</td>
+          <td class="num">15.1w</td>
+          <td class="num">5w</td>
+          <td><a href="https://www.youtube.com/watch?v=Q6kMdJickI4" target="_blank" rel="noopener">全球資金去風險，美股2027年係入熊定翻身？｜股壇C見（Part 1/2）｜</a>
+              <span class="kwsrc">Finance730 · 5.9w</span></td></tr><tr>
+          <td class="kw">珠海航展</td>
+          <td class="num">2</td>
+          <td class="num">14.6w</td>
+          <td class="num">7.3w</td>
+          <td><a href="https://www.youtube.com/watch?v=KpJ-O4RBDxg" target="_blank" rel="noopener">【中國空軍十大神兵－空軍篇】中國戰鬥機引擎推力媲美美軍F-22？深度解構中國</a>
+              <span class="kwsrc">Finance730 · 9.5w</span></td></tr><tr>
+          <td class="kw">許楨</td>
+          <td class="num">2</td>
+          <td class="num">14.6w</td>
+          <td class="num">7.3w</td>
+          <td><a href="https://www.youtube.com/watch?v=KpJ-O4RBDxg" target="_blank" rel="noopener">【中國空軍十大神兵－空軍篇】中國戰鬥機引擎推力媲美美軍F-22？深度解構中國</a>
+              <span class="kwsrc">Finance730 · 9.5w</span></td></tr></tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>标题钩子词<span class="cnt">按最高播放排序</span></h2>
+  <p class="secdesc">四类情绪钩子在本双周内容里的实际使用情况。写标题时按类取词,不要同类堆叠——一个恐慌词 + 一个悬念词的组合,比三个恐慌词更有效。</p>
+  <div class="hookgrid">
+  <div class="hookcard"><h4>恐慌词</h4>
+    <div class="hooklist"><span class="hk"><b>災難</b><i>1条</i><em>最高 6.3w</em></span><span class="hk"><b>危機</b><i>1条</i><em>最高 4.1w</em></span></div>
+  </div>
+  <div class="hookcard"><h4>悬念词</h4>
+    <div class="hooklist"><span class="hk"><b>曝光</b><i>1条</i><em>最高 9.5w</em></span><span class="hk"><b>點算</b><i>1条</i><em>最高 6.3w</em></span><span class="hk"><b>拆解</b><i>1条</i><em>最高 2.3w</em></span></div>
+  </div>
+  <div class="hookcard"><h4>冲击词</h4>
+    <div class="hooklist"><span class="hk"><b>狂</b><i>1条</i><em>最高 28.3w</em></span><span class="hk"><b>爆升</b><i>1条</i><em>最高 4.1w</em></span><span class="hk"><b>突發</b><i>1条</i><em>最高 3.3w</em></span></div>
+  </div>
+  <div class="hookcard"><h4>利益词</h4>
+    <div class="hooklist"><span class="hk"><b>撈底</b><i>1条</i><em>最高 65.6w</em></span><span class="hk"><b>機會</b><i>3条</i><em>最高 65.6w</em></span><span class="hk"><b>部署</b><i>2条</i><em>最高 9.5w</em></span><span class="hk"><b>策略</b><i>1条</i><em>最高 4.1w</em></span><span class="hk"><b>賺</b><i>1条</i><em>最高 2.3w</em></span></div>
+  </div></div>
+</section>
+
+<section>
+  <h2>差一口气<span class="cnt">3 条</span></h2>
+  <p class="secdesc">播放接近或已过 3w、互动真实,但有一项未达标——标出的差距就是下一步的优化目标。</p>
+  <div class="cards">
+    <article class="card  st-near">
+      <a class="thumbwrap" href="https://www.youtube.com/watch?v=Q6kMdJickI4" target="_blank" rel="noopener">
+        <img loading="lazy" src="https://i.ytimg.com/vi/Q6kMdJickI4/mqdefault.jpg" alt="全球資金去風險，美股2027年係入熊定翻身？｜股壇C見（Part 1/2）｜20261209" >
+        
+      </a>
+      <div class="cbody">
+        <div class="chiprow">
+          <span class="chip near">差一口气</span>
+          <span class="chip ghost">Finance730</span>
+          <span class="chip ghost">12.9</span>
+          <span class="chip gap">差 339 个赞、差 11 条评论</span>
+        </div>
+        <h3><a href="https://www.youtube.com/watch?v=Q6kMdJickI4" target="_blank" rel="noopener">全球資金去風險，美股2027年係入熊定翻身？｜股壇C見（Part 1/2）｜20261209</a></h3>
+        <div class="metrics"><span class="m"><b>5.9w</b> 播放</span><span class="m"><b>661</b> 赞</span><span class="m"><b>9</b> 评论</span><span class="m lpk"><b>11.3</b> 赞/千播</span></div>
+        
+        
+      </div>
+    </article>
+    <article class="card  st-near">
+      <a class="thumbwrap" href="https://www.youtube.com/watch?v=Xwpg-Fh245M" target="_blank" rel="noopener">
+        <img loading="lazy" src="https://i.ytimg.com/vi/Xwpg-Fh245M/mqdefault.jpg" alt="AI消滅人類機會率高達90%？譚新強：人類自作孽風險有4個｜投資運氣比技術更重要 自言命硬無貴人｜Hero Talk EP.9｜Feat. @WongsVibe" >
+        
+      </a>
+      <div class="cbody">
+        <div class="chiprow">
+          <span class="chip near">差一口气</span>
+          <span class="chip ghost">Finance730</span>
+          <span class="chip ghost">12.12</span>
+          <span class="chip gap">差 454 个赞</span>
+        </div>
+        <h3><a href="https://www.youtube.com/watch?v=Xwpg-Fh245M" target="_blank" rel="noopener">AI消滅人類機會率高達90%？譚新強：人類自作孽風險有4個｜投資運氣比技術更重要 自言命硬無貴人｜Hero Talk EP.9｜Feat. @WongsVibe</a></h3>
+        <div class="metrics"><span class="m"><b>4.5w</b> 播放</span><span class="m"><b>546</b> 赞</span><span class="m"><b>30</b> 评论</span><span class="m lpk"><b>12.2</b> 赞/千播</span></div>
+        
+        
+      </div>
+    </article>
+    <article class="card  st-near">
+      <a class="thumbwrap" href="https://www.youtube.com/watch?v=ufNWdp5wGBg" target="_blank" rel="noopener">
+        <img loading="lazy" src="https://i.ytimg.com/vi/ufNWdp5wGBg/mqdefault.jpg" alt="課金實測 AI 指南｜5 大主流 AI，日常生活應該點揀？" >
+        
+      </a>
+      <div class="cbody">
+        <div class="chiprow">
+          <span class="chip near">差一口气</span>
+          <span class="chip ghost">阿豬 Ah Ju</span>
+          <span class="chip ghost">12.13</span>
+          <span class="chip gap">差 376 播放</span>
+        </div>
+        <h3><a href="https://www.youtube.com/watch?v=ufNWdp5wGBg" target="_blank" rel="noopener">課金實測 AI 指南｜5 大主流 AI，日常生活應該點揀？</a></h3>
+        <div class="metrics"><span class="m"><b>3w</b> 播放</span><span class="m"><b>1,003</b> 赞</span><span class="m"><b>59</b> 评论</span><span class="m lpk"><b>33.9</b> 赞/千播</span></div>
+        
+        
+      </div>
+    </article></div>
+</section>
+
+<section id="radar">
+  <h2>播放 × 互动:一张图识别投流</h2>
+  <p class="secdesc">每个点是一条近两周播放 ≥2w 的中文视频。横轴播放量(对数),纵轴赞/千播。右下角=高播放低赞率,是否买量还要看评论密度(页面「疑似投流」要求赞率与评论密度同时偏低);5w 观察线用于提醒:内容进入泛人群推荐池后,互动浓度下滑不一定代表内容变差。悬停查看明细。</p>
+  <div class="chartbox">
+    <div class="legend">
+      <span><i style="background:var(--c-hit)"></i>爆款</span>
+      <span><i style="background:var(--c-near)"></i>差一口气</span>
+      <span><i style="background:var(--c-paid)"></i>疑似投流</span>
+      <span><i style="background:var(--c-miss)"></i>未达标</span>
+    </div>
+    
+    <svg viewBox="0 0 860 430" role="img" aria-label="播放量与互动率散点图">
+      <line x1="64.0" y1="18" x2="64.0" y2="384" class="grid"/><text x="64.0" y="402" class="tick" text-anchor="middle">2w</text><line x1="126.20142666231014" y1="18" x2="126.20142666231014" y2="384" class="grid"/><text x="126.20142666231014" y="402" class="tick" text-anchor="middle">3w</text><line x1="204.56595652817666" y1="18" x2="204.56595652817666" y2="384" class="grid"/><text x="204.56595652817666" y="402" class="tick" text-anchor="middle">5w</text><line x1="310.8999977455652" y1="18" x2="310.8999977455652" y2="384" class="grid"/><text x="310.8999977455652" y="402" class="tick" text-anchor="middle">10w</text><line x1="417.23403896295383" y1="18" x2="417.23403896295383" y2="384" class="grid"/><text x="417.23403896295383" y="402" class="tick" text-anchor="middle">20w</text><line x1="557.7999954911304" y1="18" x2="557.7999954911304" y2="384" class="grid"/><text x="557.7999954911304" y="402" class="tick" text-anchor="middle">50w</text><line x1="64" y1="384.0" x2="840" y2="384.0" class="grid"/><text x="56" y="388.0" class="tick" text-anchor="end">0</text><line x1="64" y1="237.6" x2="840" y2="237.6" class="grid"/><text x="56" y="241.6" class="tick" text-anchor="end">20</text><line x1="64" y1="91.19999999999999" x2="840" y2="91.19999999999999" class="grid"/><text x="56" y="95.19999999999999" class="tick" text-anchor="end">40</text>
+      <line x1="126.20142666231014" y1="18" x2="126.20142666231014" y2="384" class="ref"/>
+      <text x="132.20142666231015" y="32" class="reflabel">爆款播放门槛 3w</text>
+      <line x1="204.56595652817666" y1="18" x2="204.56595652817666" y2="384" class="ref breakout"/>
+      <text x="210.56595652817666" y="49" class="reflabel breakout">破圈观察线 5w</text>
+      <line x1="64" y1="325.44" x2="840" y2="325.44" class="ref danger"/>
+      <text x="836" y="319.44" class="reflabel danger" text-anchor="end">赞/千播 &lt; 8 → 投流红线</text>
+      <line x1="64" y1="384" x2="840" y2="384" class="axis"/>
+      <circle cx="88.5" cy="204.7" r="6.5" fill="var(--c-mid)" class="dot"><title>光大证券国际｜【每週HOT Talk🔥】AI 大模型板塊顯著反彈，拆解大市與美國加｜2.3w播放 · 574赞 · 15评论 · 赞/千播24.5</title></circle><circle cx="599.4" cy="313.7" r="6.5" fill="var(--c-hit)" class="dot"><title>光大证券国际｜【一Pair傾】我是撈底派 市場永遠都有機會 ｜買樓就買了個債，一失｜65.6w播放 · 6,286赞 · 1,200评论 · 赞/千播9.6</title></circle><circle cx="303.1" cy="285.2" r="6.5" fill="var(--c-hit)" class="dot"><title>AASTOCKS｜【李應聰師傅🧧羊年・投資部署】2027羊年 股市先升後跌？赤馬紅羊劫｜9.5w播放 · 1,285赞 · 38评论 · 赞/千播13.5</title></circle><circle cx="240.6" cy="340.1" r="6.5" fill="var(--c-miss)" class="dot"><title>老虎证券｜【高位坐緊貨點算？】比特幣6萬幾係底定陷阱？Calvin蔡嘉民分享熊｜6.3w播放 · 380赞 · 157评论 · 赞/千播6.0</title></circle><circle cx="198.0" cy="371.6" r="6.5" fill="var(--c-paid)" class="dot"><title>老虎证券｜【港股平足十年仲未見底？】郭家耀拆解高息股當道、騰訊12倍PE同美債｜4.8w播放 · 83赞 · 4评论 · 赞/千播1.7</title></circle><circle cx="818.6" cy="313.0" r="6.5" fill="var(--c-hit)" class="dot"><title>小Lin说｜全球怎么同时陷入国债危机了？｜273.6w播放 · 2.7w赞 · 1,800评论 · 赞/千播9.7</title></circle><circle cx="187.9" cy="294.7" r="6.5" fill="var(--c-near)" class="dot"><title>Finance730｜AI消滅人類機會率高達90%？譚新強：人類自作孽風險有4個｜投資運氣｜4.5w播放 · 546赞 · 30评论 · 赞/千播12.2</title></circle><circle cx="238.2" cy="354.0" r="6.5" fill="var(--c-miss)" class="dot"><title>Finance730｜一片看清東涌西站工程造假｜拘總承建商14員工 廉署：手工差，不涉偷工｜6.2w播放 · 254赞 · 90评论 · 赞/千播4.1</title></circle><circle cx="368.2" cy="323.2" r="6.5" fill="var(--c-hit)" class="dot"><title>Finance730｜國家隊救市失靈？恒指最壞恐穿兩萬點？林少陽：等兩因素現轉機；施永青籲｜14.5w播放 · 1,206赞 · 74评论 · 赞/千播8.3</title></circle><circle cx="175.4" cy="320.3" r="6.5" fill="var(--c-miss)" class="dot"><title>Finance730｜Nvidia再爆危機？ 傳羅兵咸劈炮跳船 黃仁勳再下台機率爆升！華爾｜4.1w播放 · 360赞 · 21评论 · 赞/千播8.7</title></circle><circle cx="229.3" cy="301.3" r="6.5" fill="var(--c-near)" class="dot"><title>Finance730｜全球資金去風險，美股2027年係入熊定翻身？｜股壇C見（Part 1｜5.9w播放 · 661赞 · 9评论 · 赞/千播11.3</title></circle><circle cx="303.4" cy="248.6" r="6.5" fill="var(--c-hit)" class="dot"><title>Finance730｜【中國空軍十大神兵－空軍篇】中國戰鬥機引擎推力媲美美軍F-22？深度｜9.5w播放 · 1,757赞 · 82评论 · 赞/千播18.5</title></circle><circle cx="470.3" cy="343.0" r="6.5" fill="var(--c-hit)" class="dot"><title>Finance730｜李嘉誠全球大執倉｜長和狂沽英國 逾300億「高追」呢項北美資產！｜財｜28.3w播放 · 1,591赞 · 100评论 · 赞/千播5.6</title></circle><circle cx="238.9" cy="349.6" r="6.5" fill="var(--c-miss)" class="dot"><title>Finance730｜勳外情EP.9｜黃仁勳親認與黃樂發生4次性關係 改口認Nvidia晶｜6.3w播放 · 295赞 · 25评论 · 赞/千播4.7</title></circle><circle cx="210.6" cy="331.3" r="6.5" fill="var(--c-miss)" class="dot"><title>Finance730｜一口氣回顧巴菲特傳奇一生！96歲股神辭世 如何由派報小子創造萬億投資｜5.2w播放 · 377赞 · 12评论 · 赞/千播7.2</title></circle><circle cx="206.4" cy="236.1" r="6.5" fill="var(--c-hit)" class="dot"><title>Finance730｜中國飛天夢70年：如何從零到領先全球？許楨詳談中國軍工真實戰力丨中國｜5.1w播放 · 1,024赞 · 20评论 · 赞/千播20.2</title></circle><circle cx="321.1" cy="322.5" r="6.5" fill="var(--c-mid)" class="dot"><title>Finance730｜Fresh Grad連入場券都冇？初階職位少20%，競爭多56％！人｜10.7w播放 · 896赞 · 229评论 · 赞/千播8.4</title></circle><circle cx="194.8" cy="350.3" r="6.5" fill="var(--c-miss)" class="dot"><title>Finance730｜為何樓市冰火兩重天？CCL連跌7周創3年最長跌浪 油塘擎海II成功一｜4.7w播放 · 217赞 · 17评论 · 赞/千播4.6</title></circle><circle cx="88.4" cy="231.7" r="6.5" fill="var(--c-miss)" class="dot"><title>张志云Papa｜過去三年跑贏輝達的竟是它？美國算力封鎖升級，這波變局為何直接牽動台積｜2.3w播放 · 488赞 · 30评论 · 赞/千播20.8</title></circle><circle cx="205.7" cy="255.9" r="6.5" fill="var(--c-near)" class="dot"><title>张志云Papa｜市場大跌時，救你一命的不是抄底勇氣，而是巴菲特教的這幾件事｜5w播放 · 882赞 · 25评论 · 赞/千播17.5</title></circle><circle cx="140.2" cy="241.3" r="6.5" fill="var(--c-near)" class="dot"><title>张志云Papa｜【突發】美股 AI 資本支出見頂！中國國常會定調救市，2027 年最｜3.3w播放 · 641赞 · 53评论 · 赞/千播19.5</title></circle><circle cx="285.8" cy="199.5" r="6.5" fill="var(--c-hit)" class="dot"><title>RainIsHere｜巴菲特走了，留給投資者最後4個忠告。向老師致敬 🙇🏻‍♀️ [中文E｜8.5w播放 · 2,140赞 · 77评论 · 赞/千播25.2</title></circle><circle cx="124.3" cy="135.9" r="6.5" fill="var(--c-near)" class="dot"><title>阿豬 Ah Ju｜課金實測 AI 指南｜5 大主流 AI，日常生活應該點揀？｜3w播放 · 1,003赞 · 59评论 · 赞/千播33.9</title></circle><circle cx="84.9" cy="275.7" r="6.5" fill="var(--c-miss)" class="dot"><title>InvesTalk 講投資｜美股23小時交易｜香港時間朝10晚5都可買賣美股｜5×23與富途牛牛｜2.3w播放 · 340赞 · 19评论 · 赞/千播14.8</title></circle><circle cx="292.0" cy="115.4" r="6.5" fill="var(--c-hit)" class="dot"><title>RagaFinance財經台｜CC Raga Finance：一名經人 20261210：主持：羅｜8.8w播放 · 3,249赞 · 46评论 · 赞/千播36.7</title></circle><circle cx="136.7" cy="277.1" r="6.5" fill="var(--c-near)" class="dot"><title>etnet經濟通｜【洪灝專訪】中國經濟「巨型貔貅」難以為繼，核心樓市最後才跌（11月2｜3.2w播放 · 468赞 · 15评论 · 赞/千播14.6</title></circle><circle cx="197.0" cy="335.7" r="6.5" fill="var(--c-miss)" class="dot"><title>etnet經濟通｜港息有跟加壓力，內地資金管控北水難回流？曾煥平料明年樓價大致持平，有｜4.8w播放 · 313赞 · 26评论 · 赞/千播6.6</title></circle><circle cx="175.0" cy="109.5" r="6.5" fill="var(--c-hit)" class="dot"><title>熊麗萍Conita｜熊麗萍—股動萍台：歐美日央行齊齊加息？年底前換馬策略；內銀/匯控/渣｜4.1w播放 · 1,546赞 · 59评论 · 赞/千播37.5</title></circle><circle cx="160.1" cy="75.1" r="6.5" fill="var(--c-hit)" class="dot"><title>熊麗萍Conita｜2026年12月12日｜3.7w播放 · 1,578赞 · 58评论 · 赞/千播42.2</title></circle><circle cx="89.9" cy="256.6" r="6.5" fill="var(--c-miss)" class="dot"><title>RagaFinance財經台｜CC Raga Finance：一名經人 20261203 - 第一｜2.4w播放 · 413赞 · 4评论 · 赞/千播17.4</title></circle>
+      <text x="452.0" y="424" class="tick" text-anchor="middle">播放量(对数刻度)→</text>
+      <text x="14" y="201.0" class="tick" text-anchor="middle" transform="rotate(-90 14 201.0)">赞/千播 →</text>
+    </svg>
+  </div>
+</section>
+
+<section>
+  <h2>投流观察席<span class="cnt">1 条</span></h2>
+  <p class="secdesc">高播放但赞率与评论密度同时断崖(赞/千播低于分档红线且评论/千播 &lt;0.2),或 3w 以上评论 ≤5 且赞率低于 8;点赞绝对数满 1,000 的一律不标注——这个盘里被标过的内容点赞都在 53 到 334 之间,上千个赞是另一回事。这是由公开数据形态推出的信号,无法外部核实;这些内容的数字不作选题参考。</p>
+  <div class="rows">
+    <div class="row st-paid">
+      <span class="chip paid sm">疑似投流</span>
+      <div class="rmain">
+        <a href="https://www.youtube.com/watch?v=PO88hxKe5OQ" target="_blank" rel="noopener">【港股平足十年仲未見底？】郭家耀拆解高息股當道、騰訊12倍PE同美債5釐風險</a>
+        <span class="rmeta">老虎证券 · 12.9 · 4.8w 播放 · 83 赞 · 4 评论 · 赞/千播 1.7</span>
+        
+        
+      </div>
+    </div></div>
+</section>
+
+<section>
+  <h2>选题地图<span class="cnt">双周题材聚类</span></h2>
+  <div class="themes"></div>
+</section>
+
+<section>
+  <h2>爆款六式<span class="cnt">从双周爆款反推的标题打法</span></h2>
+  <div class="pgrid"></div>
+</section>
+
+<section>
+  <h2>上周对照榜<span class="cnt"> · 爆款 6 条</span></h2>
+  <div class="cards">
+    <article class="card  st-hit">
+      <a class="thumbwrap" href="https://www.youtube.com/watch?v=p5bC9gIP3hQ" target="_blank" rel="noopener">
+        <img loading="lazy" src="https://i.ytimg.com/vi/p5bC9gIP3hQ/mqdefault.jpg" alt="全球怎么同时陷入国债危机了？" >
+        <span class="rank">1</span>
+      </a>
+      <div class="cbody">
+        <div class="chiprow">
+          <span class="chip hit">爆款</span><span class="chip lang">普通话</span>
+          <span class="chip ghost">小Lin说</span>
+          <span class="chip ghost">12.4</span>
+
+        </div>
+        <h3><a href="https://www.youtube.com/watch?v=p5bC9gIP3hQ" target="_blank" rel="noopener">全球怎么同时陷入国债危机了？</a></h3>
+        <div class="metrics"><span class="m"><b>273.6w</b> 播放</span><span class="m"><b>2.7w</b> 赞</span><span class="m"><b>1,800</b> 评论</span><span class="m lpk"><b>9.7</b> 赞/千播</span><span class="m grow">较上期 <b>+80.5w</b> 播放</span></div>
+        
+        
+      </div>
+    </article>
+    <article class="card  st-hit">
+      <a class="thumbwrap" href="https://www.youtube.com/watch?v=-M2soRqOexM" target="_blank" rel="noopener">
+        <img loading="lazy" src="https://i.ytimg.com/vi/-M2soRqOexM/mqdefault.jpg" alt="【一Pair傾】我是撈底派 市場永遠都有機會 ｜買樓就買了個債，一失業你就麻煩｜年輕人置業與房屋政策｜葉秀亮｜陳政生｜EP6" >
+        <span class="rank">2</span>
+      </a>
+      <div class="cbody">
+        <div class="chiprow">
+          <span class="chip hit">爆款</span>
+          <span class="chip ghost">光大证券国际</span>
+          <span class="chip ghost">12.3</span>
+
+        </div>
+        <h3><a href="https://www.youtube.com/watch?v=-M2soRqOexM" target="_blank" rel="noopener">【一Pair傾】我是撈底派 市場永遠都有機會 ｜買樓就買了個債，一失業你就麻煩｜年輕人置業與房屋政策｜葉秀亮｜陳政生｜EP6</a></h3>
+        <div class="metrics"><span class="m"><b>65.6w</b> 播放</span><span class="m"><b>6,286</b> 赞</span><span class="m"><b>1,200</b> 评论</span><span class="m lpk"><b>9.6</b> 赞/千播</span><span class="m grow">较上期 <b>+15.3w</b> 播放</span></div>
+        
+        
+      </div>
+    </article>
+    <article class="card  st-hit">
+      <a class="thumbwrap" href="https://www.youtube.com/watch?v=sDGTn7CLWx8" target="_blank" rel="noopener">
+        <img loading="lazy" src="https://i.ytimg.com/vi/sDGTn7CLWx8/mqdefault.jpg" alt="李嘉誠全球大執倉｜長和狂沽英國 逾300億「高追」呢項北美資產！｜財經剝花生 EP5" >
+        <span class="rank">3</span>
+      </a>
+      <div class="cbody">
+        <div class="chiprow">
+          <span class="chip hit">爆款</span>
+          <span class="chip ghost">Finance730</span>
+          <span class="chip ghost">12.4</span>
+
+        </div>
+        <h3><a href="https://www.youtube.com/watch?v=sDGTn7CLWx8" target="_blank" rel="noopener">李嘉誠全球大執倉｜長和狂沽英國 逾300億「高追」呢項北美資產！｜財經剝花生 EP5</a></h3>
+        <div class="metrics"><span class="m"><b>28.3w</b> 播放</span><span class="m"><b>1,591</b> 赞</span><span class="m"><b>100</b> 评论</span><span class="m lpk"><b>5.6</b> 赞/千播</span><span class="m grow">较上期 <b>+4.1w</b> 播放</span></div>
+        
+        
+      </div>
+    </article>
+    <article class="card  st-hit">
+      <a class="thumbwrap" href="https://www.youtube.com/watch?v=r70ORRCrXNU" target="_blank" rel="noopener">
+        <img loading="lazy" src="https://i.ytimg.com/vi/r70ORRCrXNU/mqdefault.jpg" alt="巴菲特走了，留給投資者最後4個忠告。向老師致敬 🙇🏻‍♀️ [中文ENG]" >
+        <span class="rank">4</span>
+      </a>
+      <div class="cbody">
+        <div class="chiprow">
+          <span class="chip hit">爆款</span>
+          <span class="chip ghost">RainIsHere</span>
+          <span class="chip ghost">12.3</span>
+
+        </div>
+        <h3><a href="https://www.youtube.com/watch?v=r70ORRCrXNU" target="_blank" rel="noopener">巴菲特走了，留給投資者最後4個忠告。向老師致敬 🙇🏻‍♀️ [中文ENG]</a></h3>
+        <div class="metrics"><span class="m"><b>8.5w</b> 播放</span><span class="m"><b>2,140</b> 赞</span><span class="m"><b>77</b> 评论</span><span class="m lpk"><b>25.2</b> 赞/千播</span><span class="m grow">较上期 <b>+1.3w</b> 播放</span></div>
+        
+        
+      </div>
+    </article>
+    <article class="card  st-hit">
+      <a class="thumbwrap" href="https://www.youtube.com/watch?v=hHZ2bEYJj24" target="_blank" rel="noopener">
+        <img loading="lazy" src="https://i.ytimg.com/vi/hHZ2bEYJj24/mqdefault.jpg" alt="中國飛天夢70年：如何從零到領先全球？許楨詳談中國軍工真實戰力丨中國飛天夢丨珠海艦丨珠海航展丨神舟二十三丨朱楊柱丨齊尚阿里丨黎家盈丨中巴關係丨沙中線 丨楨觀天下丨許楨" >
+        <span class="rank">5</span>
+      </a>
+      <div class="cbody">
+        <div class="chiprow">
+          <span class="chip hit">爆款</span>
+          <span class="chip ghost">Finance730</span>
+          <span class="chip ghost">12.2</span>
+
+        </div>
+        <h3><a href="https://www.youtube.com/watch?v=hHZ2bEYJj24" target="_blank" rel="noopener">中國飛天夢70年：如何從零到領先全球？許楨詳談中國軍工真實戰力丨中國飛天夢丨珠海艦丨珠海航展丨神舟二十三丨朱楊柱丨齊尚阿里丨黎家盈丨中巴關係丨沙中線 丨楨觀天下丨許楨</a></h3>
+        <div class="metrics"><span class="m"><b>5.1w</b> 播放</span><span class="m"><b>1,024</b> 赞</span><span class="m"><b>20</b> 评论</span><span class="m lpk"><b>20.2</b> 赞/千播</span><span class="m grow">较上期 <b>+5,460</b> 播放</span></div>
+        
+        
+      </div>
+    </article>
+    <article class="card  st-hit">
+      <a class="thumbwrap" href="https://www.youtube.com/watch?v=BwyQcEFJ2fI" target="_blank" rel="noopener">
+        <img loading="lazy" src="https://i.ytimg.com/vi/BwyQcEFJ2fI/mqdefault.jpg" alt="熊麗萍—股動萍台：歐美日央行齊齊加息？年底前換馬策略；內銀/匯控/渣打；人工智能/內需消費 （5/12/2026）" >
+        <span class="rank">6</span>
+      </a>
+      <div class="cbody">
+        <div class="chiprow">
+          <span class="chip hit">爆款</span>
+          <span class="chip ghost">熊麗萍Conita</span>
+          <span class="chip ghost">12.5</span>
+
+        </div>
+        <h3><a href="https://www.youtube.com/watch?v=BwyQcEFJ2fI" target="_blank" rel="noopener">熊麗萍—股動萍台：歐美日央行齊齊加息？年底前換馬策略；內銀/匯控/渣打；人工智能/內需消費 （5/12/2026）</a></h3>
+        <div class="metrics"><span class="m"><b>4.1w</b> 播放</span><span class="m"><b>1,546</b> 赞</span><span class="m"><b>59</b> 评论</span><span class="m lpk"><b>37.5</b> 赞/千播</span><span class="m grow">较上期 <b>+2,437</b> 播放</span></div>
+        
+        
+      </div>
+    </article></div>
+  <div class="rows" style="margin-top:12px">
+    <div class="row st-mid">
+      <span class="chip mid sm">中腰部</span>
+      <div class="rmain">
+        <a href="https://www.youtube.com/watch?v=7xpiJPnAmPM" target="_blank" rel="noopener">Fresh Grad連入場券都冇？初階職位少20%，競爭多56％！人力資源專家給青年一個忠告︱嘉賓：徐玉珊︱阮穎嫻︱得嫻講經 Vera&#x27;s talk︱#podcast #求職</a>
+        <span class="rmeta">Finance730 · 12.1 · 10.7w 播放 · 896 赞 · 229 评论 · 赞/千播 8.4</span>
+        <div class="rdelta"><span class="m grow">较上期 <b>+1.8w</b> 播放</span></div>
+        
+      </div>
+    </div>
+    <div class="row st-miss">
+      <span class="chip miss sm">未达标</span>
+      <div class="rmain">
+        <a href="https://www.youtube.com/watch?v=FFZQVXQtkHI" target="_blank" rel="noopener">【高位坐緊貨點算？】比特幣6萬幾係底定陷阱？Calvin蔡嘉民分享熊市部署</a>
+        <span class="rmeta">老虎证券 · 12.3 · 6.3w 播放 · 380 赞 · 157 评论 · 赞/千播 6.0</span>
+        <div class="rdelta"><span class="m grow">较上期 <b>+4,659</b> 播放</span></div>
+        
+      </div>
+    </div>
+    <div class="row st-miss">
+      <span class="chip miss sm">未达标</span>
+      <div class="rmain">
+        <a href="https://www.youtube.com/watch?v=3u7W-3zd7Q0" target="_blank" rel="noopener">勳外情EP.9｜黃仁勳親認與黃樂發生4次性關係 改口認Nvidia晶片運中國！閉門聽證會災難式表現 與法務長證詞矛盾</a>
+        <span class="rmeta">Finance730 · 12.3 · 6.3w 播放 · 295 赞 · 25 评论 · 赞/千播 4.7</span>
+        <div class="rdelta"><span class="m grow">较上期 <b>+4,038</b> 播放</span></div>
+        
+      </div>
+    </div>
+    <div class="row st-miss">
+      <span class="chip miss sm">未达标</span>
+      <div class="rmain">
+        <a href="https://www.youtube.com/watch?v=OdeFuXzvE_o" target="_blank" rel="noopener">一口氣回顧巴菲特傳奇一生！96歲股神辭世 如何由派報小子創造萬億投資帝國？捐出99.5% 身家 臨終前寄語世人要善良</a>
+        <span class="rmeta">Finance730 · 12.2 · 5.2w 播放 · 377 赞 · 12 评论 · 赞/千播 7.2</span>
+        <div class="rdelta"><span class="m grow">较上期 <b>+3,066</b> 播放</span></div>
+        
+      </div>
+    </div>
+    <div class="row st-near">
+      <span class="chip near sm">差一口气</span>
+      <div class="rmain">
+        <a href="https://www.youtube.com/watch?v=OfHBPdy9JFs" target="_blank" rel="noopener">市場大跌時，救你一命的不是抄底勇氣，而是巴菲特教的這幾件事</a>
+        <span class="rmeta">张志云Papa · 12.4 · 5w 播放 · 882 赞 · 25 评论 · 赞/千播 17.5</span>
+        <div class="rdelta"><span class="m grow">较上期 <b>+1.4w</b> 播放</span></div>
+        
+      </div>
+    </div>
+    <div class="row st-miss">
+      <span class="chip miss sm">未达标</span>
+      <div class="rmain">
+        <a href="https://www.youtube.com/watch?v=tZwDjQktchU" target="_blank" rel="noopener">為何樓市冰火兩重天？CCL連跌7周創3年最長跌浪 油塘擎海II成功一Q清！浪翠園97年蟹貨揸足29年仍蝕242萬 樓市未來會點走？</a>
+        <span class="rmeta">Finance730 · 11.30 · 4.7w 播放 · 217 赞 · 17 评论 · 赞/千播 4.6</span>
+        <div class="rdelta"><span class="m grow">较上期 <b>+2,179</b> 播放</span></div>
+        
+      </div>
+    </div>
+    <div class="row st-near">
+      <span class="chip near sm">差一口气</span>
+      <div class="rmain">
+        <a href="https://www.youtube.com/watch?v=b6extvnBwrc" target="_blank" rel="noopener">【突發】美股 AI 資本支出見頂！中國國常會定調救市，2027 年最大贏家藏在哪？ #2027投資 #輝達 #港股</a>
+        <span class="rmeta">张志云Papa · 12.3 · 3.3w 播放 · 641 赞 · 53 评论 · 赞/千播 19.5</span>
+        <div class="rdelta"><span class="m grow">较上期 <b>+2,380</b> 播放</span></div>
+        
+      </div>
+    </div>
+    <div class="row st-near">
+      <span class="chip near sm">差一口气</span>
+      <div class="rmain">
+        <a href="https://www.youtube.com/watch?v=5WrMd-s05lo" target="_blank" rel="noopener">【洪灝專訪】中國經濟「巨型貔貅」難以為繼，核心樓市最後才跌（11月24日錄影，繁體字幕，普通話視頻）</a>
+        <span class="rmeta">etnet經濟通 · 12.2 · 3.2w 播放 · 468 赞 · 15 评论 · 赞/千播 14.6</span>
+        <div class="rdelta"><span class="m grow">较上期 <b>+2,838</b> 播放</span></div>
+        
+      </div>
+    </div>
+    <div class="row st-miss">
+      <span class="chip miss sm">未达标</span>
+      <div class="rmain">
+        <a href="https://www.youtube.com/watch?v=4s7t3i7kOdw" target="_blank" rel="noopener">CC Raga Finance：一名經人 20261203 - 第一節：股神巴菲特價值投資\聯儲局加息市場未反映\納指AI股上升乏力</a>
+        <span class="rmeta">RagaFinance財經台 · 12.3 · 2.4w 播放 · 413 赞 · 4 评论 · 赞/千播 17.4 · 数据截至上期</span>
+        
+        
+      </div>
+    </div>
+    <div class="row st-mid">
+      <span class="chip mid sm">中腰部</span>
+      <div class="rmain">
+        <a href="https://www.youtube.com/watch?v=5rCs3ubuK40" target="_blank" rel="noopener">【每週HOT Talk🔥】AI 大模型板塊顯著反彈，拆解大市與美國加息前瞻｜黃仁勳回朝＋美股延長交易時間，科技股仲追唔追？｜MiniMax、智譜、匯豐、NVDA、Anthropic關鍵位｜EP81</a>
+        <span class="rmeta">光大证券国际 · 12.4 · 2.3w 播放 · 574 赞 · 15 评论 · 赞/千播 24.5</span>
+        
+        
+      </div>
+    </div>
+    <div class="row st-miss">
+      <span class="chip miss sm">未达标</span>
+      <div class="rmain">
+        <a href="https://www.youtube.com/watch?v=Y8QAyzY0pRA" target="_blank" rel="noopener">Raga Finance：4點痴線財經 20261203 - 第一節：國家隊消息升完？、做淡機會逐格睇、耐心等轉勢</a>
+        <span class="rmeta">RagaFinance財經台 · 12.3 · 1.7w 播放 · 398 赞 · 3 评论 · 赞/千播 23.2 · 数据截至上期</span>
+        
+        
+      </div>
+    </div>
+    <div class="row st-miss">
+      <span class="chip miss sm">未达标</span>
+      <div class="rmain">
+        <a href="https://www.youtube.com/watch?v=adrptPLW2xs" target="_blank" rel="noopener">比特币要变天了！连马斯克都说旧加密技术不再安全！那我们手里的币到底放在哪才安全？#btc #量子计算 #RSA2048</a>
+        <span class="rmeta">加密大漂亮 · 12.3 · 1.5w 播放 · 128 赞 · 69 评论 · 赞/千播 8.7</span>
+        <div class="rdelta"><span class="m grow">较上期 <b>+1,365</b> 播放</span></div>
+        
+      </div>
+    </div>
+    <div class="row st-miss">
+      <span class="chip miss sm">未达标</span>
+      <div class="rmain">
+        <a href="https://www.youtube.com/watch?v=gDk9D-_LHcM" target="_blank" rel="noopener">Raga Finance：嫌錢腥「美股開啟23小時交易、港股研炒到「朝6晚1」、各持份者如何適應？」20261205 - 主持：冼潤棠、千頌C</a>
+        <span class="rmeta">RagaFinance財經台 · 12.5 · 1.4w 播放 · 353 赞 · 13 评论 · 赞/千播 24.5 · 数据截至上期</span>
+        
+        
+      </div>
+    </div>
+    <div class="row st-miss">
+      <span class="chip miss sm">未达标</span>
+      <div class="rmain">
+        <a href="https://www.youtube.com/watch?v=YbioLb2PBfk" target="_blank" rel="noopener">【美股格局】CDS急升AI泡沬爆煲？標指2027看8900點？華府擬效Intel入股英偉達？網安股大洗牌棄CRWD揀PANW？(嘉賓：姚浩然Patrick) #美股 #標指</a>
+        <span class="rmeta">東網Money18 · 12.2 · 1.4w 播放 · 397 赞 · 9 评论 · 赞/千播 27.6</span>
+        
+        
+      </div>
+    </div>
+    <div class="row st-miss">
+      <span class="chip miss sm">未达标</span>
+      <div class="rmain">
+        <a href="https://www.youtube.com/watch?v=VpYUummfy9o" target="_blank" rel="noopener">《美股Vin化爐》：黃仁勳亮相GTC，日韓台再彈／美匯債息再升，日圓160／CupSir（上）黃仁勳回巢，是熊市，是反彈？／判斷後市，且看防守股（Calvin，Cup Sir 261202)</a>
+        <span class="rmeta">RagaFinance財經台 · 12.3 · 1.3w 播放 · 351 赞 · 8 评论 · 赞/千播 26.3 · 数据截至上期</span>
+        
+        
+      </div>
+    </div>
+    <div class="row st-miss">
+      <span class="chip miss sm">未达标</span>
+      <div class="rmain">
+        <a href="https://www.youtube.com/watch?v=JR38r5Re_q0" target="_blank" rel="noopener">《美股Vin化爐》：黃仁勳首日國會閉門聽証／美國PMI與JOLT／Marvell業績／講股：巴菲特辭世，留下永恆的投資智慧（Calvin 261202)</a>
+        <span class="rmeta">RagaFinance財經台 · 12.2 · 1.3w 播放 · 285 赞 · 6 评论 · 赞/千播 22.4 · 数据截至上期</span>
+        
+        
+      </div>
+    </div>
+    <div class="row st-miss">
+      <span class="chip miss sm">未达标</span>
+      <div class="rmain">
+        <a href="https://www.youtube.com/watch?v=qlbd3gWdsjw" target="_blank" rel="noopener">《美股Vin化爐》：美股亞洲齊反彈，黃仁勳準備上國會，SpaceX Tesla真合併？中東俄烏與以色列亂局 (Calvin 261130)</a>
+        <span class="rmeta">RagaFinance財經台 · 11.30 · 1.3w 播放 · 345 赞 · 1 评论 · 赞/千播 27.4 · 数据截至上期</span>
+        
+        
+      </div>
+    </div></div>
+</section>
+
+<section id="en">
+  <h2>英文区选题雷达<span class="cnt">5 档英文 Podcast</span></h2>
+  <p class="secdesc">英文顶流的题材通常领先中文区 3–7 天,节目形态领先更久。上面是本周值得借的趋势和粤语区的接法,下面是原始清单。监测:The Compound / Acquired / All-In Podcast / The Diary Of A CEO / My First Million。</p>
+  
+  <div class="rows">
+    <div class="row st-hit">
+      <span class="chip hit sm">爆款</span>
+      <div class="rmain">
+        <a href="https://www.youtube.com/watch?v=GfzOnhAAk48" target="_blank" rel="noopener">Tyson Fury &amp; Anthony Joshua: The Unfiltered Sit-Down They Thought Would Never Happen!</a>
+        <span class="rmeta">The Diary Of A CEO · 12.9 · 610.4w 播放 · 3.6w 赞 · 4,200 评论 · 赞/千播 5.8</span>
+        
+        
+      </div>
+    </div>
+    <div class="row st-hit">
+      <span class="chip hit sm">爆款</span>
+      <div class="rmain">
+        <a href="https://www.youtube.com/watch?v=9UfsMYCzwuQ" target="_blank" rel="noopener">Neuroscientist Who Studies Luck: These Small Habits Are Deciding Your Future! | Dr Tina Seelig</a>
+        <span class="rmeta">The Diary Of A CEO · 12.7 · 296.1w 播放 · 4.1w 赞 · 1,700 评论 · 赞/千播 13.7</span>
+        
+        
+      </div>
+    </div>
+    <div class="row st-hit">
+      <span class="chip hit sm">爆款</span>
+      <div class="rmain">
+        <a href="https://www.youtube.com/watch?v=JxMjFeuXS3w" target="_blank" rel="noopener">Jensen Grilled, Nvidia Under Fire, Encryption Panic, Warren Buffett&#x27;s Legacy</a>
+        <span class="rmeta">All-In Podcast · 12.5 · 88.8w 播放 · 9,801 赞 · 1,500 评论 · 赞/千播 11.0</span>
+        <div class="rdelta"><span class="m grow">较上期 <b>+21.5w</b> 播放</span></div>
+        
+      </div>
+    </div>
+    <div class="row st-hit">
+      <span class="chip hit sm">爆款</span>
+      <div class="rmain">
+        <a href="https://www.youtube.com/watch?v=69lmLakvDdE" target="_blank" rel="noopener">Danger of AI Superintelligence and the Future of Human Civilization | Lex Fridman Podcast #506</a>
+        <span class="rmeta">Lex Fridman · 12.1 · 83.9w 播放 · 7,715 赞 · 1,200 评论 · 赞/千播 9.2 · 数据截至上期</span>
+        
+        
+      </div>
+    </div>
+    <div class="row st-hit">
+      <span class="chip hit sm">爆款</span>
+      <div class="rmain">
+        <a href="https://www.youtube.com/watch?v=6wnC6cTiHW0" target="_blank" rel="noopener">Anthropic Captures Washington, Regulatory Panic, Open Source Targeted, Fed Hikes, Recession Risk</a>
+        <span class="rmeta">All-In Podcast · 12.12 · 61.1w 播放 · 8,361 赞 · 1,100 评论 · 赞/千播 13.7</span>
+        
+        
+      </div>
+    </div>
+    <div class="row st-hit">
+      <span class="chip hit sm">爆款</span>
+      <div class="rmain">
+        <a href="https://www.youtube.com/watch?v=f-D4266zN_U" target="_blank" rel="noopener">Mr. Amodei, tear down this wall</a>
+        <span class="rmeta">Dwarkesh Podcast · 12.2 · 26.4w 播放 · 5,051 赞 · 764 评论 · 赞/千播 19.1 · 数据截至上期</span>
+        
+        
+      </div>
+    </div>
+    <div class="row st-hit">
+      <span class="chip hit sm">爆款</span>
+      <div class="rmain">
+        <a href="https://www.youtube.com/watch?v=IArSNbAXrVU" target="_blank" rel="noopener">Tom Lee says &quot;This is it.&quot; | TCAF 272</a>
+        <span class="rmeta">The Compound · 12.11 · 15.2w 播放 · 2,145 赞 · 343 评论 · 赞/千播 14.1</span>
+        
+        
+      </div>
+    </div>
+    <div class="row st-hit">
+      <span class="chip hit sm">爆款</span>
+      <div class="rmain">
+        <a href="https://www.youtube.com/watch?v=LPNei_RVVKA" target="_blank" rel="noopener">How I would make $100M when AI eats jobs</a>
+        <span class="rmeta">My First Million · 11.30 · 11.5w 播放 · 1,197 赞 · 230 评论 · 赞/千播 10.4</span>
+        <div class="rdelta"><span class="m grow">较上期 <b>+2.2w</b> 播放</span></div>
+        
+      </div>
+    </div>
+    <div class="row st-hit">
+      <span class="chip hit sm">爆款</span>
+      <div class="rmain">
+        <a href="https://www.youtube.com/watch?v=HmUQKXMM6Nk" target="_blank" rel="noopener">The untold stories of Warren Buffett (revealed by his friend)</a>
+        <span class="rmeta">My First Million · 12.4 · 11.5w 播放 · 1,609 赞 · 98 评论 · 赞/千播 14.0 · 数据截至上期</span>
+        
+        
+      </div>
+    </div>
+    <div class="row st-hit">
+      <span class="chip hit sm">爆款</span>
+      <div class="rmain">
+        <a href="https://www.youtube.com/watch?v=cy3dtWREBnE" target="_blank" rel="noopener">Trading in a Time of Science Fiction | TCAF 271</a>
+        <span class="rmeta">The Compound · 12.4 · 7.8w 播放 · 1,097 赞 · 184 评论 · 赞/千播 14.0</span>
+        <div class="rdelta"><span class="m grow">较上期 <b>+1.6w</b> 播放</span></div>
+        
+      </div>
+    </div>
+    <div class="row st-near">
+      <span class="chip near sm">差一口气</span>
+      <div class="rmain">
+        <a href="https://www.youtube.com/watch?v=8bcxnn6b9No" target="_blank" rel="noopener">You will want to steal every single business idea in this video</a>
+        <span class="rmeta">My First Million · 12.9 · 6.8w 播放 · 760 赞 · 94 评论 · 赞/千播 11.2</span>
+        
+        
+      </div>
+    </div>
+    <div class="row st-mid">
+      <span class="chip mid sm">中腰部</span>
+      <div class="rmain">
+        <a href="https://www.youtube.com/watch?v=L58bijT-v1E" target="_blank" rel="noopener">Someone gave Claude, GPT, and Gemini $1,000 to get rich. Here’s what happened</a>
+        <span class="rmeta">My First Million · 12.11 · 5.8w 播放 · 566 赞 · 72 评论 · 赞/千播 9.7</span>
+        
+        
+      </div>
+    </div>
+    <div class="row st-near">
+      <span class="chip near sm">差一口气</span>
+      <div class="rmain">
+        <a href="https://www.youtube.com/watch?v=eWVlU6zgmV8" target="_blank" rel="noopener">Dead dumb obvious business ideas (from a $50M investor)</a>
+        <span class="rmeta">My First Million · 12.2 · 5.2w 播放 · 558 赞 · 110 评论 · 赞/千播 10.6</span>
+        <div class="rdelta"><span class="m grow">较上期 <b>+9,103</b> 播放</span></div>
+        
+      </div>
+    </div>
+    <div class="row st-near">
+      <span class="chip near sm">差一口气</span>
+      <div class="rmain">
+        <a href="https://www.youtube.com/watch?v=2IUInr-bN7Q" target="_blank" rel="noopener">Is Bitcoin Really Dead This Time? | Animal Spirits 494</a>
+        <span class="rmeta">The Compound · 12.9 · 4.4w 播放 · 600 赞 · 179 评论 · 赞/千播 13.6</span>
+        
+        
+      </div>
+    </div>
+    <div class="row st-near">
+      <span class="chip near sm">差一口气</span>
+      <div class="rmain">
+        <a href="https://www.youtube.com/watch?v=-E4y_1FjWHA" target="_blank" rel="noopener">How Far Can Nvidia Fall? | LFTC</a>
+        <span class="rmeta">The Compound · 12.10 · 4.3w 播放 · 560 赞 · 159 评论 · 赞/千播 13.1</span>
+        
+        
+      </div>
+    </div>
+    <div class="row st-near">
+      <span class="chip near sm">差一口气</span>
+      <div class="rmain">
+        <a href="https://www.youtube.com/watch?v=-2r9KPxmrL4" target="_blank" rel="noopener">The Economy Is Booming | Animal Spirits 493</a>
+        <span class="rmeta">The Compound · 12.2 · 3.5w 播放 · 500 赞 · 70 评论 · 赞/千播 14.3</span>
+        <div class="rdelta"><span class="m grow">较上期 <b>+2,846</b> 播放</span></div>
+        
+      </div>
+    </div>
+    <div class="row st-miss">
+      <span class="chip miss sm">未达标</span>
+      <div class="rmain">
+        <a href="https://www.youtube.com/watch?v=1F9aMrQKhA0" target="_blank" rel="noopener">LEGO: The Greatest Toy of All Time (Audio)</a>
+        <span class="rmeta">Acquired · 12.7 · 2.8w 播放 · 228 赞 · 21 评论 · 赞/千播 8.2</span>
+        
+        
+      </div>
+    </div></div>
+</section>
+
+<section id="channels">
+  <h2>频道体检表<span class="cnt">27 个监测位</span></h2>
+  <div class="tblwrap"><table>
+    <thead><tr><th>类型</th><th>频道</th><th class="num">订阅</th><th class="num">本周自然爆款</th><th class="num">上周自然爆款</th><th class="num">本周疑似投流</th><th class="num">双周自然最高</th><th>运营观察</th></tr></thead>
+    <tbody><tr>
+      <td class="dim">直接竞品</td>
+      <td><a href="https://www.youtube.com/@futuhk" target="_blank" rel="noopener">富途牛牛</a></td>
+      <td class="num">10.9w</td>
+      <td class="num">·</td>
+      <td class="num">·</td>
+      <td class="num paidnum">·</td>
+      <td class="num">·</td>
+      <td class="notecell"></td></tr><tr>
+      <td class="dim">直接竞品</td>
+      <td><a href="https://www.youtube.com/@everbrightsecuritiesintl" target="_blank" rel="noopener">光大证券国际</a></td>
+      <td class="num">4.9w</td>
+      <td class="num">·</td>
+      <td class="num">1</td>
+      <td class="num paidnum">·</td>
+      <td class="num">65.6w</td>
+      <td class="notecell"></td></tr><tr>
+      <td class="dim">直接竞品</td>
+      <td><a href="https://www.youtube.com/@ChiefGroup" target="_blank" rel="noopener">致富 CHIEF</a></td>
+      <td class="num">4.3w</td>
+      <td class="num">·</td>
+      <td class="num">·</td>
+      <td class="num paidnum">·</td>
+      <td class="num">·</td>
+      <td class="notecell"></td></tr><tr>
+      <td class="dim">直接竞品</td>
+      <td><a href="https://www.youtube.com/@tigerbrokershk" target="_blank" rel="noopener">老虎证券</a></td>
+      <td class="num">2.8w</td>
+      <td class="num">·</td>
+      <td class="num">·</td>
+      <td class="num paidnum">1</td>
+      <td class="num">6.3w</td>
+      <td class="notecell"></td></tr><tr>
+      <td class="dim">直接竞品</td>
+      <td><a href="https://www.youtube.com/@zlglobal_hk" target="_blank" rel="noopener">漲樂全球通 ZL Global</a></td>
+      <td class="num">2.5w</td>
+      <td class="num">·</td>
+      <td class="num">·</td>
+      <td class="num paidnum">·</td>
+      <td class="num">·</td>
+      <td class="notecell"></td></tr><tr>
+      <td class="dim">财经APP</td>
+      <td><a href="https://www.youtube.com/@AASTOCKS_AATV" target="_blank" rel="noopener">AASTOCKS</a></td>
+      <td class="num">16.7w</td>
+      <td class="num">1</td>
+      <td class="num">·</td>
+      <td class="num paidnum">·</td>
+      <td class="num">9.5w</td>
+      <td class="notecell"></td></tr><tr>
+      <td class="dim">中文财经顶流</td>
+      <td><a href="https://www.youtube.com/@xiao_lin_shuo" target="_blank" rel="noopener">小Lin说</a></td>
+      <td class="num">—</td>
+      <td class="num">·</td>
+      <td class="num">1</td>
+      <td class="num paidnum">·</td>
+      <td class="num">273.6w</td>
+      <td class="notecell"></td></tr><tr>
+      <td class="dim">财经垂类(主持类)</td>
+      <td><a href="https://www.youtube.com/@Finance730hk" target="_blank" rel="noopener">Finance730</a></td>
+      <td class="num">28.3w</td>
+      <td class="num">2</td>
+      <td class="num">2</td>
+      <td class="num paidnum">·</td>
+      <td class="num">28.3w</td>
+      <td class="notecell"></td></tr><tr>
+      <td class="dim">财经垂类(主持类)</td>
+      <td><a href="https://www.youtube.com/@fmchoyg" target="_blank" rel="noopener">财自FM</a></td>
+      <td class="num">—</td>
+      <td class="num">·</td>
+      <td class="num">·</td>
+      <td class="num paidnum">·</td>
+      <td class="num">1.2w</td>
+      <td class="notecell"></td></tr><tr>
+      <td class="dim">自媒体</td>
+      <td><a href="https://www.youtube.com/@ahju" target="_blank" rel="noopener">阿豬 Ah Ju</a></td>
+      <td class="num">41.4w</td>
+      <td class="num">·</td>
+      <td class="num">·</td>
+      <td class="num paidnum">·</td>
+      <td class="num">3w</td>
+      <td class="notecell"></td></tr><tr>
+      <td class="dim">自媒体</td>
+      <td><a href="https://www.youtube.com/@ChiefPaPa" target="_blank" rel="noopener">张志云Papa</a></td>
+      <td class="num">29.5w</td>
+      <td class="num">·</td>
+      <td class="num">·</td>
+      <td class="num paidnum">·</td>
+      <td class="num">5w</td>
+      <td class="notecell"></td></tr><tr>
+      <td class="dim">自媒体</td>
+      <td><a href="https://www.youtube.com/@RagaFinance" target="_blank" rel="noopener">RagaFinance財經台</a></td>
+      <td class="num">25.4w</td>
+      <td class="num">1</td>
+      <td class="num">·</td>
+      <td class="num paidnum">·</td>
+      <td class="num">8.8w</td>
+      <td class="notecell"></td></tr><tr>
+      <td class="dim">自媒体</td>
+      <td><a href="https://www.youtube.com/@etnethk" target="_blank" rel="noopener">etnet經濟通</a></td>
+      <td class="num">23w</td>
+      <td class="num">·</td>
+      <td class="num">·</td>
+      <td class="num paidnum">·</td>
+      <td class="num">4.8w</td>
+      <td class="notecell"></td></tr><tr>
+      <td class="dim">自媒体</td>
+      <td><a href="https://www.youtube.com/@BolooFinance" target="_blank" rel="noopener">菠蘿包工作室 BoLoo</a></td>
+      <td class="num">12.7w</td>
+      <td class="num">·</td>
+      <td class="num">·</td>
+      <td class="num paidnum">·</td>
+      <td class="num">·</td>
+      <td class="notecell"></td></tr><tr>
+      <td class="dim">自媒体</td>
+      <td><a href="https://www.youtube.com/@30FinancialFreedomByAge30" target="_blank" rel="noopener">30岁财务自由</a></td>
+      <td class="num">12.1w</td>
+      <td class="num">·</td>
+      <td class="num">·</td>
+      <td class="num paidnum">·</td>
+      <td class="num">·</td>
+      <td class="notecell"></td></tr><tr>
+      <td class="dim">自媒体</td>
+      <td><a href="https://www.youtube.com/@Money18-oncc" target="_blank" rel="noopener">東網Money18</a></td>
+      <td class="num">2.6w</td>
+      <td class="num">·</td>
+      <td class="num">·</td>
+      <td class="num paidnum">·</td>
+      <td class="num">1.4w</td>
+      <td class="notecell"></td></tr><tr>
+      <td class="dim">自媒体</td>
+      <td><a href="https://www.youtube.com/@GiantCutie-CH" target="_blank" rel="noopener">加密大漂亮</a></td>
+      <td class="num">—</td>
+      <td class="num">·</td>
+      <td class="num">·</td>
+      <td class="num paidnum">·</td>
+      <td class="num">1.5w</td>
+      <td class="notecell"></td></tr><tr>
+      <td class="dim">自媒体</td>
+      <td><a href="https://www.youtube.com/@RainIsHere" target="_blank" rel="noopener">RainIsHere</a></td>
+      <td class="num">—</td>
+      <td class="num">·</td>
+      <td class="num">1</td>
+      <td class="num paidnum">·</td>
+      <td class="num">8.5w</td>
+      <td class="notecell"></td></tr><tr>
+      <td class="dim">自媒体</td>
+      <td><a href="https://www.youtube.com/@InvesTalk" target="_blank" rel="noopener">InvesTalk 講投資</a></td>
+      <td class="num">—</td>
+      <td class="num">·</td>
+      <td class="num">·</td>
+      <td class="num paidnum">·</td>
+      <td class="num">2.3w</td>
+      <td class="notecell"></td></tr><tr>
+      <td class="dim">自媒体</td>
+      <td><a href="https://www.youtube.com/@conita3706" target="_blank" rel="noopener">熊麗萍Conita</a></td>
+      <td class="num">—</td>
+      <td class="num">1</td>
+      <td class="num">1</td>
+      <td class="num paidnum">·</td>
+      <td class="num">4.1w</td>
+      <td class="notecell"></td></tr><tr>
+      <td class="dim">英文·财经市场</td>
+      <td><a href="https://www.youtube.com/@allin" target="_blank" rel="noopener">All-In Podcast</a></td>
+      <td class="num">119w</td>
+      <td class="num">1</td>
+      <td class="num">1</td>
+      <td class="num paidnum">·</td>
+      <td class="num">88.8w</td>
+      <td class="notecell"></td></tr><tr>
+      <td class="dim">英文·财经市场</td>
+      <td><a href="https://www.youtube.com/@TheCompoundNews" target="_blank" rel="noopener">The Compound</a></td>
+      <td class="num">25.4w</td>
+      <td class="num">1</td>
+      <td class="num">1</td>
+      <td class="num paidnum">·</td>
+      <td class="num">15.2w</td>
+      <td class="notecell"></td></tr><tr>
+      <td class="dim">英文·商业人物</td>
+      <td><a href="https://www.youtube.com/@TheDiaryOfACEO" target="_blank" rel="noopener">The Diary Of A CEO</a></td>
+      <td class="num">2250w</td>
+      <td class="num">2</td>
+      <td class="num">·</td>
+      <td class="num paidnum">·</td>
+      <td class="num">610.4w</td>
+      <td class="notecell"></td></tr><tr>
+      <td class="dim">英文·商业人物</td>
+      <td><a href="https://www.youtube.com/@MyFirstMillionPod" target="_blank" rel="noopener">My First Million</a></td>
+      <td class="num">98.1w</td>
+      <td class="num">·</td>
+      <td class="num">2</td>
+      <td class="num paidnum">·</td>
+      <td class="num">11.5w</td>
+      <td class="notecell"></td></tr><tr>
+      <td class="dim">英文·商业人物</td>
+      <td><a href="https://www.youtube.com/@AcquiredFM" target="_blank" rel="noopener">Acquired</a></td>
+      <td class="num">—</td>
+      <td class="num">·</td>
+      <td class="num">·</td>
+      <td class="num paidnum">·</td>
+      <td class="num">2.8w</td>
+      <td class="notecell"></td></tr></tbody>
+  </table></div>
+  
+</section>
+
+<section id="method">
+  <h2>口径说明</h2>
+  <div class="method">
+    <h4>爆款判定</h4>
+    <p>播放 ≥ 30,000 且 评论 ≥ 20 且 点赞 ≥ 1,000,三项同时满足。单看播放会被投流骗:本期 4.8w 播放的那条只有 83 个赞。辅助指标「赞/千播」采用分档红线:常规量级 &lt;8、10w 以上 &lt;7、50w 以上 &lt;4 且评论/千播 &lt;0.2 才判疑似投流;评论 ≤5 且赞率低于 8 也会标注；娱乐向的懒人包和访谈赞率天然偏低，评论密度正常就不标。单看赞率会把懒人包、长访谈这类天然低赞率但评论正常的内容误判成买量;所有「疑似投流」都是公开数据推断,无法外部核实。这样可避免把百万级自然破圈后的互动稀释误判成买量。</p>
+    <h4>采集口径</h4>
+    <p>每频道取最新 40 条常规视频(不含 Shorts),先以播放 ≥1.2w 预筛,再抓取完整互动数据。周五至周日发布的视频可能尚未发酵完,下一期复查补录。采集与维护步骤保留在项目说明中,不占用周报阅读路径。</p>
+  </div>
+</section>
+
+<footer>粤语财经爆款周报 · 2026-W50 · 数据来自 YouTube 公开页面,采集于 2026.12.14 · 供内容策划参考</footer>
+</div>
+<script src="../assets/zh.js" defer></script>
+</body>
+</html>
