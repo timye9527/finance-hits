@@ -95,6 +95,17 @@ if [ "$ERRS" -gt 5 ]; then
   "$PY" backfill.py "$WEEK"
 fi
 
+# --- 2a. 访谈栏目雷达 ---
+# 2026-12-14 加:周报按「频道最新 40 条 + 当周发布」抓,漏了不在名单里的媒体号和上线两周后还在涨的
+# 访谈。interviews.py 按播放列表单独盯同行访谈栏目,写 data/interviews/<周>.json,build.py 渲染成
+# 「访谈栏目雷达」一块。它失败不拦周报(页面只是少这一块),但日志和通知里要看得到。
+echo; echo "--- 访谈栏目雷达 ---"
+RADAR_OK=1
+if ! "$PY" interviews.py; then
+  RADAR_OK=0
+  echo "!!! 访谈雷达失败,周报其余部分照常(看上面的报错)"
+fi
+
 # --- 2b. 先同步远端 ---
 # 2026-09-14 教训:远端出现过本地没有的提交(9/7 的 build.py 与页面改版)。不先拉取就会
 # 用旧 build.py 生成页面,推送时还会被拒。只允许快进;快进不了说明两边都改过同一段历史,
@@ -141,6 +152,8 @@ print(sum(1 for v in d["videos"] if v["upload_date"]>=mon and v.get("lang") in (
       and (v.get("view_count") or 0)>=30000 and (v.get("like_count") or 0)>=1000 and (v.get("comment_count") or 0)>=20))
 PY
 )
+
+[ "$RADAR_OK" -eq 1 ] || notify "访谈雷达没跑成" "周报已照常生成,只是少了访谈雷达一块。看 logs/latest.log"
 
 if [ -f "curation/${WEEK}.json" ]; then
   notify "周报已更新 ✓" "$WEEK · $HITS 条爆款 · 已发布到网站"

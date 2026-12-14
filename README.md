@@ -95,8 +95,16 @@ python3 -m pip install -r requirements.txt
 ```bash
 cd ~/finance-hits
 python3 collect.py     # 抓上两周数据 → data/<上一ISO周>.json,约 8 分钟
+python3 interviews.py  # 访谈栏目雷达 → data/interviews/<上一ISO周>.json,约 3 分钟
 python3 build.py       # 生成 index.html(默认取 data/ 里最新一周)
 ```
+
+**访谈栏目雷达(2026-12-14 起)**:`collect.py` 按「频道最新 40 条 + 当周发布」抓,会漏两类访谈——
+不在频道名单里的台(HKET 两档访谈 7 月开播,5 个月一集没进周报),和上线两周后还在涨的集。
+`interviews.py` 按播放列表直接盯同行访谈栏目(栏目清单在脚本顶部 `SERIES`,新栏目加一行),
+每周存一份快照,和上周相减出「慢热榜」,所以雷达第一期(W50)没有慢热榜。页面上是
+「访谈栏目雷达」一块;curation 可选写 `interviews`(一段话)作为这一块的「本周看点」。
+雷达失败不拦周报,只会少这一块并弹通知。`studies/interview-bench/`(含自家栏目对照)只在本机,用 `.git/info/exclude` 挡在仓库外。
 
 **采集完先看一眼日志末尾的 `[vid ERR]` 数量。** YouTube 有反爬限流,量大时会整片丢频道
 (2026-08-10 那次丢了 34 条,英文频道全军覆没)。发现缺失就跑补抓:
@@ -112,12 +120,13 @@ build 不会拿它们当「发酵增量」的基线(否则会误报成播放停�
 只是没有运营拆解文字。
 
 ## 目录
-- `collect.py` — yt-dlp 抓取 26 个频道最新 40 条视频,播放 ≥1.2w 的抓完整互动数据(并发 3 + 自动重试)
+- `collect.py` — yt-dlp 抓取 channels.py 里每个频道最新 40 条视频,播放 ≥1.2w 的抓完整互动数据(并发 3 + 自动重试)
 - `backfill.py [周]` — 补抓被限流丢掉的条目,单线程慢速,只补该周窗口内的
 - `build.py [2026-W29]` — 数据 + 拆解 → `weeks/<周>.html`,最新一周同时写 `index.html`(本地多页版)
 - `build_artifact.py` — 读 `weeks/<最新周>.html`,内嵌所有缩略图为 base64、把往期折叠进同一
   文件底部 → `cloud/report.html`(单文件云端版,交给 Artifact 工具发布用)
-- `data/` — 每周原始数据存档
+- `data/` — 每周原始数据存档;`data/interviews/` 是访谈栏目雷达的每周快照和逐集库(`episodes.json`)
+- `interviews.py` — 访谈栏目雷达,见「周更流程」
 - `curation/` — 每周运营拆解(人写):`brief` 供 leader 30 秒扫读,`actions` 供周会分工,其余字段承载证据与长文
 - `weeks/` — 每期归档页(本地多页版专用,云端版不用这个,靠 build_artifact.py 内嵌历史)
 - `thumb_cache/` — 缩略图下载缓存,按文件名去重,不会重复下载同一张图
@@ -127,6 +136,7 @@ curation 里新增的字段,旧期没有这些字段时页面照旧渲染:
 - `brief.headline` — 一句结论;`brief.so_what` — 对「选题 / 节目 / 运营」各一句含义。判断区不放【已核实】这类标签,证据放到下面各节。
 - `review` — 上期判断复盘:`{claim, status: 成立|部分成立|不成立|待看, evidence}`,每期逐条对账。
 - `shows` — 新节目追踪:同行新开的节目逐集跟到稳定,`{name, channel, status, eps:[{ep, v}], note}`。
+- `interviews` — 访谈栏目雷达的「本周看点」,一段话(可用 `**加粗**`),不写就不显示。
 - `en_radar` — 英文区选题雷达:`{trend, status, evidence, angle}`,`angle` 写粤语区怎么接。
 - `actions[].do` — 一句话做法,卡片只显示这一句;`why` 折叠在「为什么」里;`vids` 最多 2 条作参考。行动 3 条为宜。
 - `formats` — 三类节目怎么借(W44 起替代行动板):`[{tag, name, seen:[证据], moves:[做法], vids}]`,按 直播 / 访谈 / 短片·动画 各一张。`brief.so_what` 的 `to` 也按这三类写。

@@ -434,6 +434,74 @@ en_radar_html = "".join(f"""
     <p class="erang"><b>粤语区怎么接</b>{rich(r.get('angle', ''))}</p></div>""" for r in en_radar)
 EN_CHANNELS = [c["channel"] for c in data["channels"] if c.get("lang") == "英语" and not c.get("error")]
 
+# 访谈栏目雷达: interviews.py 按播放列表盯同行访谈栏目,补上「不在频道名单」「上线两周后还在涨」这两类漏网。
+# 公开文件里只有同行栏目;本期没跑雷达就整块不出现。
+iv_path = ROOT / "data" / "interviews" / f"{WEEK}.json"
+iv = json.loads(iv_path.read_text()) if iv_path.exists() else None
+iv_section = ""
+if iv:
+    _ivs = ROOT / "data" / "interviews" / "episodes.json"
+    iv_store = json.loads(_ivs.read_text()) if _ivs.exists() else {}
+    KIND_CHIP = {"人物": "hit", "行情": "ghost", "混合": "miss"}
+    def _kind(k):
+        return f'<span class="chip {KIND_CHIP.get(k, "ghost")}">{esc(k)}</span>'
+    def _ivlink(i, title, n=64):
+        t = title or iv_store.get(i, {}).get("title") or i
+        return f'<a href="https://www.youtube.com/watch?v={esc(i)}" target="_blank" rel="noopener">{esc(t[:n])}{"…" if len(t) > n else ""}</a>'
+    _new_rows = "".join(f"""<tr><td class="dim">{esc(e["channel"])}·{esc(e["series"])}</td><td>{_kind(e["kind"])}</td>
+      <td>{_ivlink(e["id"], e.get("title"))}</td><td class="num">{fmt(e["views"])}</td><td class="num">{fmt(e.get("likes"))}</td>
+      <td class="num">{fmt(e.get("comments"))}</td><td>{'<span class="chip paid">疑似投流</span>' if e.get("paid") else ""}</td></tr>"""
+                        for e in iv.get("new", []))
+    _slow_rows = "".join(f"""<tr><td class="dim">{esc(e["channel"])}·{esc(e["series"])}</td><td>{_kind(e["kind"])}</td>
+      <td>{_ivlink(e["id"], e.get("title"))}</td><td class="num">{e["age"]} 天</td><td class="num m grow"><b>+{fmt(e["gain"])}</b></td>
+      <td class="num">{fmt(e["views"])}</td></tr>""" for e in iv.get("slow_burn", [])[:12])
+    _slow_empty = ("本期是雷达第一期,还没有上周的数可以相减,下周起出数。" if not iv.get("prev")
+                   else "本周没有上线满两周、还在明显上涨的访谈。")
+    def _per_series(g):   # 每档栏目只留这位嘉宾播放最高的一集,才看得出「不同台不同切法」
+        best = {}
+        for x in g["eps"]:
+            k = (x["channel"], x["series"])
+            if k not in best or (x["views"] or 0) > (best[k]["views"] or 0):
+                best[k] = x
+        return {**g, "eps": sorted(best.values(), key=lambda x: -(x["views"] or 0))}
+    _same = sorted((_per_series(g) for g in iv.get("same_guest", [])), key=lambda g: -max(x["views"] or 0 for x in g["eps"]))
+    _same_rows = "".join(f"""<tr><td><b>{esc(g["guest"])}</b></td><td class="notecell">{"<br>".join(
+        f'{esc(x["channel"])}·{esc(x["series"])} {_kind(x["kind"])} {_ivlink(x["id"], None, 40)} <b>{fmt(x["views"])}</b>'
+        for x in g["eps"][:4])}</td></tr>""" for g in _same[:10])
+    _same_more = f'<p class="dim" style="margin-top:6px;font-size:12.5px">共 {len(_same)} 位,只列单集播放最高的 10 位。</p>' if len(_same) > 10 else ""
+    _ser_rows = "".join(f"""<tr><td>{esc(t["channel"])}·{esc(t["series"])}</td><td>{_kind(t["kind"])}</td>
+      <td class="num">{t["eps_90d"] or "·"}</td><td class="num">{fmt(t["median_90d"]) if t["median_90d"] else "·"}</td>
+      <td class="num">{(str(int(t["cadence_days"])) + " 天") if t.get("cadence_days") and t["eps_90d"] else "停更" if not t["eps_90d"] else "·"}</td>
+      <td class="num{" paidnum" if (t.get("paid_share_90d") or 0) >= 0.5 else ""}">{f'{t["paid_n_90d"]}/{t["judged_n_90d"]} 集' if t.get("judged_n_90d") else "·"}</td>
+      <td class="notecell">{(_ivlink(t["best_90d"], None, 44) + " <b>" + fmt(iv["views"].get(t["best_90d"])) + "</b>") if t.get("best_90d") else "近 90 天没有新集"}</td></tr>"""
+                        for t in sorted(iv.get("series", []), key=lambda t: -(t["median_90d"] or 0)))
+    _iv_note = f'<div class="verdict" style="margin-bottom:16px"><span class="label">本周看点</span><p>{rich(cur["interviews"])}</p></div>' if cur.get("interviews") else ""
+    _iv_err = f'<p class="excl">⚠ 本周没抓到:{esc("、".join(iv["errors"]))}</p>' if iv.get("errors") else ""
+    iv_section = f"""
+<section id="interviews">
+  <h2>访谈栏目雷达<span class="cnt">{len(iv.get("series", []))} 档同行访谈 · 本周新集 {len(iv.get("new", []))} 集</span></h2>
+  <p class="secdesc">上面的榜单按频道抓,会漏两类访谈:<b>不在频道名单里的台</b>,和<b>上线两周后还在涨的集</b>。这里按栏目片单直接盯。「形态」按栏目整体分:人物=人生经历、财富观为主;行情=市况和个股观点为主。</p>
+  {_iv_note}
+  <h3 class="ivh">本周新集</h3>
+  <div class="tblwrap"><table class="ivt">
+    <thead><tr><th>栏目</th><th>形态</th><th>标题</th><th class="num">播放</th><th class="num">赞</th><th class="num">评论</th><th></th></tr></thead>
+    <tbody>{_new_rows or '<tr><td colspan="7" class="dim">本周这些栏目都没有出新集。</td></tr>'}</tbody></table></div>
+  <h3 class="ivh">慢热榜<span class="cnt">上线满两周,一周还涨 1 万以上(或涨 15% 以上)</span></h3>
+  <div class="tblwrap"><table class="ivt">
+    <thead><tr><th>栏目</th><th>形态</th><th>标题</th><th class="num">已上线</th><th class="num">本周涨了</th><th class="num">现在播放</th></tr></thead>
+    <tbody>{_slow_rows or f'<tr><td colspan="6" class="dim">{_slow_empty}</td></tr>'}</tbody></table></div>
+  <h3 class="ivh">同一嘉宾,不同台不同切法<span class="cnt">一年内上过至少两档栏目</span></h3>
+  <div class="tblwrap"><table class="ivt">
+    <thead><tr><th>嘉宾</th><th>每档栏目里这位嘉宾播放最高的一集</th></tr></thead>
+    <tbody>{_same_rows or '<tr><td colspan="2" class="dim">本期没有对得上的嘉宾。</td></tr>'}</tbody></table></div>
+  {_same_more}
+  <h3 class="ivh">栏目总表<span class="cnt">近 90 天,按每集播放的中间水平排</span></h3>
+  <div class="tblwrap"><table class="ivt">
+    <thead><tr><th>栏目</th><th>形态</th><th class="num">集数</th><th class="num">每集播放(中间水平)</th><th class="num">更新间隔</th><th class="num">疑似投流(有数据的集)</th><th>播放最高的一集</th></tr></thead>
+    <tbody>{_ser_rows}</tbody></table></div>
+  {_iv_err}
+</section>"""
+
 longtail_value = f"+{fmt(longtail_delta)}" if longtail_delta else "—"
 longtail_desc = (f"{esc(longtail_video['channel_name'])} 单条周增量" if longtail_video else "暂无可比基线")
 stats_html = f"""
@@ -756,6 +824,11 @@ h2 .cnt {{ color: var(--muted); font-weight: 400; font-size: 15px; margin-left: 
 .ep {{ display: flex; flex-direction: column; min-width: 64px; background: var(--hit-bg); border-radius: 8px; padding: 5px 9px; font-size: 13px; font-variant-numeric: tabular-nums; }}
 .ep b {{ font-size: 11px; color: var(--c-hit); }}
 .show p {{ color: var(--ink2); font-size: 13.5px; }}
+/* interview radar */
+.ivh {{ font-size: 15px; margin: 22px 0 8px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }}
+.ivh .cnt {{ font-size: 12.5px; font-weight: 500; color: var(--muted); }}
+table.ivt {{ min-width: 720px; }}
+table.ivt td .chip {{ white-space: nowrap; }}
 /* english radar */
 .ergrid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-bottom: 16px; }}
 .er {{ background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--c-mid); border-radius: 14px; padding: 16px 18px; }}
@@ -929,7 +1002,7 @@ footer {{ margin-top: 40px; color: var(--muted); font-size: 12.5px; }}
 </header>
 
 <div class="jumpbar"><nav class="jumpnav" aria-label="页面快捷导航">
-  <a href="#brief">30 秒复盘</a>{'<a href="#formats">三类节目</a>' if formats else ''}{action_jump}{'<a href="#gaps">题材空位</a>' if gaps else ''}{'<a href="#review">上期复盘</a>' if review else ''}<a href="#hits">爆款证据</a>{'<a href="#shows">新节目</a>' if shows else ''}<a href="#topics">选题与标题</a><a href="#radar">投流识别</a><a href="#en">英文雷达</a><a href="#channels">频道体检</a><a href="#method">口径说明</a>
+  <a href="#brief">30 秒复盘</a>{'<a href="#formats">三类节目</a>' if formats else ''}{action_jump}{'<a href="#gaps">题材空位</a>' if gaps else ''}{'<a href="#review">上期复盘</a>' if review else ''}<a href="#hits">爆款证据</a>{'<a href="#shows">新节目</a>' if shows else ''}<a href="#topics">选题与标题</a><a href="#radar">投流识别</a>{'<a href="#interviews">访谈雷达</a>' if iv_section else ''}<a href="#en">英文雷达</a><a href="#channels">频道体检</a><a href="#method">口径说明</a>
 </nav></div>
 
 <section id="brief" class="brief">
@@ -1022,6 +1095,8 @@ footer {{ margin-top: 40px; color: var(--muted); font-size: 12.5px; }}
   <div class="rows" style="margin-top:12px">{prev_rest_html}</div>
 </section>
 
+{iv_section}
+
 <section id="en">
   <h2>英文区选题雷达<span class="cnt">{len(EN_CHANNELS)} 档英文 Podcast</span></h2>
   <p class="secdesc">英文顶流的题材通常领先中文区 3–7 天,节目形态领先更久。上面是本周值得借的趋势和粤语区的接法,下面是原始清单。监测:{esc(" / ".join(EN_CHANNELS))}。</p>
@@ -1043,6 +1118,7 @@ footer {{ margin-top: 40px; color: var(--muted); font-size: 12.5px; }}
   <div class="method">
     <h4>爆款判定</h4>
     <p>播放 ≥ 30,000 且 评论 ≥ 20 且 点赞 ≥ 1,000,三项同时满足。{paid_example}辅助指标「赞/千播」采用分档红线:常规量级 &lt;8、10w 以上 &lt;7、50w 以上 &lt;4 且评论/千播 &lt;0.2 才判疑似投流;评论 ≤5 且赞率低于 8 也会标注；娱乐向的懒人包和访谈赞率天然偏低，评论密度正常就不标。单看赞率会把懒人包、长访谈这类天然低赞率但评论正常的内容误判成买量;所有「疑似投流」都是公开数据推断,无法外部核实。这样可避免把百万级自然破圈后的互动稀释误判成买量。</p>
+    {'<h4>访谈栏目雷达</h4><p>按栏目片单抓同行访谈,不受频道名单和「当周发布」限制。片单上的播放数是取整后的(例如 17.8 万),新集再补抓准确的点赞和评论。慢热=上线满 14 天、一周还涨 ≥1 万或 ≥15%(且 ≥3,000),要两周的数相减,所以雷达第一期没有慢热榜。同嘉宾对照只认一年内、至少上过两档栏目的嘉宾。播放不到 1 万的集不判是否投流。</p>' if iv_section else ''}
     <h4>采集口径</h4>
     <p>每频道取最新 40 条常规视频(不含 Shorts),先以播放 ≥1.2w 预筛,再抓取完整互动数据。周五至周日发布的视频可能尚未发酵完,下一期复查补录。采集与维护步骤保留在项目说明中,不占用周报阅读路径。</p>
   </div>
