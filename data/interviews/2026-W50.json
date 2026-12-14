@@ -1,6 +1,6 @@
 {
  "week": "2026-W50",
- "generated": "2026-12-14T11:08:41",
+ "generated": "2026-12-14T17:25:42",
  "range": [
   "2026-12-07",
   "2026-12-13"
@@ -8,14 +8,14 @@
  "prev": null,
  "errors": [],
  "views": {
-  "_naUV0EKeno": 179000,
+  "_naUV0EKeno": 182000,
   "EUCT-oyWm3w": 11000,
-  "A3aJPBLOu7A": 144000,
+  "A3aJPBLOu7A": 145000,
   "r5sIl97_geU": 35000,
   "vbeJHoiK44g": 151000,
-  "xy9EJ0LKoNg": 245000,
+  "xy9EJ0LKoNg": 246000,
   "HhrBKQwkP8E": 27000,
-  "qiqOmVV7VjM": 206000,
+  "qiqOmVV7VjM": 207000,
   "GRthf6nuAGc": 80000,
   "pRdPYXYzFRY": 167000,
   "6SvpdKfnzNY": 458000,
@@ -33,7 +33,7 @@
   "gd3uNTsHYe4": 42000,
   "cxhzpa_VlcI": 94000,
   "ndIa0JjoJOs": 50000,
-  "yqgVIFpg8H0": 132000,
+  "yqgVIFpg8H0": 133000,
   "A5i4_y7nf2Y": 67000,
   "-gzdXenOhiE": 79000,
   "9EeZJqI8dpo": 52000,
@@ -441,12 +441,12 @@
   "MPmWDL2eGCk": 20000,
   "i8QYt4YzsW8": 1800,
   "1dlmzDVv6AE": 3100,
-  "-M2soRqOexM": 656000,
-  "II_WHnryWUY": 577000,
+  "-M2soRqOexM": 661000,
+  "II_WHnryWUY": 578000,
   "7GURKOD4_nU": 577000,
   "QKWM6iWDGi0": 833000,
   "Qm14akSTDlk": 684000,
-  "25KQxwf-ft8": 680000,
+  "25KQxwf-ft8": 681000,
   "0XRGVNNcVik": 429000,
   "224mRQ5T9aI": 95000,
   "hEEzUC3HVCo": 28000,
@@ -457,7 +457,7 @@
   "81ZmqkD_ynQ": 43000,
   "6Clua9vmLIo": 210000,
   "X8sSwVIoP2I": 67000,
-  "XS6TTaCge_M": 834,
+  "XS6TTaCge_M": 835,
   "wJ85aW9Beh0": 27000,
   "hPBzlWQ0pcc": 2200,
   "ZiK0314Hlqw": 54000,
@@ -646,7 +646,7 @@
   "0-VpMUCwjfA": 796,
   "TbnzPdZre6A": 559,
   "YdVJjFy6Y2s": null,
-  "KTueIjthJUk": 766,
+  "KTueIjthJUk": 767,
   "PO88hxKe5OQ": 47000,
   "DWyEYkba6nA": null,
   "FFZQVXQtkHI": 63000,
@@ -842,7 +842,8 @@
   "oTusAAjGMW8": 9000,
   "_1DIVcqVn4w": 63000,
   "6g8zytBXGL4": 9300,
-  "7xpiJPnAmPM": 106000,
+  "ija_DXhuVD4": null,
+  "7xpiJPnAmPM": 107000,
   "r13D5a0CY64": 444000,
   "wKN1BbAOWts": 464000,
   "mxALcmbnthI": 198000,
@@ -860,7 +861,7 @@
   "W9rtE0PFcik": 86000,
   "eMW4mC4b-zA": 542000,
   "36dUbDtwZEI": 466000,
-  "CEJismHnWLA": 120000,
+  "CEJismHnWLA": 121000,
   "y5K26ILj48s": 108000,
   "-x-XadRVMts": 31000,
   "roTmpX2fW2w": 54000,
@@ -877,8 +878,8 @@
   "wTJjSnrpf_c": 286000,
   "yqaYfeWeOvw": 165000,
   "rvDcV0SYYr4": 431000,
-  "4FgBeDEmYI0": 145000,
-  "Q6kMdJickI4": 58000,
+  "4FgBeDEmYI0": 146000,
+  "Q6kMdJickI4": 59000,
   "TLfWYDMUja4": 91000,
   "XjqSyF5Wi5c": 57000,
   "S3TarNNbyY4": 89000,
@@ -1435,7 +1436,113 @@
   "KLfqi8rhwkQ": 5500,
   "wMIXNw0ys4w": 22000,
   "lIKx9155a2g": 38000,
-  "2eYz6G4FSTw": 6200
+  "2eYz6G4FSTw": 6200,
+  "7_ndnhHajgY": 327000,
+  "iSLAUWKgxUY": 239000,
+  "Qc_tOeZKYrg": 245000,
+  "i-tAeu2raW8": 108000,
+  "r8a3H-kQnME": 209000,
+  "c0HOqPYW3WI": 81000,
+  "gfeSuzWGRu0": 286000,
+  "QWATkZO6cOc": 71000,
+  "i25RntIR_yo": 444000,
+  "akPlL2ZnNuA": 136000,
+  "mQOrrP_uKz8": 244000,
+  "9i89-P_WGeo": 460000,
+  "Rm9I014ZwWk": 208000,
+  "EoA01EbkvaE": 91000,
+  "N_YYOZpUyfI": 470000,
+  "JvfS44x3CB8": 142000,
+  "jNOmLiaV2p4": 55000,
+  "vSw91sJecFY": 31000,
+  "2OYAajT_G4E": 393000,
+  "TcAiEepR72Q": 222000,
+  "uwEGFHM3QMs": 224000,
+  "kLPzbTz63E4": 203000,
+  "Wk4bYG6F7VU": 121000,
+  "1aCitnQ7MQo": 112000,
+  "746x9ZOImPc": 64000,
+  "01vmAtT4zeg": 188000,
+  "Mt1qGhoQUNo": 534000,
+  "qrgsVQm8NEw": 111000,
+  "7D32sifMYOc": 358000,
+  "0GIkk6vqu7s": 237000,
+  "8vL_tne1XEk": 97000,
+  "Ysi6MF1GgCY": 12000,
+  "JnRZzIieHHI": 80000,
+  "-zmP1Li2SPM": 827000,
+  "F5gtGDjnV90": 93000,
+  "RXhn8QkQCUk": 88000,
+  "4sBzsdYrbho": 260000,
+  "xCo0eEEbdjw": 544000,
+  "nPC2QHuoJZQ": 115000,
+  "_IVm95vz4Tw": 21000,
+  "wXbOvi2S7oE": 206000,
+  "1v3PGg2lUBI": 14000,
+  "9GCB7bjRXho": 55000,
+  "emoOdjQZCDI": 372000,
+  "8Us3Kcf94yg": 618000,
+  "R7XHYGarSU0": 868000,
+  "q3OwHlGI1L4": 319000,
+  "0Qi4z7D_XUM": 93000,
+  "8pZ1z1ZLNg8": 324000,
+  "FWRNGiDs3C8": 79000,
+  "OwVoudqr2w0": 246000,
+  "52fsHts454g": 112000,
+  "EPkcljdRtS4": 104000,
+  "GbVPtT19Cqw": 169000,
+  "mT4jWllYqGY": 104000,
+  "QMaJ2qaurhI": 125000,
+  "iJKRpKMNw0s": 168000,
+  "AYQjwDasjzY": 170000,
+  "qsn5zMg21ec": 21000,
+  "x7b-SxsXd9M": 55000,
+  "mVk93N9_V2A": 2100,
+  "t0Iyw3FfDBo": 1800,
+  "zz7vKLp-bRQ": 1400,
+  "W6uqCbkj1Vg": 149000,
+  "j8KzoZ6cqDc": 1000,
+  "bab77rbmte4": 894,
+  "JQc7iEIhQMc": 364000,
+  "H-axrAw1r3Q": 8100,
+  "0IQjf3Abz2w": 191000,
+  "Q3FWgdAfB0Q": 225000,
+  "5AfvwS2GtIU": 108000,
+  "UWf3IPkPuJk": 352000,
+  "zuFqjpIZpDE": 182000,
+  "7vNv0_bBDLA": 333000,
+  "k7WfoncI9gQ": 267000,
+  "6RRz-kCJsxQ": 85000,
+  "I1ZYxggdKkI": 11000,
+  "qD3vhKCu5-A": 167000,
+  "YhKUjR8llrk": 68000,
+  "VKS3JOQQX60": 15000,
+  "Y6cKZfLQLcg": 41000,
+  "t9btLPcxe1U": 150000,
+  "tEoC8aiTD34": 109000,
+  "pm8wTYBP9-4": 24000,
+  "_kbMsIsugbg": 1100,
+  "WVrccSRYCmM": 1400,
+  "KU-kMW6pwRw": 50000,
+  "6SvHMLnICzY": 118000,
+  "1LpshrYZBVs": 19000,
+  "C9DvmfNi5-Y": 175000,
+  "oqCAU8J5TYE": 197000,
+  "LLHA823aZ_8": 638000,
+  "6c9qZotQLMs": 137000,
+  "nZaPSISc5sA": 62000,
+  "MTw_4o_EegA": 435000,
+  "JoQimD-elZI": 459000,
+  "dc-fqJO3Dds": 276000,
+  "uhu_FvTZ0Ho": 22000,
+  "LLAaPVK93i4": 248000,
+  "FEQD5NnQslo": 263000,
+  "bydlWQPXFL8": 183000,
+  "Vxry_DEJJhw": 200000,
+  "tz4kaWkMWl0": 316000,
+  "c_zOkg4FhPQ": 658000,
+  "B8qzXCcgqxM": 15000,
+  "1C4kk_kyFDQ": 295000
  },
  "new": [
   {
@@ -1446,8 +1553,8 @@
    "title": "點樣防止仔女離婚被分走一半家產？子女移民被抽40%遺產稅？買樓加仔女名隨時被債主釘契｜專訪資深財富傳承律師 - 韓偉庭 Wisdom Hon｜【Fin．Tech 多視角】Ep21",
    "date": "2026-12-09",
    "age": 5,
-   "views": 179000,
-   "likes": 1517,
+   "views": 182000,
+   "likes": 1545,
    "comments": 39,
    "gain": null,
    "paid": false
@@ -1460,9 +1567,23 @@
    "title": "國家隊救市失靈？恒指最壞恐穿兩萬點？林少陽：等兩因素現轉機；施永青籲做好三件事：你托市托得多少次呢｜港股｜A股｜23小時交易｜港交所｜美股｜加息｜股壇C見（Part 2/2）｜20261210",
    "date": "2026-12-10",
    "age": 4,
-   "views": 145000,
-   "likes": 1209,
+   "views": 146000,
+   "likes": 1219,
    "comments": 74,
+   "gain": null,
+   "paid": false
+  },
+  {
+   "id": "QMaJ2qaurhI",
+   "channel": "Bowtie保泰",
+   "series": "Make ___ Good Again",
+   "kind": "人物",
+   "title": "從室內設計看人生 適時留白掃走心靈垃圾！2027年 想屋企變靚？室內設計師陳車：先學識斷捨離｜租樓族 細單位 蝸居 低成本提升生活品味｜地台床 燈槽 C字櫃 開放式廚房 避雷指南｜#Bowtie",
+   "date": "2026-12-10",
+   "age": 4,
+   "views": 125000,
+   "likes": 1604,
+   "comments": 105,
    "gain": null,
    "paid": false
   },
@@ -1475,7 +1596,7 @@
    "date": "2026-12-07",
    "age": 7,
    "views": 84000,
-   "likes": 1454,
+   "likes": 1464,
    "comments": 71,
    "gain": null,
    "paid": false
@@ -1488,8 +1609,8 @@
    "title": "全球資金去風險，美股2027年係入熊定翻身？｜股壇C見（Part 1/2）｜20261209",
    "date": "2026-12-09",
    "age": 5,
-   "views": 58000,
-   "likes": 662,
+   "views": 59000,
+   "likes": 666,
    "comments": 9,
    "gain": null,
    "paid": false
@@ -1516,7 +1637,7 @@
    "title": "【AI股跌完未？】押錯隨時被踢出局！頂級資管教你跌市生存法則｜國語特輯",
    "date": "2026-12-07",
    "age": 7,
-   "views": 766,
+   "views": 767,
    "likes": 2,
    "comments": null,
    "gain": null,
@@ -1531,7 +1652,7 @@
    "kind": "人物",
    "eps_total": 21,
    "eps_90d": 13,
-   "median_90d": 144000,
+   "median_90d": 145000,
    "best_90d": "6SvpdKfnzNY",
    "latest": "_naUV0EKeno",
    "cadence_days": 7,
@@ -1573,7 +1694,7 @@
    "kind": "人物",
    "eps_total": 6,
    "eps_90d": 6,
-   "median_90d": 668000,
+   "median_90d": 671000,
    "best_90d": "QKWM6iWDGi0",
    "latest": "-M2soRqOexM",
    "cadence_days": 14,
@@ -1706,6 +1827,62 @@
    "paid_n_90d": 0,
    "judged_n_90d": 0,
    "paid_share_90d": null
+  },
+  {
+   "channel": "香港01",
+   "series": "同你搵錢",
+   "kind": "人物",
+   "eps_total": 3,
+   "eps_90d": 2,
+   "median_90d": 242000,
+   "best_90d": "Qc_tOeZKYrg",
+   "latest": "Qc_tOeZKYrg",
+   "cadence_days": 42.5,
+   "paid_n_90d": 0,
+   "judged_n_90d": 2,
+   "paid_share_90d": 0.0
+  },
+  {
+   "channel": "香港01",
+   "series": "財策相對論",
+   "kind": "混合",
+   "eps_total": 48,
+   "eps_90d": 5,
+   "median_90d": 108000,
+   "best_90d": "gfeSuzWGRu0",
+   "latest": "i-tAeu2raW8",
+   "cadence_days": 13,
+   "paid_n_90d": 3,
+   "judged_n_90d": 5,
+   "paid_share_90d": 0.6
+  },
+  {
+   "channel": "香港01",
+   "series": "智庫‧傳承",
+   "kind": "混合",
+   "eps_total": 4,
+   "eps_90d": 1,
+   "median_90d": 112000,
+   "best_90d": "52fsHts454g",
+   "latest": "52fsHts454g",
+   "cadence_days": 11,
+   "paid_n_90d": 1,
+   "judged_n_90d": 1,
+   "paid_share_90d": 1.0
+  },
+  {
+   "channel": "Bowtie保泰",
+   "series": "Make ___ Good Again",
+   "kind": "人物",
+   "eps_total": 51,
+   "eps_90d": 9,
+   "median_90d": 55000,
+   "best_90d": "AYQjwDasjzY",
+   "latest": "QMaJ2qaurhI",
+   "cadence_days": 16,
+   "paid_n_90d": 0,
+   "judged_n_90d": 6,
+   "paid_share_90d": 0.0
   }
  ],
  "same_guest": [
@@ -1767,6 +1944,27 @@
      "kind": "行情",
      "date": "2026-03-14",
      "views": 26000
+    }
+   ]
+  },
+  {
+   "guest": "李聲揚",
+   "eps": [
+    {
+     "id": "JQc7iEIhQMc",
+     "channel": "Bowtie保泰",
+     "series": "Make ___ Good Again",
+     "kind": "人物",
+     "date": "2026-09-03",
+     "views": 364000
+    },
+    {
+     "id": "-Byxc4c29Kg",
+     "channel": "Finance730",
+     "series": "得嫻講經",
+     "kind": "人物",
+     "date": "2025-12-14",
+     "views": 296000
     }
    ]
   },
@@ -1837,7 +2035,7 @@
      "series": "美股FocUS",
      "kind": "行情",
      "date": "2026-11-09",
-     "views": 132000
+     "views": 133000
     },
     {
      "id": "FFZQVXQtkHI",
@@ -2119,20 +2317,20 @@
      "views": 147000
     },
     {
+     "id": "4FgBeDEmYI0",
+     "channel": "Finance730",
+     "series": "股壇C見",
+     "kind": "行情",
+     "date": "2026-12-10",
+     "views": 146000
+    },
+    {
      "id": "Pbr18k9l_nk",
      "channel": "Finance730",
      "series": "股壇C見",
      "kind": "行情",
      "date": "2025-12-14",
      "views": 146000
-    },
-    {
-     "id": "4FgBeDEmYI0",
-     "channel": "Finance730",
-     "series": "股壇C見",
-     "kind": "行情",
-     "date": "2026-12-10",
-     "views": 145000
     },
     {
      "id": "1qrshO3dcms",
@@ -2339,6 +2537,14 @@
      "channel": "Finance730",
      "series": "股壇C見",
      "kind": "行情",
+     "date": "2025-12-14",
+     "views": 93000
+    },
+    {
+     "id": "F5gtGDjnV90",
+     "channel": "香港01",
+     "series": "財策相對論",
+     "kind": "混合",
      "date": "2025-12-14",
      "views": 93000
     },
@@ -3254,7 +3460,7 @@
      "series": "股壇C見",
      "kind": "行情",
      "date": "2026-12-10",
-     "views": 145000
+     "views": 146000
     },
     {
      "id": "cxhzpa_VlcI",
@@ -3351,6 +3557,14 @@
   {
    "guest": "李根興",
    "eps": [
+    {
+     "id": "6c9qZotQLMs",
+     "channel": "Bowtie保泰",
+     "series": "Make ___ Good Again",
+     "kind": "人物",
+     "date": "2025-12-14",
+     "views": 137000
+    },
     {
      "id": "qUmobwdmJjg",
      "channel": "老虎",
@@ -3450,12 +3664,20 @@
    "guest": "葉秀亮",
    "eps": [
     {
+     "id": "-zmP1Li2SPM",
+     "channel": "香港01",
+     "series": "財策相對論",
+     "kind": "混合",
+     "date": "2025-12-14",
+     "views": 827000
+    },
+    {
      "id": "-M2soRqOexM",
      "channel": "光大",
      "series": "一Pair傾",
      "kind": "人物",
      "date": "2026-12-03",
-     "views": 656000
+     "views": 661000
     },
     {
      "id": "eMW4mC4b-zA",
@@ -3466,12 +3688,100 @@
      "views": 542000
     },
     {
+     "id": "Mt1qGhoQUNo",
+     "channel": "香港01",
+     "series": "財策相對論",
+     "kind": "混合",
+     "date": "2025-12-14",
+     "views": 534000
+    },
+    {
+     "id": "N_YYOZpUyfI",
+     "channel": "香港01",
+     "series": "財策相對論",
+     "kind": "混合",
+     "date": "2026-06-14",
+     "views": 470000
+    },
+    {
+     "id": "9i89-P_WGeo",
+     "channel": "香港01",
+     "series": "財策相對論",
+     "kind": "混合",
+     "date": "2026-07-15",
+     "views": 460000
+    },
+    {
+     "id": "i25RntIR_yo",
+     "channel": "香港01",
+     "series": "財策相對論",
+     "kind": "混合",
+     "date": "2026-09-04",
+     "views": 444000
+    },
+    {
+     "id": "2OYAajT_G4E",
+     "channel": "香港01",
+     "series": "財策相對論",
+     "kind": "混合",
+     "date": "2026-04-14",
+     "views": 393000
+    },
+    {
+     "id": "7D32sifMYOc",
+     "channel": "香港01",
+     "series": "財策相對論",
+     "kind": "混合",
+     "date": "2025-12-14",
+     "views": 358000
+    },
+    {
+     "id": "gfeSuzWGRu0",
+     "channel": "香港01",
+     "series": "財策相對論",
+     "kind": "混合",
+     "date": "2026-10-14",
+     "views": 286000
+    },
+    {
      "id": "xy9EJ0LKoNg",
      "channel": "HKET",
      "series": "Fin．Tech多視角",
      "kind": "人物",
      "date": "2026-11-04",
-     "views": 245000
+     "views": 246000
+    },
+    {
+     "id": "mQOrrP_uKz8",
+     "channel": "香港01",
+     "series": "財策相對論",
+     "kind": "混合",
+     "date": "2026-07-29",
+     "views": 244000
+    },
+    {
+     "id": "0GIkk6vqu7s",
+     "channel": "香港01",
+     "series": "財策相對論",
+     "kind": "混合",
+     "date": "2025-12-14",
+     "views": 237000
+    },
+    {
+     "id": "TcAiEepR72Q",
+     "channel": "香港01",
+     "series": "財策相對論",
+     "kind": "混合",
+     "date": "2026-03-14",
+     "views": 222000
+    },
+    {
+     "id": "r8a3H-kQnME",
+     "channel": "香港01",
+     "series": "財策相對論",
+     "kind": "混合",
+     "date": "2026-11-20",
+     "views": 209000
     },
     {
      "id": "vbeJHoiK44g",
@@ -3495,6 +3805,14 @@
    "guest": "李兆波",
    "eps": [
     {
+     "id": "xCo0eEEbdjw",
+     "channel": "香港01",
+     "series": "財策相對論",
+     "kind": "混合",
+     "date": "2025-12-14",
+     "views": 544000
+    },
+    {
      "id": "lebeN643anM",
      "channel": "HKET",
      "series": "Fin．Tech多視角",
@@ -3511,12 +3829,36 @@
      "views": 250000
     },
     {
+     "id": "OwVoudqr2w0",
+     "channel": "香港01",
+     "series": "財策相對論",
+     "kind": "混合",
+     "date": "2025-12-14",
+     "views": 246000
+    },
+    {
+     "id": "uwEGFHM3QMs",
+     "channel": "香港01",
+     "series": "財策相對論",
+     "kind": "混合",
+     "date": "2026-02-14",
+     "views": 224000
+    },
+    {
      "id": "oLv_Vj0DaUE",
      "channel": "Finance730",
      "series": "股壇C見",
      "kind": "行情",
      "date": "2026-10-14",
      "views": 223000
+    },
+    {
+     "id": "Rm9I014ZwWk",
+     "channel": "香港01",
+     "series": "財策相對論",
+     "kind": "混合",
+     "date": "2026-07-02",
+     "views": 208000
     },
     {
      "id": "erhzi-wPV14",
@@ -3535,11 +3877,43 @@
      "views": 151000
     },
     {
+     "id": "akPlL2ZnNuA",
+     "channel": "香港01",
+     "series": "財策相對論",
+     "kind": "混合",
+     "date": "2026-08-19",
+     "views": 136000
+    },
+    {
+     "id": "1aCitnQ7MQo",
+     "channel": "香港01",
+     "series": "財策相對論",
+     "kind": "混合",
+     "date": "2026-01-14",
+     "views": 112000
+    },
+    {
+     "id": "FWRNGiDs3C8",
+     "channel": "香港01",
+     "series": "財策相對論",
+     "kind": "混合",
+     "date": "2025-12-14",
+     "views": 79000
+    },
+    {
      "id": "20kSmQ4gzjs",
      "channel": "Finance730",
      "series": "股壇C見",
      "kind": "行情",
      "date": "2026-02-14",
+     "views": 31000
+    },
+    {
+     "id": "vSw91sJecFY",
+     "channel": "香港01",
+     "series": "財策相對論",
+     "kind": "混合",
+     "date": "2026-04-14",
      "views": 31000
     },
     {
@@ -3678,6 +4052,38 @@
    "guest": "雷鼎鳴",
    "eps": [
     {
+     "id": "R7XHYGarSU0",
+     "channel": "香港01",
+     "series": "財策相對論",
+     "kind": "混合",
+     "date": "2025-12-14",
+     "views": 868000
+    },
+    {
+     "id": "8Us3Kcf94yg",
+     "channel": "香港01",
+     "series": "財策相對論",
+     "kind": "混合",
+     "date": "2025-12-14",
+     "views": 618000
+    },
+    {
+     "id": "kLPzbTz63E4",
+     "channel": "香港01",
+     "series": "財策相對論",
+     "kind": "混合",
+     "date": "2026-01-14",
+     "views": 203000
+    },
+    {
+     "id": "JnRZzIieHHI",
+     "channel": "香港01",
+     "series": "財策相對論",
+     "kind": "混合",
+     "date": "2025-12-14",
+     "views": 80000
+    },
+    {
      "id": "MU9EC_AC_cU",
      "channel": "Finance730",
      "series": "股壇C見",
@@ -3708,6 +4114,51 @@
      "kind": "人物",
      "date": "2026-07-15",
      "views": 28000
+    }
+   ]
+  },
+  {
+   "guest": "曾煥平",
+   "eps": [
+    {
+     "id": "sHh7NaPJvSQ",
+     "channel": "Finance730",
+     "series": "股壇C見",
+     "kind": "行情",
+     "date": "2026-08-14",
+     "views": 254000
+    },
+    {
+     "id": "01vmAtT4zeg",
+     "channel": "香港01",
+     "series": "財策相對論",
+     "kind": "混合",
+     "date": "2025-12-14",
+     "views": 188000
+    },
+    {
+     "id": "JvfS44x3CB8",
+     "channel": "香港01",
+     "series": "財策相對論",
+     "kind": "混合",
+     "date": "2026-06-14",
+     "views": 142000
+    },
+    {
+     "id": "V-a9QhvMy84",
+     "channel": "Finance730",
+     "series": "股壇C見",
+     "kind": "行情",
+     "date": "2026-04-14",
+     "views": 54000
+    },
+    {
+     "id": "XJpUX53I8Kc",
+     "channel": "Finance730",
+     "series": "股壇C見",
+     "kind": "行情",
+     "date": "2026-04-14",
+     "views": 44000
     }
    ]
   }

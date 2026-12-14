@@ -49,6 +49,11 @@ SERIES = [
     ("Finance730", "得嫻講經", "PLZzk3lr_ZodLrQhSovjZHIHpoypdx6yLE", "人物"),
     ("Finance730", "股壇C見", "PLZzk3lr_ZodJB46sDAWk2RkCGas8Pn9r1", "行情"),
     ("Finance730", "邊個夠你葳", "PLZzk3lr_ZodJlqkEzWvbf87ZOIY5Rgzdm", "人物"),
+    # 2026-12-14 加:媒体号和保险公司做的访谈,播放不输券商(香港01 两档中位 20 万+)
+    ("香港01", "同你搵錢", "PLDewNDrlYKC0", "人物"),
+    ("香港01", "財策相對論", "PLnawJflSeznqwhde70zR4-RQBtObssPWJ", "混合"),
+    ("香港01", "智庫‧傳承", "PLHyOn2GB5cLY", "混合"),
+    ("Bowtie保泰", "Make ___ Good Again", "PLfmFq3fR0UwYBGbtJxgmzm1s-X5ivddCn", "人物"),
 ]
 SLOW_MIN_AGE = 14        # 上线满 14 天才算「慢热」
 SLOW_GAIN = 10000        # 一周还涨 ≥1 万
