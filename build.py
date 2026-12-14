@@ -563,6 +563,110 @@ formats_section = f"""
   <div class="fmtgrid">{''.join(_fmt_card(f) for f in formats)}</div>
 </section>""" if formats else ""
 
+# ---- 2026-12 改版:汇报→决策→落地 ----
+# 本周要拍板: the 2-3 calls the weekly meeting has to make, each with a recommendation,
+# the evidence, what skipping it costs, and how next week's review will check it.
+decisions = cur.get("decisions", [])
+def _dec_card(i, d):
+    why = "".join(f"<li>{rich(_plain(x))}</li>" for x in d.get("why", []))
+    return f"""
+  <article class="dec"><div class="decno">{i}</div><div class="decbody">
+    <h3>{esc(d.get('q', ''))}</h3>
+    <p class="rec"><span class="rectag">建议</span>{rich(d.get('rec', ''))}</p>
+    {f'<ul class="decwhy">{why}</ul>' if why else ''}
+    <dl class="decmeta">
+      {f'<div><dt>不做的代价</dt><dd>{esc(d.get("cost", ""))}</dd></div>' if d.get('cost') else ''}
+      {f'<div><dt>怎么算成</dt><dd>{esc(d.get("check", ""))}</dd></div>' if d.get('check') else ''}
+    </dl>
+    {f'<div class="proof"><b>参考</b>{action_sources(d)}</div>' if action_sources(d) else ''}
+  </div></article>"""
+decisions_section = f"""
+<section id="decide">
+  <h2>本周要拍板<span class="cnt">周会只讨论这几件</span></h2>
+  <p class="secdesc">每件给出建议和依据;不同意就改建议,但要当场定下做不做、谁来做。下期「上期复盘」按「怎么算成」检查。</p>
+  <div class="decgrid">{''.join(_dec_card(i + 1, d) for i, d in enumerate(decisions))}</div>
+</section>""" if decisions else ""
+
+# 爆款拆解: why each of this week's top hits worked, broken into reusable parts,
+# and which of our lines can borrow it. Formula keys are free-form (选题/钩子/包装/形式).
+teardowns = cur.get("teardowns", [])
+def _td_card(t):
+    v = by_id.get(t.get("vid"), {})
+    thumb = f'https://i.ytimg.com/vi/{v["id"]}/mqdefault.jpg' if v else ""
+    stats = (f'{esc(v.get("channel_name", ""))} · {fmt(v.get("view_count"))} 播放 · 赞/千播 {lpk(v):.0f} · '
+             f'{fmt(v.get("comment_count"))} 评论 · {round((v.get("duration") or 0) / 60)} 分钟') if v else ""
+    parts = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(x)}</dd></div>" for k, x in t.get("formula", {}).items())
+    return f"""
+  <article class="td">
+    <a class="tdthumb" href="https://www.youtube.com/watch?v={esc(t.get('vid'))}" target="_blank" rel="noopener">{f'<img src="{thumb}" alt="" loading="lazy">' if thumb else ''}</a>
+    <div class="tdbody">
+      <h3><a href="https://www.youtube.com/watch?v={esc(t.get('vid'))}" target="_blank" rel="noopener">{esc((v.get('title') or t.get('title', ''))[:60])}</a></h3>
+      <div class="tdstats">{stats}</div>
+      <p class="tdwhy"><b>为什么爆</b>{rich(t.get('why', ''))}</p>
+      <dl class="tdparts">{parts}</dl>
+      <p class="tduse"><span class="fmttag">{esc(t.get('line', ''))}</span>{rich(t.get('borrow', ''))}</p>
+    </div>
+  </article>"""
+teardowns_section = f"""
+<section id="teardown">
+  <h2>爆款拆解<span class="cnt">拆成能照做的零件</span></h2>
+  <p class="secdesc">本周最值得学的几条:先说为什么爆,再拆成选题、钩子、包装、形式,最后落到我们哪条节目线怎么用。「为什么爆」是推断,看不到对方后台。</p>
+  <div class="tdlist">{''.join(_td_card(t) for t in teardowns)}</div>
+</section>""" if teardowns else ""
+
+# 已验证打法库: rules that held across weeks, kept in playbook.json and updated each issue.
+# Only the latest issue shows it, so old pages don't pick up conclusions drawn later.
+try:
+    PLAYBOOK = json.loads((ROOT / "playbook.json").read_text())
+except (OSError, ValueError):
+    PLAYBOOK = {}
+_latest = max(p.stem for p in (ROOT / "data").glob("20*-W*.json"))
+_ST = {"已验证": "ok", "季节性": "ok", "观察中": "watch", "在衰减": "watch", "已撤回": "dead"}
+def _pb_row(r):
+    ev = "".join(f"<li>{esc(x)}</li>" for x in r.get("evidence", []))
+    new = '<span class="pbnew">本周更新</span>' if r.get("updated") == WEEK else ""
+    return f"""<tr class="{_ST.get(r.get('status'), 'watch')}">
+      <td><b>{esc(r.get('name', ''))}</b>{new}<div class="pbrule">{esc(r.get('rule', ''))}</div></td>
+      <td><span class="pbst {_ST.get(r.get('status'), 'watch')}">{esc(r.get('status', ''))}</span><div class="pbn">{esc(r.get('n', ''))}</div></td>
+      <td><details><summary>{len(r.get('evidence', []))} 条证据</summary><ul>{ev}</ul></details></td>
+      <td>{esc(r.get('use', ''))}</td></tr>"""
+playbook_section = f"""
+<section id="playbook">
+  <h2>已验证打法库<span class="cnt">跨周累积 · {sum(1 for r in PLAYBOOK.get('rules', []) if r.get('status') in ('已验证', '季节性'))} 条已验证</span></h2>
+  <p class="secdesc">单周的爆款可能是运气;同一个打法在不同频道、不同周反复成立,才值得写进我们的节目规范。每期用新数据更新状态,不成立的标「已撤回」留着当教训。</p>
+  <div class="tblwrap"><table class="pb">
+    <thead><tr><th>打法</th><th>状态</th><th>证据</th><th>我们怎么用</th></tr></thead>
+    <tbody>{''.join(_pb_row(r) for r in PLAYBOOK.get('rules', []))}</tbody>
+  </table></div>
+</section>""" if PLAYBOOK.get("rules") and WEEK == _latest else ""
+
+# 周会版: plain text of the brief, decisions and teardowns for pasting into the meeting chat.
+def _meeting_text():
+    L = [f"【粤语财经爆款周报 {cur.get('label', WEEK)}】{cur.get('range', '')}", "", "一句话:" + _plain(brief.get("headline", ""))]
+    for x in brief.get("so_what", []):
+        L.append(f"· {x.get('to', '')}:{_plain(x.get('say', ''))}")
+    if decisions:
+        L += ["", "要拍板:"]
+        L += [f"{i + 1}. {d.get('q', '')} 建议:{re.sub(r'[*]', '', d.get('rec', ''))}" for i, d in enumerate(decisions)]
+    if teardowns:
+        L += ["", "爆款拆解:"]
+        for t in teardowns:
+            v = by_id.get(t.get("vid"), {})
+            L.append(f"· {v.get('channel_name', '')} {fmt(v.get('view_count'))}:{re.sub(r'[*]', '', t.get('why', ''))} → {t.get('line', '')}:{re.sub(r'[*]', '', t.get('borrow', ''))}")
+    L += ["", "全文:https://timye9527.github.io/finance-hits/weeks/" + WEEK + ".html"]
+    return "\n".join(L)
+COPY_JS = '''<script>
+document.addEventListener("click", function (e) {
+  var b = e.target.closest && e.target.closest(".copybtn"); if (!b) return;
+  var t = b.getAttribute("data-text"), done = function () { b.textContent = "已复制"; b.classList.add("done"); setTimeout(function () { b.textContent = "复制周会版"; b.classList.remove("done"); }, 1800); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fallback); else fallback();
+  function fallback() { var a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); done(); } catch (x) {} a.remove(); }
+});
+</script>
+'''
+meeting_btn = (f'<button class="copybtn" type="button" data-text="{esc(_meeting_text())}">复制周会版</button>'
+               if brief.get("headline") and (decisions or teardowns) else "")
+
 # 题材空位提醒: topics already hot elsewhere that no Cantonese channel has done in full
 gaps = cur.get("gaps", [])
 gaps_html = "".join(f"""<tr><td class="kw">{esc(g.get('topic', ''))}</td><td>{esc(g.get('hot', ''))}</td>
@@ -824,6 +928,53 @@ h2 .cnt {{ color: var(--muted); font-weight: 400; font-size: 15px; margin-left: 
 .ep {{ display: flex; flex-direction: column; min-width: 64px; background: var(--hit-bg); border-radius: 8px; padding: 5px 9px; font-size: 13px; font-variant-numeric: tabular-nums; }}
 .ep b {{ font-size: 11px; color: var(--c-hit); }}
 .show p {{ color: var(--ink2); font-size: 13.5px; }}
+/* 2026-12 汇报→决策→落地 */
+.copybtn {{ margin-left: 12px; vertical-align: middle; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--c-hit); background: var(--hit-bg); border: 1px solid color-mix(in srgb, var(--c-hit) 35%, transparent); border-radius: 999px; padding: 4px 12px; cursor: pointer; }}
+.copybtn.done {{ color: var(--c-good); }}
+.decgrid {{ display: grid; gap: 12px; }}
+.dec {{ display: flex; gap: 14px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--c-near); border-radius: 14px; padding: 16px 18px; }}
+.decno {{ flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--c-near); color: #fff; font-weight: 800; display: grid; place-items: center; }}
+.decbody {{ min-width: 0; flex: 1; }}
+.dec h3 {{ font-size: 17px; line-height: 1.4; }}
+.dec .rec {{ margin-top: 6px; font-size: 15px; font-weight: 600; }}
+.rectag {{ font-size: 12px; font-weight: 800; color: #fff; background: var(--c-good); border-radius: 6px; padding: 1px 7px; margin-right: 8px; }}
+.decwhy {{ margin: 8px 0 0; padding-left: 1.1em; color: var(--ink2); font-size: 13.5px; display: grid; gap: 4px; }}
+.decmeta {{ display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; margin: 10px 0 0; font-size: 13px; }}
+.decmeta dt {{ color: var(--muted); font-size: 12px; font-weight: 700; }}
+.decmeta dd {{ margin: 0; }}
+.dec .proof {{ padding-top: 10px; }}
+.tdlist {{ display: grid; gap: 12px; }}
+.td {{ display: grid; grid-template-columns: 200px 1fr; gap: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }}
+.tdthumb img {{ width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 9px; display: block; background: var(--grid); }}
+.tdbody {{ min-width: 0; }}
+.td h3 {{ font-size: 15.5px; line-height: 1.45; }}
+.td h3 a {{ color: var(--ink); text-decoration: none; }}
+.tdstats {{ color: var(--muted); font-size: 12.5px; margin-top: 3px; }}
+.tdwhy {{ margin-top: 8px; font-size: 14px; }}
+.tdwhy b {{ color: var(--c-hit); margin-right: 8px; font-size: 12.5px; }}
+.tdparts {{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 10px 0 0; }}
+.tdparts div {{ background: color-mix(in srgb, var(--grid) 45%, transparent); border-radius: 9px; padding: 7px 9px; }}
+.tdparts dt {{ font-size: 11.5px; font-weight: 800; color: var(--muted); }}
+.tdparts dd {{ margin: 2px 0 0; font-size: 13px; line-height: 1.45; }}
+.tduse {{ margin-top: 10px; font-size: 14px; font-weight: 600; }}
+.tduse .fmttag {{ margin-right: 8px; }}
+table.pb td {{ vertical-align: top; font-size: 13.5px; }}
+.pbrule {{ color: var(--ink2); font-size: 13px; margin-top: 2px; }}
+.pbst {{ font-size: 12px; font-weight: 800; border-radius: 999px; padding: 2px 9px; white-space: nowrap; }}
+.pbst.ok {{ color: var(--c-good); background: color-mix(in srgb, var(--c-good) 12%, transparent); }}
+.pbst.watch {{ color: var(--c-near); background: color-mix(in srgb, var(--c-near) 14%, transparent); }}
+.pbst.dead {{ color: var(--muted); background: color-mix(in srgb, var(--muted) 14%, transparent); }}
+tr.dead td {{ color: var(--muted); }}
+.pbn {{ color: var(--muted); font-size: 12px; margin-top: 3px; white-space: nowrap; }}
+.pbnew {{ margin-left: 6px; font-size: 11px; font-weight: 800; color: var(--c-hit); background: var(--hit-bg); border-radius: 5px; padding: 1px 5px; }}
+table.pb details summary {{ cursor: pointer; color: var(--c-hit); font-size: 12.5px; white-space: nowrap; }}
+table.pb details ul {{ margin: 6px 0 0; padding-left: 1.1em; font-size: 12.5px; color: var(--ink2); display: grid; gap: 3px; min-width: 220px; }}
+@media (max-width: 720px) {{
+  .td {{ grid-template-columns: 1fr; }} .tdthumb {{ max-width: 180px; }}
+  .tdparts {{ grid-template-columns: 1fr 1fr; }} .decmeta {{ grid-template-columns: 1fr; }}
+  .copybtn {{ display: block; margin: 8px 0 0; }}
+}}
+@media print {{ .copybtn {{ display: none; }} }}
 /* interview radar */
 .ivh {{ font-size: 15px; margin: 22px 0 8px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }}
 .ivh .cnt {{ font-size: 12.5px; font-weight: 500; color: var(--muted); }}
@@ -1002,12 +1153,12 @@ footer {{ margin-top: 40px; color: var(--muted); font-size: 12.5px; }}
 </header>
 
 <div class="jumpbar"><nav class="jumpnav" aria-label="页面快捷导航">
-  <a href="#brief">30 秒复盘</a>{'<a href="#formats">三类节目</a>' if formats else ''}{action_jump}{'<a href="#gaps">题材空位</a>' if gaps else ''}{'<a href="#review">上期复盘</a>' if review else ''}<a href="#hits">爆款证据</a>{'<a href="#shows">新节目</a>' if shows else ''}<a href="#topics">选题与标题</a><a href="#radar">投流识别</a>{'<a href="#interviews">访谈雷达</a>' if iv_section else ''}<a href="#en">英文雷达</a><a href="#channels">频道体检</a><a href="#method">口径说明</a>
+  <a href="#brief">30 秒复盘</a>{'<a href="#decide">要拍板</a>' if decisions else ''}{'<a href="#teardown">爆款拆解</a>' if teardowns else ''}{'<a href="#formats">三类节目</a>' if formats else ''}{'<a href="#playbook">打法库</a>' if playbook_section else ''}{action_jump}{'<a href="#gaps">题材空位</a>' if gaps else ''}{'<a href="#review">上期复盘</a>' if review else ''}<a href="#hits">爆款证据</a>{'<a href="#shows">新节目</a>' if shows else ''}<a href="#topics">选题与标题</a><a href="#radar">投流识别</a>{'<a href="#interviews">访谈雷达</a>' if iv_section else ''}<a href="#en">英文雷达</a><a href="#channels">频道体检</a><a href="#method">口径说明</a>
 </nav></div>
 
 <section id="brief" class="brief">
   <div class="eyebrow">EXECUTIVE BRIEF</div>
-  <h2>30 秒复盘</h2>
+  <h2>30 秒复盘{meeting_btn}</h2>
   <div class="statgrid">{stats_html}</div>
   <div class="verdict">
     <span class="label">本周判断</span>
@@ -1015,7 +1166,10 @@ footer {{ margin-top: 40px; color: var(--muted); font-size: 12.5px; }}
   </div>
 </section>
 
+{decisions_section}
+{teardowns_section}
 {formats_section}
+{playbook_section}
 {actions_section}
 {gaps_section}
 {review_section}
@@ -1126,6 +1280,7 @@ footer {{ margin-top: 40px; color: var(--muted); font-size: 12.5px; }}
 
 <footer>粤语财经爆款周报 · {WEEK} · 数据来自 YouTube 公开页面,采集于 {gen_date} · 供内容策划参考</footer>
 </div>
+{COPY_JS}
 <script src="__ASSETS__zh.js" defer></script>
 </body>
 </html>"""

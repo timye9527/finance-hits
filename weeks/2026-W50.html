@@ -125,6 +125,53 @@ h2 .cnt { color: var(--muted); font-weight: 400; font-size: 15px; margin-left: 8
 .ep { display: flex; flex-direction: column; min-width: 64px; background: var(--hit-bg); border-radius: 8px; padding: 5px 9px; font-size: 13px; font-variant-numeric: tabular-nums; }
 .ep b { font-size: 11px; color: var(--c-hit); }
 .show p { color: var(--ink2); font-size: 13.5px; }
+/* 2026-12 汇报→决策→落地 */
+.copybtn { margin-left: 12px; vertical-align: middle; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--c-hit); background: var(--hit-bg); border: 1px solid color-mix(in srgb, var(--c-hit) 35%, transparent); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.copybtn.done { color: var(--c-good); }
+.decgrid { display: grid; gap: 12px; }
+.dec { display: flex; gap: 14px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--c-near); border-radius: 14px; padding: 16px 18px; }
+.decno { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--c-near); color: #fff; font-weight: 800; display: grid; place-items: center; }
+.decbody { min-width: 0; flex: 1; }
+.dec h3 { font-size: 17px; line-height: 1.4; }
+.dec .rec { margin-top: 6px; font-size: 15px; font-weight: 600; }
+.rectag { font-size: 12px; font-weight: 800; color: #fff; background: var(--c-good); border-radius: 6px; padding: 1px 7px; margin-right: 8px; }
+.decwhy { margin: 8px 0 0; padding-left: 1.1em; color: var(--ink2); font-size: 13.5px; display: grid; gap: 4px; }
+.decmeta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; margin: 10px 0 0; font-size: 13px; }
+.decmeta dt { color: var(--muted); font-size: 12px; font-weight: 700; }
+.decmeta dd { margin: 0; }
+.dec .proof { padding-top: 10px; }
+.tdlist { display: grid; gap: 12px; }
+.td { display: grid; grid-template-columns: 200px 1fr; gap: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+.tdthumb img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 9px; display: block; background: var(--grid); }
+.tdbody { min-width: 0; }
+.td h3 { font-size: 15.5px; line-height: 1.45; }
+.td h3 a { color: var(--ink); text-decoration: none; }
+.tdstats { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+.tdwhy { margin-top: 8px; font-size: 14px; }
+.tdwhy b { color: var(--c-hit); margin-right: 8px; font-size: 12.5px; }
+.tdparts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 10px 0 0; }
+.tdparts div { background: color-mix(in srgb, var(--grid) 45%, transparent); border-radius: 9px; padding: 7px 9px; }
+.tdparts dt { font-size: 11.5px; font-weight: 800; color: var(--muted); }
+.tdparts dd { margin: 2px 0 0; font-size: 13px; line-height: 1.45; }
+.tduse { margin-top: 10px; font-size: 14px; font-weight: 600; }
+.tduse .fmttag { margin-right: 8px; }
+table.pb td { vertical-align: top; font-size: 13.5px; }
+.pbrule { color: var(--ink2); font-size: 13px; margin-top: 2px; }
+.pbst { font-size: 12px; font-weight: 800; border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+.pbst.ok { color: var(--c-good); background: color-mix(in srgb, var(--c-good) 12%, transparent); }
+.pbst.watch { color: var(--c-near); background: color-mix(in srgb, var(--c-near) 14%, transparent); }
+.pbst.dead { color: var(--muted); background: color-mix(in srgb, var(--muted) 14%, transparent); }
+tr.dead td { color: var(--muted); }
+.pbn { color: var(--muted); font-size: 12px; margin-top: 3px; white-space: nowrap; }
+.pbnew { margin-left: 6px; font-size: 11px; font-weight: 800; color: var(--c-hit); background: var(--hit-bg); border-radius: 5px; padding: 1px 5px; }
+table.pb details summary { cursor: pointer; color: var(--c-hit); font-size: 12.5px; white-space: nowrap; }
+table.pb details ul { margin: 6px 0 0; padding-left: 1.1em; font-size: 12.5px; color: var(--ink2); display: grid; gap: 3px; min-width: 220px; }
+@media (max-width: 720px) {
+  .td { grid-template-columns: 1fr; } .tdthumb { max-width: 180px; }
+  .tdparts { grid-template-columns: 1fr 1fr; } .decmeta { grid-template-columns: 1fr; }
+  .copybtn { display: block; margin: 8px 0 0; }
+}
+@media print { .copybtn { display: none; } }
 /* interview radar */
 .ivh { font-size: 15px; margin: 22px 0 8px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
 .ivh .cnt { font-size: 12.5px; font-weight: 500; color: var(--muted); }
@@ -303,12 +350,30 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
 </header>
 
 <div class="jumpbar"><nav class="jumpnav" aria-label="页面快捷导航">
-  <a href="#brief">30 秒复盘</a><a href="#formats">三类节目</a><a href="#gaps">题材空位</a><a href="#review">上期复盘</a><a href="#hits">爆款证据</a><a href="#shows">新节目</a><a href="#topics">选题与标题</a><a href="#radar">投流识别</a><a href="#interviews">访谈雷达</a><a href="#en">英文雷达</a><a href="#channels">频道体检</a><a href="#method">口径说明</a>
+  <a href="#brief">30 秒复盘</a><a href="#decide">要拍板</a><a href="#teardown">爆款拆解</a><a href="#formats">三类节目</a><a href="#playbook">打法库</a><a href="#gaps">题材空位</a><a href="#review">上期复盘</a><a href="#hits">爆款证据</a><a href="#shows">新节目</a><a href="#topics">选题与标题</a><a href="#radar">投流识别</a><a href="#interviews">访谈雷达</a><a href="#en">英文雷达</a><a href="#channels">频道体检</a><a href="#method">口径说明</a>
 </nav></div>
 
 <section id="brief" class="brief">
   <div class="eyebrow">EXECUTIVE BRIEF</div>
-  <h2>30 秒复盘</h2>
+  <h2>30 秒复盘<button class="copybtn" type="button" data-text="【粤语财经爆款周报 2026 年第 50 周】2026.12.07 – 12.13
+
+一句话:年底运程窗口来了:AASTOCKS 李應聰讲 2027 羊年投资部署 9.5 万,是这周爆款第三;上月 InvesTalk 苏民峰那集也做到 26.2 万。要做运程题,现在就是时候。
+· 直播:整场节目放上「影片」页也能拿量:Raga《一名經人》12/10 整集 8.8 万,切段只有 1.5 万。
+· 访谈:财富传承、遗产税这类「家里的钱」访谈,在 HKET 做到 17.9 万,是访谈里少见的非行情题。
+· 短片:本地工程造假、命案这类社会新闻懒人包评论多,但赞率低,适合拉讨论,不适合拿爆款。
+
+要拍板:
+1. 12 月内要不要上一期「2027 运程」？ 建议:做,12/28 前上线。
+2. 直播结束后,整集要不要也放上「影片」页？ 建议:试 4 周,切段照发。
+3. 要不要跟 Finance730 碰地缘、军工这类非财经题？ 建议:不开新线,只在访谈里请嘉宾讲「对港股、对钱包有什么影响」。
+
+爆款拆解:
+· Finance730 14.5w:同一次录影的下集,讲本地救市和「恒指穿兩萬」,是讲美股那集(5.9 万)的 2.5 倍。 → 访谈:上下集里本地题那集,标题放一个极端数字加嘉宾一句原话。
+· AASTOCKS 9.5w:年底运程窗口,师傅给出明确判断「先升後跌」,不是泛泛讲运势。 → 访谈:12 月内做一期,标题写年份、生肖和一个具体判断。
+· RagaFinance財經台 8.8w:整集放上「影片」页,赞率 36.7,是熟客一次看完全场;同日切段只有 1.5 万。 → 直播:直播结束后整集也上「影片」页,标题写主持阵容。
+· 熊麗萍Conita 3.7w:标题只写了日期仍有 3.7 万:观众是冲熊麗萍和每周六这个档期来的。 → 直播:直播固定周几、固定栏目名,先攒熟客;熟客够了标题好坏影响才会变小。
+
+全文:https://timye9527.github.io/finance-hits/weeks/2026-W50.html">复制周会版</button></h2>
   <div class="statgrid">
   <div class="stat"><b>5</b><span>自然爆款</span><small>三项全达标</small></div>
   <div class="stat paidstat"><b>1</b><span>疑似投流</span><small>本周新增内容</small></div>
@@ -320,6 +385,88 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
   </div>
 </section>
 
+
+<section id="decide">
+  <h2>本周要拍板<span class="cnt">周会只讨论这几件</span></h2>
+  <p class="secdesc">每件给出建议和依据;不同意就改建议,但要当场定下做不做、谁来做。下期「上期复盘」按「怎么算成」检查。</p>
+  <div class="decgrid">
+  <article class="dec"><div class="decno">1</div><div class="decbody">
+    <h3>12 月内要不要上一期「2027 运程」？</h3>
+    <p class="rec"><span class="rectag">建议</span>做,<strong>12/28 前上线</strong>。</p>
+    <ul class="decwhy"><li>AASTOCKS 李應聰羊年部署 9.5 万,本周爆款第三</li><li>InvesTalk 蘇民峰「2027羊年」累计 38.0 万;光大讲十二生肖那集 65.2 万</li><li>打法库里是「季节性」打法:窗口只到农历新年前</li></ul>
+    <dl class="decmeta">
+      <div><dt>不做的代价</dt><dd>窗口一年一次,过了农历新年就没有。</dd></div>
+      <div><dt>怎么算成</dt><dd>上线一周的播放超过同栏目中位数的 2 倍。</dd></div>
+    </dl>
+    <div class="proof"><b>参考</b><a href="https://www.youtube.com/watch?v=caGe3x0okKc" target="_blank" rel="noopener">AASTOCKS · 9.5w</a></div>
+  </div></article>
+  <article class="dec"><div class="decno">2</div><div class="decbody">
+    <h3>直播结束后,整集要不要也放上「影片」页？</h3>
+    <p class="rec"><span class="rectag">建议</span><strong>试 4 周</strong>,切段照发。</p>
+    <ul class="decwhy"><li>Raga 两次整集上传:9/29 8.1 万、12/10 8.8 万</li><li>同日切段都只有 1.3–1.5 万</li><li>成本只是多传一个文件</li></ul>
+    <dl class="decmeta">
+      <div><dt>不做的代价</dt><dd>几乎没有;不试就不知道整集能不能带来新观众。</dd></div>
+      <div><dt>怎么算成</dt><dd>4 周后整集平均播放高于同期切段平均。</dd></div>
+    </dl>
+    <div class="proof"><b>参考</b><a href="https://www.youtube.com/watch?v=47JnF7Bzi5w" target="_blank" rel="noopener">RagaFinance財經台 · 8.8w</a></div>
+  </div></article>
+  <article class="dec"><div class="decno">3</div><div class="decbody">
+    <h3>要不要跟 Finance730 碰地缘、军工这类非财经题？</h3>
+    <p class="rec"><span class="rectag">建议</span><strong>不开新线</strong>,只在访谈里请嘉宾讲「对港股、对钱包有什么影响」。</p>
+    <ul class="decwhy"><li>Finance730 许楨这条线有 4 条过 9 万,最高 19.2 万;本周「中國空軍十大神兵」9.5 万、赞率 18.5</li><li>但题材立场敏感,看这类内容的人不一定是想投资开户的人</li></ul>
+    <dl class="decmeta">
+      <div><dt>不做的代价</dt><dd>放掉一类稳定流量,但不影响主线。</dd></div>
+      <div><dt>怎么算成</dt><dd>不设判据,每月看一次这条线是否继续稳定。</dd></div>
+    </dl>
+    <div class="proof"><b>参考</b><a href="https://www.youtube.com/watch?v=KpJ-O4RBDxg" target="_blank" rel="noopener">Finance730 · 9.5w</a></div>
+  </div></article></div>
+</section>
+
+<section id="teardown">
+  <h2>爆款拆解<span class="cnt">拆成能照做的零件</span></h2>
+  <p class="secdesc">本周最值得学的几条:先说为什么爆,再拆成选题、钩子、包装、形式,最后落到我们哪条节目线怎么用。「为什么爆」是推断,看不到对方后台。</p>
+  <div class="tdlist">
+  <article class="td">
+    <a class="tdthumb" href="https://www.youtube.com/watch?v=4FgBeDEmYI0" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/4FgBeDEmYI0/mqdefault.jpg" alt="" loading="lazy"></a>
+    <div class="tdbody">
+      <h3><a href="https://www.youtube.com/watch?v=4FgBeDEmYI0" target="_blank" rel="noopener">國家隊救市失靈？恒指最壞恐穿兩萬點？林少陽：等兩因素現轉機；施永青籲做好三件事：你托市托得多少次呢｜港股｜A股｜23小時</a></h3>
+      <div class="tdstats">Finance730 · 14.5w 播放 · 赞/千播 8 · 74 评论 · 24 分钟</div>
+      <p class="tdwhy"><b>为什么爆</b>同一次录影的下集,讲<strong>本地救市和「恒指穿兩萬」</strong>,是讲美股那集(5.9 万)的 2.5 倍。</p>
+      <dl class="tdparts"><div><dt>选题</dt><dd>本地大市 + 政府救市</dd></div><div><dt>钩子</dt><dd>极端数字「最壞恐穿兩萬點」</dd></div><div><dt>包装</dt><dd>两位嘉宾名 + 各一句原话进标题</dd></div><div><dt>形式</dt><dd>双嘉宾对谈 24 分钟,一次录影剪上下集</dd></div></dl>
+      <p class="tduse"><span class="fmttag">访谈</span>上下集里本地题那集,标题放一个极端数字加嘉宾一句原话。</p>
+    </div>
+  </article>
+  <article class="td">
+    <a class="tdthumb" href="https://www.youtube.com/watch?v=caGe3x0okKc" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/caGe3x0okKc/mqdefault.jpg" alt="" loading="lazy"></a>
+    <div class="tdbody">
+      <h3><a href="https://www.youtube.com/watch?v=caGe3x0okKc" target="_blank" rel="noopener">【李應聰師傅🧧羊年・投資部署】2027羊年 股市先升後跌？赤馬紅羊劫＋「7」字震盪密碼曝光！｜玄學｜AASTOCKS｜中</a></h3>
+      <div class="tdstats">AASTOCKS · 9.5w 播放 · 赞/千播 14 · 38 评论 · 22 分钟</div>
+      <p class="tdwhy"><b>为什么爆</b>年底运程窗口,师傅给出<strong>明确判断「先升後跌」</strong>,不是泛泛讲运势。</p>
+      <dl class="tdparts"><div><dt>选题</dt><dd>2027 羊年运程 × 股市</dd></div><div><dt>钩子</dt><dd>「赤馬紅羊劫」「7 字震盪密碼」</dd></div><div><dt>包装</dt><dd>师傅名 + 年份 + 生肖 + 🧧</dd></div><div><dt>形式</dt><dd>单嘉宾专访 22 分钟</dd></div></dl>
+      <p class="tduse"><span class="fmttag">访谈</span>12 月内做一期,标题写年份、生肖和一个具体判断。</p>
+    </div>
+  </article>
+  <article class="td">
+    <a class="tdthumb" href="https://www.youtube.com/watch?v=47JnF7Bzi5w" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/47JnF7Bzi5w/mqdefault.jpg" alt="" loading="lazy"></a>
+    <div class="tdbody">
+      <h3><a href="https://www.youtube.com/watch?v=47JnF7Bzi5w" target="_blank" rel="noopener">CC Raga Finance：一名經人 20261210：主持：羅家聰 KC 博士、Eugene 羅尚沛、Debby </a></h3>
+      <div class="tdstats">RagaFinance財經台 · 8.8w 播放 · 赞/千播 37 · 46 评论 · 52 分钟</div>
+      <p class="tdwhy"><b>为什么爆</b>整集放上「影片」页,赞率 36.7,是熟客一次看完全场;同日切段只有 1.5 万。</p>
+      <dl class="tdparts"><div><dt>选题</dt><dd>固定周播节目全集</dd></div><div><dt>钩子</dt><dd>主持阵容(羅家聰、Debby)</dd></div><div><dt>包装</dt><dd>节目名 + 日期 + 主持</dd></div><div><dt>形式</dt><dd>52 分钟整集</dd></div></dl>
+      <p class="tduse"><span class="fmttag">直播</span>直播结束后整集也上「影片」页,标题写主持阵容。</p>
+    </div>
+  </article>
+  <article class="td">
+    <a class="tdthumb" href="https://www.youtube.com/watch?v=EKC7GB5fAVQ" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/EKC7GB5fAVQ/mqdefault.jpg" alt="" loading="lazy"></a>
+    <div class="tdbody">
+      <h3><a href="https://www.youtube.com/watch?v=EKC7GB5fAVQ" target="_blank" rel="noopener">2026年12月12日</a></h3>
+      <div class="tdstats">熊麗萍Conita · 3.7w 播放 · 赞/千播 42 · 58 评论 · 33 分钟</div>
+      <p class="tdwhy"><b>为什么爆</b>标题<strong>只写了日期</strong>仍有 3.7 万:观众是冲熊麗萍和每周六这个档期来的。</p>
+      <dl class="tdparts"><div><dt>选题</dt><dd>每周大市 + 点名个股</dd></div><div><dt>钩子</dt><dd>主持本人</dd></div><div><dt>包装</dt><dd>固定栏目名《股動萍台》</dd></div><div><dt>形式</dt><dd>每周六同一时间,30 分钟左右</dd></div></dl>
+      <p class="tduse"><span class="fmttag">直播</span>直播固定周几、固定栏目名,先攒熟客;熟客够了标题好坏影响才会变小。</p>
+    </div>
+  </article></div>
+</section>
 
 <section id="formats">
   <h2>三类节目怎么借<span class="cnt">直播 · 访谈 · 短片/动画</span></h2>
@@ -340,6 +487,55 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
     <h4>可以借的做法</h4><ul class="moves"><li>本地社会新闻懒人包用来拉评论和曝光,不用爆款标准考核。</li><li>连续剧题材热度下降就收,换本地新题。</li></ul>
     <div class="proof"><b>参考</b><a href="https://www.youtube.com/watch?v=8zv9kvYHzKo" target="_blank" rel="noopener">Finance730 · 6.2w</a><a href="https://www.youtube.com/watch?v=PNOgh2wXTy4" target="_blank" rel="noopener">Finance730 · 4.1w</a></div>
   </article></div>
+</section>
+
+<section id="playbook">
+  <h2>已验证打法库<span class="cnt">跨周累积 · 6 条已验证</span></h2>
+  <p class="secdesc">单周的爆款可能是运气;同一个打法在不同频道、不同周反复成立,才值得写进我们的节目规范。每期用新数据更新状态,不成立的标「已撤回」留着当教训。</p>
+  <div class="tblwrap"><table class="pb">
+    <thead><tr><th>打法</th><th>状态</th><th>证据</th><th>我们怎么用</th></tr></thead>
+    <tbody><tr class="ok">
+      <td><b>讲「输过的钱」比讲行情更爆</b><div class="pbrule">嘉宾讲自己亏钱、套牢、捱过股灾的经历,播放和评论都高于同一嘉宾讲行情。</div></td>
+      <td><span class="pbst ok">已验证</span><div class="pbn">3 个频道</div></td>
+      <td><details><summary>3 条证据</summary><ul><li>光大《一Pair傾》Debby「兩星期輸晒一個月人工」56.7 万(W41)</li><li>光大《一Pair傾》「如何從投資失利中累積經驗」65.2 万(W43)</li><li>张志云「美股暴跌,你心慌了嗎?」28.4 万、431 评论,频道纪录(W45)</li></ul></details></td>
+      <td>访谈每期至少留一段「你输得最惨那次」,放进标题或开头 30 秒。</td></tr><tr class="ok">
+      <td><b>故事短片靠观众认识的主角</b><span class="pbnew">本周更新</span><div class="pbrule">同一个栏目,主角是本地人都认识的人或家族时播放高出数倍;栏目名本身带不动。</div></td>
+      <td><span class="pbst ok">已验证</span><div class="pbn">同栏目 5 集</div></td>
+      <td><details><summary>3 条证据</summary><ul><li>Finance730《財經剝花生》EP1 澳博 62.9 万</li><li>EP5 李嘉誠全球大執倉 28.3 万(W50)</li><li>EP2 11 SKIES 8.7 万、EP3 英国足球 4.8 万、EP4 新世界供股 5.6 万</li></ul></details></td>
+      <td>故事型短片先列「观众认识的主角」名单再选题,主角名放标题最前面。</td></tr><tr class="ok">
+      <td><b>人物访谈要固定节奏</b><span class="pbnew">本周更新</span><div class="pbrule">人物访谈两周一集、不断档,频道涨粉跟着出集走;断更几周涨粉立刻回落。</div></td>
+      <td><span class="pbst ok">已验证</span><div class="pbn">6 集</div></td>
+      <td><details><summary>3 条证据</summary><ul><li>光大《一Pair傾》6 集全部 42.8–65.6 万</li><li>出新集那周光大涨粉 1,000–2,100,断更那几周 300–500</li><li>EP6 葉秀亮 65.6 万、1,200 评论(W50)</li></ul></details></td>
+      <td>访谈节目先排好 6 期嘉宾再开播,宁可两周一集也不要断。</td></tr><tr class="ok">
+      <td><b>一次录影剪两期</b><span class="pbnew">本周更新</span><div class="pbrule">同一位嘉宾一次录影剪成两期分开发,两期都能拿到量,不会互相吃掉。</div></td>
+      <td><span class="pbst ok">已验证</span><div class="pbn">3 组</div></td>
+      <td><details><summary>3 条证据</summary><ul><li>etnet 陸東专访 11.2 万 / 10.0 万(W46)</li><li>etnet 洪灝专访 5.1 万 / 5.5 万(W49)</li><li>Finance730《股壇C見》上下集 5.9 万 / 14.5 万(W50)</li></ul></details></td>
+      <td>访谈一次录 50–60 分钟,按两个独立问题剪成两期,标题各回答一个问题。</td></tr><tr class="watch">
+      <td><b>大新闻拆成日更连续剧</b><span class="pbnew">本周更新</span><div class="pbrule">一件持续发酵的大新闻拆成 EP1、EP2……日更,前几集都有量;新闻一冷就掉。</div></td>
+      <td><span class="pbst watch">在衰减</span><div class="pbn">1 个系列</div></td>
+      <td><details><summary>2 条证据</summary><ul><li>Finance730《勳外情》EP1–EP5 日更,每集 10.3–19.3 万(W47)</li><li>EP8 只剩 2.8 万(W49),EP9 6.3 万(W50)</li></ul></details></td>
+      <td>只在事件有新转折时出新集,转折过了用一集「大结局」收尾。</td></tr><tr class="watch">
+      <td><b>整集上传比切段拿更多播放</b><span class="pbnew">本周更新</span><div class="pbrule">直播或长节目整集放上「影片」页,比只发切段多拿几倍播放。</div></td>
+      <td><span class="pbst watch">观察中</span><div class="pbn">2 次</div></td>
+      <td><details><summary>2 条证据</summary><ul><li>Raga《一名經人》9/29 整集 8.1 万,同日两段切段 1.4 万 / 1.3 万</li><li>12/10 整集 8.8 万、3,249 赞,同日切段 1.5 万(W50)</li></ul></details></td>
+      <td>直播结束后整集也上「影片」页,切段照发;试 4 周看平均。</td></tr><tr class="ok">
+      <td><b>年底运程窗口</b><span class="pbnew">本周更新</span><div class="pbrule">11 月中到农历新年前,讲来年生肖运程和股市楼市的专访稳定有量。</div></td>
+      <td><span class="pbst ok">季节性</span><div class="pbn">3 条</div></td>
+      <td><details><summary>3 条证据</summary><ul><li>InvesTalk 蘇民峰「2027羊年」38.0 万(W48)</li><li>光大《一Pair傾》讲十二生肖 2027 投资 65.2 万(W43)</li><li>AASTOCKS 李應聰羊年部署 9.5 万,本周第三(W50)</li></ul></details></td>
+      <td>每年 12 月排一期,标题写年份、生肖和一个具体判断。</td></tr><tr class="ok">
+      <td><b>固定档期的周播攒基本盘</b><span class="pbnew">本周更新</span><div class="pbrule">同一天、同一栏目名每周播,观众是冲人和档期来的,播放稳定,标题好坏影响小。</div></td>
+      <td><span class="pbst ok">已验证</span><div class="pbn">连续 6 周</div></td>
+      <td><details><summary>2 条证据</summary><ul><li>熊麗萍《股動萍台》每周六,近 6 周 2.9–5.1 万,每集约 1,500 个赞</li><li>W50 那集标题只写了日期,仍有 3.7 万、赞率 42</li></ul></details></td>
+      <td>直播固定周几、固定栏目名和开场,先攒熟客,再谈追热点。</td></tr><tr class="watch">
+      <td><b>跌市周讲清「为什么跌」</b><div class="pbrule">大跌那一周,解释原因的内容全面放量,比预测点位的更好。</div></td>
+      <td><span class="pbst watch">观察中</span><div class="pbn">1 次(W45)</div></td>
+      <td><details><summary>2 条证据</summary><ul><li>W45 中文区爆款 10 条,为记录最多</li><li>阿豬「血洗美股!暴跌背後嘅真正元兇」38.2 万</li></ul></details></td>
+      <td>跌市当天或第二天出一条「点解跌」,不要等周末。</td></tr><tr class="dead">
+      <td><b>上下集里「跟观众钱包有关」的那集赢</b><div class="pbrule">(W40 提出)同一嘉宾上下集,讲观众自己钱包的那集播放更高。</div></td>
+      <td><span class="pbst dead">已撤回</span><div class="pbn">4 胜 3 负</div></td>
+      <td><details><summary>2 条证据</summary><ul><li>W41 施永青上下集反过来:讲欧债 10.1 万 &gt; 讲内地买楼补贴 6.0 万</li><li>翻查 12 周 7 组上下集,钱包那边 4 胜 3 负,不成规律</li></ul></details></td>
+      <td>不当规律用。上下集看哪集问题更尖锐,不看是否「贴近钱包」。</td></tr></tbody>
+  </table></div>
 </section>
 
 
@@ -1482,6 +1678,15 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
 
 <footer>粤语财经爆款周报 · 2026-W50 · 数据来自 YouTube 公开页面,采集于 2026.12.14 · 供内容策划参考</footer>
 </div>
+<script>
+document.addEventListener("click", function (e) {
+  var b = e.target.closest && e.target.closest(".copybtn"); if (!b) return;
+  var t = b.getAttribute("data-text"), done = function () { b.textContent = "已复制"; b.classList.add("done"); setTimeout(function () { b.textContent = "复制周会版"; b.classList.remove("done"); }, 1800); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fallback); else fallback();
+  function fallback() { var a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); done(); } catch (x) {} a.remove(); }
+});
+</script>
+
 <script src="../assets/zh.js" defer></script>
 </body>
 </html>
